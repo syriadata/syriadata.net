@@ -1,0 +1,1136 @@
+[
+  {
+    "title": {
+      "en": "ORNL LandScan HD V2.0 (2023)",
+      "ar": "ORNL LandScan HD V2.0 (2023)"
+    },
+    "description": {
+      "en": "LandScan HD provides high-resolution global population data at approximately 90 meters, offering detailed population distribution insights.",
+      "ar": "يوفر LandScan HD بيانات سكانية عالمية عالية الدقة بحوالي 90 مترًا، مما يقدم رؤى مفصلة لتوزيع السكان."
+    },
+    "url": "https://landscan.ornl.gov/",
+    "logo": "https://pbs.twimg.com/profile_images/1834234578845782016/19lsOOu__400x400.jpg",
+    "formats": [
+      {
+        "id": "geospatial",
+        "en": "Geospatial",
+        "ar": "بيانات جغرافية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "WorldPop, Syria Population Counts 2020",
+      "ar": "WorldPop، تعداد سكان سوريا 2020"
+    },
+    "description": {
+      "en": "Provides estimated population counts per grid cell for Syria in 2020, with approximately 100m resolution, aligned with UN population estimates.",
+      "ar": "يوفر تقديرات لعدد السكان لكل خلية شبكية في سوريا لعام 2020، بدقة تقارب 100 متر، متوافقة مع تقديرات الأمم المتحدة السكانية."
+    },
+    "url": "https://hub.worldpop.org/geodata/summary?id=50074",
+    "logo": "https://pbs.twimg.com/profile_images/1356154090724716546/Hgvq9o7g_400x400.jpg",
+    "formats": [
+      {
+        "id": "geospatial",
+        "en": "Geospatial",
+        "ar": "بيانات جغرافية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "WorldPop, Syria 100m Age and Sex Structure in 2020",
+      "ar": "WorldPop، البنية السكانية في سوريا حسب الجنس والعمر بدقة 100م في 2020"
+    },
+    "description": {
+      "en": "Offers population estimates per grid square in Syria for 2020, categorized by age and sex, with approximately 100m resolution.",
+      "ar": "يقدم تقديرات سكانية لكل مربع شبكي في سوريا لعام 2020، مصنفة حسب العمر والجنس، بدقة تقارب 100 متر."
+    },
+    "url": "https://hub.worldpop.org/geodata/summary?id=50545",
+    "logo": "https://pbs.twimg.com/profile_images/1356154090724716546/Hgvq9o7g_400x400.jpg",
+    "formats": [
+      {
+        "id": "geospatial",
+        "en": "Geospatial",
+        "ar": "بيانات جغرافية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Syrian Arab Republic - Subnational Administrative Boundaries",
+      "ar": "سوريا - الحدود الإدارية"
+    },
+    "description": {
+      "en": "Contains Syria's administrative boundaries from levels 0 to 4, including names in Arabic and English, and p-codes.",
+      "ar": "يحتوي على الحدود الإدارية لسوريا من المستويات 0 إلى 4، بما في ذلك الأسماء بالعربية والإنجليزية، والأكواد المرجعية."
+    },
+    "url": "https://data.humdata.org/dataset/cod-ab-syr",
+    "formats": [
+      {
+        "id": "geospatial",
+        "en": "Geospatial",
+        "ar": "بيانات جغرافية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      }
+    ],
+    "logo": "/sources/hdx.png"
+  },
+  {
+    "title": {
+      "en": "Central Bureau of Statistics (Office of Prime Minister)",
+      "ar": "المكتب المركزي للإحصاء (رئاسة مجلس الوزراء)"
+    },
+    "description": {
+      "en": "The official statistical bureau of Syria, providing data on demographics, economics, and various national indicators.",
+      "ar": "المكتب الرسمي للإحصاء في سوريا، يقدم بيانات عن الديموغرافيا والاقتصاد ومؤشرات وطنية متنوعة."
+    },
+    "url": "http://cbssyr.sy/index-EN.htm",
+    "formats": [
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      }
+    ],
+    "topics": [
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      },
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      },
+      {
+        "id": "economy",
+        "en": "Economy",
+        "ar": "اقتصاد"
+      }
+    ],
+    "logo": "/globe.svg"
+  },
+  {
+    "title": {
+      "en": "World Bank Group Indicators (Syrian Arab Republic)",
+      "ar": "مؤشرات مجموعة البنك الدولي (سوريا)"
+    },
+    "description": {
+      "en": "Provides a comprehensive set of economic, social, and demographic indicators for Syria, aiding in data-driven decision-making.",
+      "ar": "يوفر مجموعة شاملة من المؤشرات الاقتصادية والاجتماعية والديموغرافية لسوريا، مما يساعد في اتخاذ القرارات المستندة إلى البيانات."
+    },
+    "url": "https://data.worldbank.org/country/syrian-arab-republic",
+    "logo": "/sources/world-bank.png",
+    "formats": [
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      }
+    ],
+    "topics": [
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      },
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      },
+      {
+        "id": "economy",
+        "en": "Economy",
+        "ar": "اقتصاد"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "UNHCR Operational Data Portal: Syria Regional Refugee Response",
+      "ar": "بوابة البيانات التشغيلية للمفوضية السامية للأمم المتحدة لشؤون اللاجئين (UNHCR): استجابة اللاجئين الإقليمية لسوريا"
+    },
+    "description": {
+      "en": "Offers data and information on the regional response to the Syria refugee crisis, facilitating coordination among humanitarian agencies.",
+      "ar": "يوفر بيانات ومعلومات حول الاستجابة الإقليمية لأزمة اللاجئين السوريين، مما يسهل التنسيق بين الوكالات الإنسانية."
+    },
+    "url": "https://data.unhcr.org/en/situations/syria",
+    "logo": "https://pbs.twimg.com/profile_images/1179383498681008131/YMYtT4Mh_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      },
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      }
+    ],
+    "topics": [
+      {
+        "id": "humanitarian",
+        "en": "Humanitarian",
+        "ar": "إنسانية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "UNOCHA Humanitarian Data Exchange (Syria)",
+      "ar": "تبادل البيانات الإنسانية لمكتب الأمم المتحدة لتنسيق الشؤون الإنسانية (UNOCHA) في سوريا"
+    },
+    "description": {
+      "en": "A platform providing a wide range of datasets related to the humanitarian situation in Syria, supporting relief efforts.",
+      "ar": "منصة توفر مجموعة واسعة من مجموعات البيانات المتعلقة بالوضع الإنساني في سوريا، تدعم جهود الإغاثة."
+    },
+    "url": "https://data.humdata.org/group/syr",
+    "logo": "/sources/hdx.png",
+    "formats": [
+      {
+        "id": "geospatial",
+        "en": "Geospatial",
+        "ar": "بيانات جغرافية"
+      },
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      }
+    ],
+    "topics": [
+      {
+        "id": "humanitarian",
+        "en": "Humanitarian",
+        "ar": "إنسانية"
+      },
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      },
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Syrian Archive",
+      "ar": "الأرشيف السوري"
+    },
+    "description": {
+      "en": "A platform dedicated to documenting human rights violations and events in Syria using open-source investigations and verified reports.",
+      "ar": "منصة مخصصة لتوثيق انتهاكات حقوق الإنسان والأحداث في سوريا باستخدام التحقيقات المفتوحة المصدر والتقارير الموثقة."
+    },
+    "url": "https://syrianarchive.org",
+    "logo": "https://pbs.twimg.com/profile_images/1831723654121447425/eKRUCvCb_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      }
+    ],
+    "topics": [
+      {
+        "id": "osint",
+        "en": "Open-Source Investigations",
+        "ar": "تحقيقات مفتوحة المصدر"
+      },
+      {
+        "id": "conflicts",
+        "en": "Conflicts",
+        "ar": "النزاعات"
+      },
+      {
+        "id": "archive",
+        "en": "Archive",
+        "ar": "أرشيف"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "OPEN Syria",
+      "ar": "المرصد السوري للشبكات"
+    },
+    "description": {
+      "en": "An organization conducting open-source investigations into networks, events, and incidents in Syria, promoting transparency and accountability.",
+      "ar": "منظمة تقوم بإجراء تحقيقات مفتوحة المصدر حول الشبكات والأحداث والحوادث في سوريا، لتعزيز الشفافية والمساءلة."
+    },
+    "url": "https://opensyr.com/",
+    "logo": "https://pbs.twimg.com/profile_images/1446184071760072716/XGqsOQo1_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      },
+      {
+        "id": "visualizations",
+        "en": "Visualizations",
+        "ar": "رسوم بيانية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "osint",
+        "en": "Open-Source Investigations",
+        "ar": "تحقيقات مفتوحة المصدر"
+      },
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      },
+      {
+        "id": "policy-analysis",
+        "en": "Policy Analysis",
+        "ar": "تحليلات سياسية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "The White Helmets (Syria Civil Defense)",
+      "ar": "الخوذ البيضاء (الدفاع المدني السوري)"
+    },
+    "description": {
+      "en": "A volunteer organization conducting search and rescue, emergency response, and humanitarian assistance during crises in Syria.",
+      "ar": "منظمة تطوعية تقوم بعمليات البحث والإنقاذ والاستجابة الطارئة وتقديم المساعدات الإنسانية أثناء الأزمات في سوريا."
+    },
+    "url": "https://med.gov.sy/",
+    "logo": "https://pbs.twimg.com/profile_images/876043826883899394/Z12NeA12_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      }
+    ],
+    "topics": [
+      {
+        "id": "humanitarian",
+        "en": "Humanitarian",
+        "ar": "إنسانية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Syrian Dialogue Center",
+      "ar": "مركز الحوار السوري"
+    },
+    "description": {
+      "en": "Research and insights focused on social cohesion challenges among Syrians, offering recommendations to foster unity and understanding.",
+      "ar": "أبحاث ورؤى تركز على تحديات الانسجام الاجتماعي بين السوريين، مع تقديم توصيات لتعزيز الوحدة والتفاهم."
+    },
+    "url": "https://sydialogue.org/",
+    "logo": "https://pbs.twimg.com/profile_images/934351071266394112/bRDOQ3NW_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      }
+    ],
+    "topics": [
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      },
+      {
+        "id": "policy-analysis",
+        "en": "Policy Analysis",
+        "ar": "تحليلات سياسية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "ReliefWeb – Syrian Arab Republic Updates",
+      "ar": "ريليف ويب – مستجدات سوريا"
+    },
+    "description": {
+      "en": "A humanitarian information platform providing updates, reports, and analysis on the humanitarian situation in Syria.",
+      "ar": "منصة معلومات إنسانية تقدم تحديثات وتقارير وتحليلات حول الوضع الإنساني في سوريا."
+    },
+    "url": "https://reliefweb.int/updates?list=Syrian%20Arab%20Republic%20Updates&advanced-search=%28PC226%29",
+    "logo": "https://pbs.twimg.com/profile_images/836627267342102528/vEr264S4_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      },
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      }
+    ],
+    "topics": [
+      {
+        "id": "humanitarian",
+        "en": "Humanitarian",
+        "ar": "إنسانية"
+      },
+      {
+        "id": "archive",
+        "en": "Archive",
+        "ar": "أرشيف"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Carnegie Endowment – Syria Analysis",
+      "ar": "مؤسسة كارنيغي – تحليلات حول سوريا"
+    },
+    "description": {
+      "en": "Offers analysis and research on governance, politics, and socio-economic challenges in Syria, aiming to inform policy decisions.",
+      "ar": "يقدم تحليلات وأبحاثًا حول الحوكمة والسياسة والتحديات الاجتماعية والاقتصادية في سوريا بهدف دعم القرارات السياسية."
+    },
+    "url": "https://carnegieendowment.org/ar/regions/syria?center=middle-east",
+    "logo": "https://pbs.twimg.com/profile_images/1376596546104520705/7M3nCeaX_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      }
+    ],
+    "topics": [
+      {
+        "id": "policy-analysis",
+        "en": "Policy Analysis",
+        "ar": "تحليلات سياسية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Bellingcat",
+      "ar": "بيلينغكات"
+    },
+    "description": {
+      "en": "A platform specializing in open-source investigations using digital forensics and geospatial analysis to verify conflicts and expose disinformation.",
+      "ar": "منصة متخصصة في التحقيقات المفتوحة المصدر باستخدام الأدلة الرقمية والتحليل الجغرافي للتحقق من النزاعات وكشف التضليل الإعلامي."
+    },
+    "url": "https://www.bellingcat.com/category/news/?fwp_tags=syria",
+    "logo": "https://pbs.twimg.com/profile_images/615058568300097536/WpTJfNg3_400x400.png",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      }
+    ],
+    "topics": [
+      {
+        "id": "conflicts",
+        "en": "Conflicts",
+        "ar": "النزاعات"
+      },
+      {
+        "id": "osint",
+        "en": "Open-Source Investigations",
+        "ar": "تحقيقات مفتوحة المصدر"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "LiveUAMap",
+      "ar": "خريطة سوريا مع الأحداث بشكل مباشر"
+    },
+    "description": {
+      "en": "A real-time interactive map providing updates on conflict events, territorial changes, and security incidents in Syria.",
+      "ar": "خريطة تفاعلية تعرض في الوقت الفعلي الأحداث والتغيرات الإقليمية والحوادث الأمنية في سوريا."
+    },
+    "url": "https://syria.liveuamap.com/",
+    "logo": "https://pbs.twimg.com/profile_images/941334986313076736/681FnRJ0_400x400.jpg",
+    "formats": [
+      {
+        "id": "geospatial",
+        "en": "Geospatial",
+        "ar": "بيانات جغرافية"
+      },
+      {
+        "id": "visualizations",
+        "en": "Visualizations",
+        "ar": "رسوم بيانية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "conflicts",
+        "en": "Conflicts",
+        "ar": "النزاعات"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "ACLED – Middle East (Syria)",
+      "ar": "مشروع ACLED – الشرق الأوسط (سوريا)"
+    },
+    "description": {
+      "en": "Data and analysis on political violence, conflict events, and protest activities with geospatial coordinates and temporal details.",
+      "ar": "بيانات وتحليلات حول العنف السياسي وأحداث النزاع والاحتجاجات، تتضمن إحداثيات جغرافية وتفاصيل زمنية."
+    },
+    "url": "https://acleddata.com/middle-east/",
+    "logo": "https://pbs.twimg.com/profile_images/1826556265058742272/44mYF7l6_400x400.jpg",
+    "formats": [
+      {
+        "id": "geospatial",
+        "en": "Geospatial",
+        "ar": "بيانات جغرافية"
+      },
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      },
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "raw",
+        "en": "Raw",
+        "ar": "بيانات خام"
+      }
+    ],
+    "topics": [
+      {
+        "id": "conflicts",
+        "en": "Conflicts",
+        "ar": "النزاعات"
+      },
+      {
+        "id": "archive",
+        "en": "Archive",
+        "ar": "أرشيف"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "The Syria Report",
+      "ar": "تقرير سوريا"
+    },
+    "description": {
+      "en": "Economic and business news, analysis, and data on Syria's financial and market environment.",
+      "ar": "أخبار وتحليلات اقتصادية وتجارية وبيانات حول البيئة المالية والأسواق في سوريا."
+    },
+    "url": "https://syria-report.com/",
+    "logo": "/globe.svg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      }
+    ],
+    "topics": [
+      {
+        "id": "economy",
+        "en": "Economy",
+        "ar": "اقتصاد"
+      },
+      {
+        "id": "policy-analysis",
+        "en": "Policy Analysis",
+        "ar": "تحليلات سياسية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "IOM Syria – Data and Resources",
+      "ar": "المنظمة الدولية للهجرة في سوريا – بيانات وموارد"
+    },
+    "description": {
+      "en": "Migration data, resources, and analysis focusing on displacement, population movements, and humanitarian needs in Syria.",
+      "ar": "بيانات وموارد حول الهجرة وتحليلات تركز على النزوح وحركات السكان والاحتياجات الإنسانية في سوريا."
+    },
+    "url": "https://syria.iom.int/data-and-resources",
+    "logo": "/sources/iom.ico",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      },
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "raw",
+        "en": "Raw",
+        "ar": "بيانات خام"
+      }
+    ],
+    "topics": [
+      {
+        "id": "migration-and-displacement",
+        "en": "Migration & Displacement",
+        "ar": "الهجرة والنزوح"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Syrian Memory Project",
+      "ar": "مشروع الذاكرة السورية"
+    },
+    "description": {
+      "en": "A digital archive preserving Syria's cultural heritage, historical documents, and collective memory.",
+      "ar": "أرشيف رقمي يحفظ التراث الثقافي السوري والوثائق التاريخية والذاكرة الجماعية."
+    },
+    "url": "https://syrianmemory.org/",
+    "logo": "https://pbs.twimg.com/profile_images/1653474286823194645/iKQGgbfB_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      },
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "raw",
+        "en": "Raw",
+        "ar": "بيانات خام"
+      }
+    ],
+    "topics": [
+      {
+        "id": "archive",
+        "en": "Archive",
+        "ar": "أرشيف"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Our World in Data – Syria",
+      "ar": "Our World in Data – Syria"
+    },
+    "description": {
+      "en": "A comprehensive and interactive data portal offering visualizations and analyses on a wide range of indicators, including demographics, health, economy, and more in Syria.",
+      "ar": "بوابة بيانات تفاعلية شاملة تقدم رسوم بيانية وتحليلات حول طيف واسع من المؤشرات في سوريا، بما في ذلك السكان والصحة والاقتصاد وغيرها."
+    },
+    "url": "https://ourworldindata.org/search?countries=Syria",
+    "logo": "/sources/owid.png",
+    "formats": [
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "visualizations",
+        "en": "Visualizations",
+        "ar": "رسوم بيانية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      },
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      },
+      {
+        "id": "economy",
+        "en": "Economy",
+        "ar": "اقتصاد"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Jusoor for Studies",
+      "ar": "مركز جسور للدراسات"
+    },
+    "description": {
+      "en": "An independent research institution dedicated to enhancing understanding of the political, economic, and social dynamics affecting Syria and the region. It provides in-depth analyses and reports to inform policymakers and the public.",
+      "ar": "مؤسسة بحثية مستقلة تهدف إلى تعزيز الفهم للديناميكيات السياسية والاقتصادية والاجتماعية التي تؤثر على سوريا والمنطقة. يقدم تحليلات وتقارير معمقة لإفادة صناع القرار والجمهور."
+    },
+    "url": "https://jusoor.sy/ar",
+    "logo": "/sources/jusoor.ico",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      },
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "visualizations",
+        "en": "Visualizations",
+        "ar": "رسوم بيانية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      },
+      {
+        "id": "policy-analysis",
+        "en": "Policy Analysis",
+        "ar": "تحليلات سياسية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Middle East Institute - Syria Program",
+      "ar": "معهد الشرق الأوسط - البرنامج السوري"
+    },
+    "description": {
+      "en": "Offers comprehensive research and analysis on Syria's multifaceted crises, covering political, economic, legal, social, ethnic, and religious dynamics. It aims to inform policy discussions and provide insights into Syria's current situation and future prospects.",
+      "ar": "يقدم برنامج سوريا في معهد الشرق الأوسط أبحاثًا وتحليلات شاملة حول الأزمات المتعددة في سوريا، تشمل الديناميكيات السياسية والاقتصادية والقانونية والاجتماعية والإثنية والدينية. يهدف إلى إثراء النقاشات السياسية وتقديم رؤى حول الوضع الحالي والمستقبلي لسوريا."
+    },
+    "url": "https://www.mei.edu/programs/syria-program",
+    "logo": "https://pbs.twimg.com/profile_images/1172587338574303239/EPHqHrnf_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      }
+    ],
+    "topics": [
+      {
+        "id": "conflicts",
+        "en": "Conflicts",
+        "ar": "النزاعات"
+      },
+      {
+        "id": "policy-analysis",
+        "en": "Policy Analysis",
+        "ar": "تحليلات سياسية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "The Washington Institute for Near East Policy",
+      "ar": "معهد واشنطن لسياسات الشرق الأدنى"
+    },
+    "description": {
+      "en": "Conducts in-depth research on social, political, and economic developments in the Arab world, with a focus on the Levant, including Syria. It provides policy analysis to inform U.S. policymakers and the broader public.",
+      "ar": "يقوم معهد واشنطن لسياسات الشرق الأدنى بأبحاث معمقة حول التطورات الاجتماعية والسياسية والاقتصادية في العالم العربي، مع تركيز خاص على بلاد الشام، بما في ذلك سوريا."
+    },
+    "url": "https://www.washingtoninstitute.org/policy-analysis/syria",
+    "logo": "https://pbs.twimg.com/profile_images/1347596689159450630/sfp-Mh0U_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      }
+    ],
+    "topics": [
+      {
+        "id": "conflicts",
+        "en": "Conflicts",
+        "ar": "النزاعات"
+      },
+      {
+        "id": "policy-analysis",
+        "en": "Policy Analysis",
+        "ar": "تحليلات سياسية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Kaggle Datasets - Syria",
+      "ar": "بيانات من موقع Kaggle حول سوريا"
+    },
+    "description": {
+      "en": "Offers a collection of datasets related to Syria, encompassing various topics such as demographics, conflict data, and economic indicators. These datasets can be used for data analysis and machine learning projects.",
+      "ar": "يوفر مجموعة من البيانات المتعلقة بسوريا، تشمل مواضيع متنوعة مثل الديموغرافيا وبيانات النزاعات والمؤشرات الاقتصادية. يمكن استخدام هذه البيانات في تحليل البيانات ومشاريع تعلم الآلة."
+    },
+    "url": "https://www.kaggle.com/datasets?search=syria",
+    "logo": "/sources/kaggle.ico",
+    "formats": [
+      {
+        "id": "raw",
+        "en": "Raw",
+        "ar": "بيانات خام"
+      }
+    ],
+    "topics": [
+      {
+        "id": "misc",
+        "en": "Misc.",
+        "ar": "متنوع"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Windy - Weather Data for Syria",
+      "ar": "ويندي - بيانات الطقس لسوريا"
+    },
+    "description": {
+      "en": "Windy provides real-time weather data and forecasts for Syria, including wind patterns, temperature, precipitation, and other meteorological information. The platform is a useful tool for tracking weather conditions and planning activities.",
+      "ar": "يوفر بيانات الطقس في الوقت الفعلي وتوقعات لسوريا، بما في ذلك أنماط الرياح ودرجة الحرارة وهطول الأمطار والمعلومات الجوية الأخرى."
+    },
+    "url": "https://www.windy.com/?35.277,38.721,7",
+    "logo": "https://pbs.twimg.com/profile_images/1764179549409931264/by0X2lQY_400x400.jpg",
+    "formats": [
+      {
+        "id": "visualizations",
+        "en": "Visualizations",
+        "ar": "رسوم بيانية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "environment",
+        "en": "Environment",
+        "ar": "البيئة"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "The Syrian Observer",
+      "ar": "المراقب السوري"
+    },
+    "description": {
+      "en": "News website providing daily updates, news articles, and opinion pieces focused on Syria. It covers political, economic, and social developments, offering insights into the country's current affairs.",
+      "ar": "موقع إخباري يقدم تحديثات يومية ومقالات إخبارية وآراء تركز على سوريا. يغطي التطورات السياسية والاقتصادية والاجتماعية، ويوفر رؤى حول الشؤون الحالية في البلاد."
+    },
+    "url": "https://syrianobserver.com",
+    "logo": "https://pbs.twimg.com/profile_images/344513261568193800/99c25ecc4ab3e8144ed0ed021e0fabff_400x400.png",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      }
+    ],
+    "topics": [
+      {
+        "id": "policy-analysis",
+        "en": "Policy Analysis",
+        "ar": "تحليلات سياسية"
+      },
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Syrian Network for Human Rights (SNHR)",
+      "ar": "الشبكة السورية لحقوق الإنسان"
+    },
+    "description": {
+      "en": "An independent, non-governmental organization documenting human rights violations in Syria. It publishes detailed reports and statistics to raise awareness and support accountability efforts for victims of the conflict.",
+      "ar": "منظمة مستقلة غير حكومية تعمل على توثيق انتهاكات حقوق الإنسان في سوريا. تنشر تقارير مفصلة وإحصاءات لزيادة الوعي ودعم جهود المحاسبة لضحايا النزاع."
+    },
+    "url": "https://snhr.org",
+    "logo": "/globe.svg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      },
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "visualizations",
+        "en": "Visualizations",
+        "ar": "رسوم بيانية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "humanitarian",
+        "en": "Humanitarian",
+        "ar": "إنسانية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Syrian Revolution Archive",
+      "ar": "أرشيف الثورة السورية"
+    },
+    "description": {
+      "en": "A project aims to archive everything related to the Syrian revolution. Not affiliated with any policy, institution, organization, or party, according to the team.",
+      "ar": "مشروع لايتبع لأي سياسة أو مؤسسة أو تنظيم أو حزب يعمل على أرشفة كل مايتعلق بالثورة السورية"
+    },
+    "url": "https://linktr.ee/syrian.revolution.archive",
+    "logo": "/globe.svg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      },
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "raw",
+        "en": "Raw",
+        "ar": "بيانات خام"
+      }
+    ],
+    "topics": [
+      {
+        "id": "archive",
+        "en": "Archive",
+        "ar": "أرشيف"
+      },
+      {
+        "id": "humanitarian",
+        "en": "Humanitarian",
+        "ar": "إنسانية"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "World Health Organization (WHO)",
+      "ar": "منظمة الصحة العالمية"
+    },
+    "description": {
+      "en": " ",
+      "ar": " "
+    },
+    "url": "https://www.who.int/countries/syr/",
+    "logo": "/sources/who.png",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      },
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "raw",
+        "en": "Raw",
+        "ar": "بيانات خام"
+      }
+    ],
+    "topics": [
+      {
+        "id": "humanitarian",
+        "en": "Humanitarian",
+        "ar": "إنسانية"
+      },
+      {
+        "id": "health",
+        "en": "Health",
+        "ar": "الصحة"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Syrian Modern History",
+      "ar": "التاريخ السوري المعاصر"
+    },
+    "description": {
+      "en": "A Syrian platform dedicated to archiving and collecting documents and narratives related to the history of Syria in the nineteenth and twentieth centuries.",
+      "ar": "منصة سورية تهتم بأرشفة وجمع الوثائق والمرويات التي تتعلق بتاريخ سورية في القرنين التاسع عشر والعشرين."
+    },
+    "url": "https://syrmh.com",
+    "logo": "https://pbs.twimg.com/profile_images/942114650149269505/77sI8vE7_400x400.jpg",
+    "formats": [
+      {
+        "id": "reports",
+        "en": "Reports",
+        "ar": "تقارير"
+      }
+    ],
+    "topics": [
+      {
+        "id": "archive",
+        "en": "Archive",
+        "ar": "أرشيف"
+      },
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Syrian Zone",
+      "ar": "المساحة السورية"
+    },
+    "description": {
+      "en": "An Arabic-language guide to Syrian public services, official accounts and civic projects. Its interactive atlas and governorate pages are starting points for geographic research.",
+      "ar": "منصة عربية تجمع الخدمات السورية والحسابات الرسمية والمشاريع المدنية. يتيح أطلسها التفاعلي وصفحات المحافظات نقطة بداية للبحث الجغرافي."
+    },
+    "url": "https://syrian.zone/",
+    "formats": [
+      {
+        "id": "geospatial",
+        "en": "Geospatial",
+        "ar": "بيانات جغرافية"
+      },
+      {
+        "id": "visualizations",
+        "en": "Visualizations",
+        "ar": "رسوم بيانية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      }
+    ],
+    "logo": "/sources/syrian-zone.png"
+  },
+  {
+    "title": {
+      "en": "UN World Population Prospects",
+      "ar": "الأمم المتحدة – التوقعات السكانية في العالم"
+    },
+    "description": {
+      "en": "Select the Syrian Arab Republic to download historical population estimates and projections by age and sex. The revision and variant identify which figures can be compared.",
+      "ar": "اختر الجمهورية العربية السورية لتنزيل تقديرات السكان التاريخية والإسقاطات المستقبلية حسب العمر والجنس. راجع إصدار البيانات وسيناريو الإسقاط عند مقارنة الأرقام."
+    },
+    "url": "https://population.un.org/wpp/",
+    "formats": [
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "raw",
+        "en": "Raw",
+        "ar": "بيانات خام"
+      }
+    ],
+    "topics": [
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      }
+    ],
+    "logo": "/globe.svg"
+  },
+  {
+    "title": {
+      "en": "UNICEF Data – Syria",
+      "ar": "بيانات اليونيسف – سوريا"
+    },
+    "description": {
+      "en": "Country indicators on children and women, including under-five mortality, nutrition and education. Each indicator gives its own reference year.",
+      "ar": "مؤشرات عن أوضاع الأطفال والنساء في سوريا، تشمل وفيات الأطفال دون الخامسة والتغذية والتعليم. لكل مؤشر سنة مرجعية خاصة به."
+    },
+    "url": "https://data.unicef.org/country/syr/",
+    "formats": [
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "visualizations",
+        "en": "Visualizations",
+        "ar": "رسوم بيانية"
+      }
+    ],
+    "topics": [
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      },
+      {
+        "id": "health",
+        "en": "Health",
+        "ar": "الصحة"
+      },
+      {
+        "id": "society",
+        "en": "Society",
+        "ar": "المجتمع"
+      }
+    ],
+    "logo": "/globe.svg"
+  }
+]

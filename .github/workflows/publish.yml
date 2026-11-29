@@ -31,8 +31,16 @@ jobs:
           static_site_generator: next
 
 
-      - name: Build with Next.js 🏗️
+      - name: Verify the site
+        run: npm run lint && npm test
+
+      - name: Build the static site
         run: npm run build
+        env:
+          NEXT_PUBLIC_GUIDE_SUBMISSIONS_ON_MAIN: ${{ vars.GUIDE_SUBMISSIONS_ON_MAIN }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_SERVICE_ACCOUNT_EMAIL: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_EMAIL }}
+          GOOGLE_PRIVATE_KEY: ${{ secrets.GOOGLE_PRIVATE_KEY }}
 
       - name: Upload artifact 📡
         uses: actions/upload-pages-artifact@v3

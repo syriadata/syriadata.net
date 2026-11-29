@@ -75,16 +75,15 @@
   }
 }
 
-/* Smooth transitions for RTL/LTR switching */
-body {
-  transition: all 0.3s ease;
+html[lang="ar"] body {
+  @apply font-arabic;
 }
 
-[dir="rtl"] .absolute.top-4.right-4 {
-  right: auto;
-  left: 1rem;
+html[lang="en"] body {
+  @apply font-archivo;
 }
 
-.notification-bar {
-  @apply bg-muted text-foreground py-2 text-center;
+.dialog-content-scroll {
+  @apply max-h-[80vh] overflow-y-auto;
+  scrollbar-width: thin;
 }

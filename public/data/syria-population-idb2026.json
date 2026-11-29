@@ -1,0 +1,614 @@
+{
+  "country": "SYR",
+  "source": "U.S. Census Bureau, International Database, November 2026 release",
+  "source_url": "https://www.census.gov/programs-surveys/international-programs/data/tools/international-data-base/idb-release-notes/2026.html",
+  "source_file": "https://www.census.gov/data-tools/demo/data/idb/dataset/idbzip.zip",
+  "population_reference_date": "1 July",
+  "source_column": "idb5yr.txt: W140000WOSY, POP",
+  "observations": [
+    {
+      "year": 1950,
+      "population": 3495000
+    },
+    {
+      "year": 1951,
+      "population": 3576406
+    },
+    {
+      "year": 1952,
+      "population": 3661198
+    },
+    {
+      "year": 1953,
+      "population": 3749575
+    },
+    {
+      "year": 1954,
+      "population": 3841238
+    },
+    {
+      "year": 1955,
+      "population": 3937503
+    },
+    {
+      "year": 1956,
+      "population": 4039815
+    },
+    {
+      "year": 1957,
+      "population": 4148518
+    },
+    {
+      "year": 1958,
+      "population": 4266114
+    },
+    {
+      "year": 1959,
+      "population": 4393189
+    },
+    {
+      "year": 1960,
+      "population": 4530388
+    },
+    {
+      "year": 1961,
+      "population": 4678688
+    },
+    {
+      "year": 1962,
+      "population": 4831844
+    },
+    {
+      "year": 1963,
+      "population": 4990013
+    },
+    {
+      "year": 1964,
+      "population": 5153361
+    },
+    {
+      "year": 1965,
+      "population": 5322055
+    },
+    {
+      "year": 1966,
+      "population": 5496271
+    },
+    {
+      "year": 1967,
+      "population": 5676190
+    },
+    {
+      "year": 1968,
+      "population": 5861999
+    },
+    {
+      "year": 1969,
+      "population": 6053891
+    },
+    {
+      "year": 1970,
+      "population": 6252064
+    },
+    {
+      "year": 1971,
+      "population": 6470607
+    },
+    {
+      "year": 1972,
+      "population": 6690884
+    },
+    {
+      "year": 1973,
+      "population": 6918660
+    },
+    {
+      "year": 1974,
+      "population": 7154189
+    },
+    {
+      "year": 1975,
+      "population": 7397736
+    },
+    {
+      "year": 1976,
+      "population": 7649575
+    },
+    {
+      "year": 1977,
+      "population": 7908868
+    },
+    {
+      "year": 1978,
+      "population": 8176690
+    },
+    {
+      "year": 1979,
+      "population": 8453581
+    },
+    {
+      "year": 1980,
+      "population": 8739849
+    },
+    {
+      "year": 1981,
+      "population": 9035810
+    },
+    {
+      "year": 1982,
+      "population": 9379757
+    },
+    {
+      "year": 1983,
+      "population": 9734673
+    },
+    {
+      "year": 1984,
+      "population": 10100847
+    },
+    {
+      "year": 1985,
+      "population": 10478546
+    },
+    {
+      "year": 1986,
+      "population": 10867866
+    },
+    {
+      "year": 1987,
+      "population": 11268554
+    },
+    {
+      "year": 1988,
+      "population": 11676074
+    },
+    {
+      "year": 1989,
+      "population": 12085350
+    },
+    {
+      "year": 1990,
+      "population": 12533628
+    },
+    {
+      "year": 1991,
+      "population": 12967853
+    },
+    {
+      "year": 1992,
+      "population": 13347357
+    },
+    {
+      "year": 1993,
+      "population": 13721787
+    },
+    {
+      "year": 1994,
+      "population": 14098874
+    },
+    {
+      "year": 1995,
+      "population": 14478520
+    },
+    {
+      "year": 1996,
+      "population": 14865707
+    },
+    {
+      "year": 1997,
+      "population": 15258081
+    },
+    {
+      "year": 1998,
+      "population": 15654697
+    },
+    {
+      "year": 1999,
+      "population": 16054627
+    },
+    {
+      "year": 2000,
+      "population": 16457434
+    },
+    {
+      "year": 2001,
+      "population": 16861448
+    },
+    {
+      "year": 2002,
+      "population": 17266066
+    },
+    {
+      "year": 2003,
+      "population": 17671578
+    },
+    {
+      "year": 2004,
+      "population": 17920843
+    },
+    {
+      "year": 2005,
+      "population": 18407293
+    },
+    {
+      "year": 2006,
+      "population": 19242182
+    },
+    {
+      "year": 2007,
+      "population": 20491748
+    },
+    {
+      "year": 2008,
+      "population": 21222019
+    },
+    {
+      "year": 2009,
+      "population": 21541136
+    },
+    {
+      "year": 2010,
+      "population": 22046531
+    },
+    {
+      "year": 2011,
+      "population": 22451422
+    },
+    {
+      "year": 2012,
+      "population": 22342437
+    },
+    {
+      "year": 2013,
+      "population": 21247975
+    },
+    {
+      "year": 2014,
+      "population": 19858952
+    },
+    {
+      "year": 2015,
+      "population": 18832374
+    },
+    {
+      "year": 2016,
+      "population": 18217005
+    },
+    {
+      "year": 2017,
+      "population": 17852684
+    },
+    {
+      "year": 2018,
+      "population": 17607798
+    },
+    {
+      "year": 2019,
+      "population": 17760012
+    },
+    {
+      "year": 2020,
+      "population": 18038771
+    },
+    {
+      "year": 2021,
+      "population": 18194645
+    },
+    {
+      "year": 2022,
+      "population": 18521831
+    },
+    {
+      "year": 2023,
+      "population": 19036994
+    },
+    {
+      "year": 2024,
+      "population": 19637076
+    },
+    {
+      "year": 2025,
+      "population": 20387023
+    },
+    {
+      "year": 2026,
+      "population": 21215255
+    },
+    {
+      "year": 2027,
+      "population": 22096802
+    },
+    {
+      "year": 2028,
+      "population": 22984625
+    },
+    {
+      "year": 2029,
+      "population": 23878481
+    },
+    {
+      "year": 2030,
+      "population": 24778514
+    },
+    {
+      "year": 2031,
+      "population": 25657419
+    },
+    {
+      "year": 2032,
+      "population": 26487003
+    },
+    {
+      "year": 2033,
+      "population": 27265624
+    },
+    {
+      "year": 2034,
+      "population": 27992432
+    },
+    {
+      "year": 2035,
+      "population": 28666758
+    },
+    {
+      "year": 2036,
+      "population": 29288446
+    },
+    {
+      "year": 2037,
+      "population": 29857316
+    },
+    {
+      "year": 2038,
+      "population": 30371982
+    },
+    {
+      "year": 2039,
+      "population": 30831569
+    },
+    {
+      "year": 2040,
+      "population": 31234978
+    },
+    {
+      "year": 2041,
+      "population": 31609756
+    },
+    {
+      "year": 2042,
+      "population": 31984415
+    },
+    {
+      "year": 2043,
+      "population": 32358611
+    },
+    {
+      "year": 2044,
+      "population": 32731810
+    },
+    {
+      "year": 2045,
+      "population": 33103121
+    },
+    {
+      "year": 2046,
+      "population": 33471884
+    },
+    {
+      "year": 2047,
+      "population": 33838127
+    },
+    {
+      "year": 2048,
+      "population": 34201520
+    },
+    {
+      "year": 2049,
+      "population": 34561172
+    },
+    {
+      "year": 2050,
+      "population": 34916135
+    },
+    {
+      "year": 2051,
+      "population": 35265742
+    },
+    {
+      "year": 2052,
+      "population": 35609629
+    },
+    {
+      "year": 2053,
+      "population": 35947390
+    },
+    {
+      "year": 2054,
+      "population": 36278308
+    },
+    {
+      "year": 2055,
+      "population": 36601821
+    },
+    {
+      "year": 2056,
+      "population": 36917419
+    },
+    {
+      "year": 2057,
+      "population": 37224617
+    },
+    {
+      "year": 2058,
+      "population": 37523200
+    },
+    {
+      "year": 2059,
+      "population": 37812968
+    },
+    {
+      "year": 2060,
+      "population": 38093867
+    },
+    {
+      "year": 2061,
+      "population": 38365923
+    },
+    {
+      "year": 2062,
+      "population": 38629126
+    },
+    {
+      "year": 2063,
+      "population": 38883572
+    },
+    {
+      "year": 2064,
+      "population": 39129491
+    },
+    {
+      "year": 2065,
+      "population": 39367210
+    },
+    {
+      "year": 2066,
+      "population": 39597013
+    },
+    {
+      "year": 2067,
+      "population": 39819114
+    },
+    {
+      "year": 2068,
+      "population": 40033700
+    },
+    {
+      "year": 2069,
+      "population": 40241090
+    },
+    {
+      "year": 2070,
+      "population": 40441646
+    },
+    {
+      "year": 2071,
+      "population": 40635560
+    },
+    {
+      "year": 2072,
+      "population": 40822930
+    },
+    {
+      "year": 2073,
+      "population": 41003762
+    },
+    {
+      "year": 2074,
+      "population": 41178169
+    },
+    {
+      "year": 2075,
+      "population": 41346283
+    },
+    {
+      "year": 2076,
+      "population": 41508012
+    },
+    {
+      "year": 2077,
+      "population": 41663212
+    },
+    {
+      "year": 2078,
+      "population": 41811667
+    },
+    {
+      "year": 2079,
+      "population": 41953263
+    },
+    {
+      "year": 2080,
+      "population": 42087917
+    },
+    {
+      "year": 2081,
+      "population": 42215354
+    },
+    {
+      "year": 2082,
+      "population": 42335350
+    },
+    {
+      "year": 2083,
+      "population": 42447645
+    },
+    {
+      "year": 2084,
+      "population": 42552069
+    },
+    {
+      "year": 2085,
+      "population": 42648488
+    },
+    {
+      "year": 2086,
+      "population": 42736624
+    },
+    {
+      "year": 2087,
+      "population": 42816382
+    },
+    {
+      "year": 2088,
+      "population": 42887673
+    },
+    {
+      "year": 2089,
+      "population": 42950418
+    },
+    {
+      "year": 2090,
+      "population": 43004585
+    },
+    {
+      "year": 2091,
+      "population": 43050063
+    },
+    {
+      "year": 2092,
+      "population": 43086960
+    },
+    {
+      "year": 2093,
+      "population": 43115418
+    },
+    {
+      "year": 2094,
+      "population": 43135507
+    },
+    {
+      "year": 2095,
+      "population": 43147313
+    },
+    {
+      "year": 2096,
+      "population": 43150846
+    },
+    {
+      "year": 2097,
+      "population": 43146380
+    },
+    {
+      "year": 2098,
+      "population": 43134266
+    },
+    {
+      "year": 2099,
+      "population": 43114676
+    },
+    {
+      "year": 2100,
+      "population": 43087686
+    }
+  ]
+}
