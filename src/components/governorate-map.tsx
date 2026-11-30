@@ -67,10 +67,10 @@ export default function GovernorateMap() {
             const select = () => setSelectedRegion(active ? "" : region.code)
             return (
               <path key={region.code} d={mapPaths[region.code]} fill={fill} fillRule="evenodd"
-                stroke={active ? "#083d33" : "#fff"} strokeWidth={active ? 3 : 1}
+                stroke={active ? "#152f29" : "#59736a"} strokeWidth={active ? 3 : 1.5}
                 role="button" tabIndex={0} aria-pressed={active}
                 aria-label={`${region.name[language]} · ${number.format(population)}`}
-                className="cursor-pointer hover:brightness-90 focus-visible:stroke-[#083d33] focus-visible:stroke-[3]"
+                className="cursor-pointer hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d43]"
                 onClick={select}
                 onKeyDown={event => {
                   if (event.key === "Enter" || event.key === " ") {

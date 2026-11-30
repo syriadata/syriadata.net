@@ -234,7 +234,8 @@ export default function Guide() {
                         alt=""
                         onError={event => {
                           const image = event.currentTarget;
-                          if (image.getAttribute('src') !== '/globe.svg') image.src = '/globe.svg';
+                          const fallback = publicAssetPath('/globe.svg');
+                          if (image.getAttribute('src') !== fallback) image.src = fallback;
                         }}
                         width={80}
                         height={80}
