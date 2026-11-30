@@ -42,3 +42,4 @@ next-env.d.ts
 
 # Python data preparation
 __pycache__/
+/landscan-mosaic_global-2025-assets.zip

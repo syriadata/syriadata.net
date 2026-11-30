@@ -1,16 +1,29 @@
-# Governorate population map draft
+# Governorate population map
 
-The map component and boundary data are under `src/components/drafts/` and `src/data/drafts/`. They stay outside the public statistics routes and downloadable assets until the counts are verified.
+The map on `/stats/` uses the ambient layer of Oak Ridge National Laboratory’s **LandScan Mosaic 2025: Global Dynamic Population, Version 1.0**, released on 7 August 2026 for reference year 2025. It models the average number of people present over a 24-hour period. The source is the ambient GeoTIFF inside the supplied global archive, with 3-arc-second WGS 84 cells and values in people per cell. The earlier draft specified the separate Syria v2 product. This map uses the global release and carries its DOI and license. [ORNL dataset record](https://impact.ornl.gov/en/datasets/landscan-mosaic-2025-global-dynamic-populationlandscan-mosaic-pop/) · [ORNL methodology](https://doi.org/10.1038/s41598-025-28125-z) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-- [ ] Obtain the 2025 **LandScan Mosaic Syria v2** population-count GeoTIFF. Verify the layer, reference year, and redistribution terms against the ORNL documentation. [ORNL LandScan](https://landscan.ornl.gov/)
-- [ ] Aggregate cells by their centres against the 14 full-resolution OCHA ADM1 boundaries. Check coverage, nodata, unassigned population and the sum of the governorate estimates. [OCHA COD-AB](https://data.humdata.org/dataset/cod-ab-syr)
-- [ ] After verification, add the bilingual map and attributed aggregate download to `/stats/`. Add the WorldPop source choice once its layer has been selected and validated.
+The aggregation uses the full-resolution OCHA Syria COD-AB v02 ADM1 polygons. Each cell is assigned to the governorate containing its centre. The map uses simplified outlines for display. The download reports whole-person estimates rounded by governorate, then adds the rounded estimates for the total. [OCHA Syria boundaries](https://data.humdata.org/dataset/cod-ab-syr) · [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)
+
+## Coverage checks
+
+- The 14 ADM1 polygons have no area overlap and their union equals OCHA’s ADM0 boundary. The ADM1 cell assignments reproduce the total from an independent ADM0 mask.
+- Of the 26,759,218 cell centres within ADM0, 26,758,935 have valid values and 283 are marked as no data. These are 280 cells in Lattakia and three in Tartous. Valid zero counts are included in the coverage check. No in-country cells were left unassigned.
+- Within the rectangular read window, 14,190,334.435787 modelled people fall in cells outside the OCHA national mask. Those cells are excluded and the figure includes areas in neighbouring countries. The in-boundary unrounded total is 25,178,766.584103. The sum of the 14 rounded estimates is **25,178,769**.
+
+The aggregate JSON records the source files, SHA-256 digests, licenses, and coverage checks. WorldPop remains pending selection and validation of a source layer.
+
+## Reproduce the site data
+
+Download the [full-resolution OCHA GeoJSON archive](https://data.humdata.org/dataset/356a63e9-90aa-4b9c-a938-58ef24469c00/resource/ab4b6f19-3854-4b2b-8f5c-b5dc474a4c0c/download/syr_admin_boundaries.geojson.zip). Place it alongside the original LandScan download or provide absolute paths. The script reads only the needed raster tiles for aggregation and streams the ambient member to calculate its digest.
 
 ```sh
-uv run --with shapely --with rasterio python scripts/build-governorates.py \
-  syr_admin_boundaries.geojson.zip src/data/drafts/syria-governorates.json \
-  --raster /path/to/verified-population-count.tif
+uv run --with shapely==2.2.0 --with rasterio==1.5.2 python scripts/build-governorates.py \
+  syr_admin_boundaries.geojson.zip src/data/syria-governorate-paths.json \
+  --landscan landscan-mosaic_global-2025-assets.zip \
+  --population-output public/data/syria-governorate-population-landscan2025.json
 npm test
 ```
 
-The command without the raster generates the boundary preview with unavailable population values.
+## Preview
+
+Use `NEXT_PUBLIC_BASE_PATH=/syriadata-preview npm run build` for the separate GitHub Pages project preview of the `development` branch. Publish the contents of `out/` with `.nojekyll` and omit the production `CNAME` file from the preview deployment.

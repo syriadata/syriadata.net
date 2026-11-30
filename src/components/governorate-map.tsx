@@ -2,7 +2,9 @@
 
 import { useState } from "react"
 import { useLanguage } from "@/contexts/LanguageContext"
-import map from "@/data/drafts/syria-governorates.json"
+import paths from "@/data/syria-governorate-paths.json"
+import { publicAssetPath } from "@/lib/utils"
+import map from "../../public/data/syria-governorate-population-landscan2025.json"
 
 const bands = [
   { limit: 500_000, color: "#dcefe9", en: "Under 0.5m", ar: "أقل من ٠٫٥ مليون" },
@@ -15,38 +17,32 @@ const bands = [
 const text = {
   ar: {
     mapTitle: "السكان حسب المحافظة",
-    mapDescription: "LandScan Mosaic Syria v2 · ٢٠٢٥",
-    missing: "تقديرات السكان بانتظار التحقق من ملف بيانات LandScan Mosaic Syria v2. اختر محافظة لعرض حدودها ورمزها.",
+    mapDescription: "متوسط عدد السكان على مدار ٢٤ ساعة من LandScan Mosaic لعام ٢٠٢٥، الإصدار العالمي ١٫٠.",
     selectRegion: "المحافظة",
     allRegions: "جميع المحافظات",
     estimate: "تقدير عدد السكان",
     total: "مجموع سكان المحافظات الـ١٤",
     boundarySource: "الحدود الإدارية من أوتشا",
-    mapSource: "LandScan من مختبر أوك ريدج",
-    mapMethod: "يُسند عدد سكان كل خلية إلى المحافظة التي يقع فيها مركزها. تُستبعد الخلايا خارج حدود المحافظات. عُرضت الحدود بصورة مبسّطة على الخريطة.",
+    mapSource: "LandScan Mosaic من مختبر أوك ريدج الوطني",
+    mapCoverage: (count: string) => `توجد ${count} خلية بلا بيانات داخل الحدود الإدارية. عُرضت الحدود بصورة مبسّطة على الخريطة.`,
+    download: "تنزيل تقديرات المحافظات (JSON)",
   },
   en: {
     mapTitle: "Population by governorate",
-    mapDescription: "LandScan Mosaic Syria v2 · 2025",
-    missing: "Population estimates are pending verification of the LandScan Mosaic Syria v2 count raster. Select a governorate to see its boundary and code.",
+    mapDescription: "Modelled 24-hour average population from LandScan Mosaic 2025, global version 1.0.",
     selectRegion: "Governorate",
     allRegions: "All governorates",
     estimate: "Estimated population",
     total: "Total across the 14 governorates",
     boundarySource: "OCHA administrative boundaries",
-    mapSource: "ORNL LandScan",
-    mapMethod: "Each count cell is assigned to the governorate containing its centre. Cells outside the governorate boundaries are excluded. The map uses simplified outlines for display.",
+    mapSource: "LandScan Mosaic from Oak Ridge National Laboratory",
+    mapCoverage: (count: string) => `There are ${count} cells with no data inside the administrative boundaries. The map uses simplified outlines for display.`,
+    download: "Download governorate estimates (JSON)",
   },
 }
 
-interface Governorate {
-  code: string
-  name: { ar: string; en: string }
-  path: string
-  population: number | null
-}
-
-const governorates: Governorate[] = map.governorates
+const governorates = map.governorates
+const mapPaths: Record<string, string> = paths
 
 export default function GovernorateMap() {
   const { language } = useLanguage()
@@ -54,7 +50,7 @@ export default function GovernorateMap() {
   const number = new Intl.NumberFormat(language === "ar" ? "ar-SY" : "en", { maximumFractionDigits: 0 })
   const [selectedRegion, setSelectedRegion] = useState("")
   const selected = governorates.find(region => region.code === selectedRegion)
-  const selectedPopulation: number | null = selected ? selected.population : map.total
+  const selectedPopulation = selected?.population ?? map.total
 
   return (
     <section id="governorates" aria-labelledby="map-title" className="space-y-4 rounded-xl border bg-card p-4 sm:p-7">
@@ -67,13 +63,13 @@ export default function GovernorateMap() {
           {governorates.map(region => {
             const active = region.code === selectedRegion
             const population = region.population
-            const fill = population === null ? "#d6e3dc" : bands.find(band => population < band.limit)?.color
+            const fill = bands.find(band => population < band.limit)?.color
             const select = () => setSelectedRegion(active ? "" : region.code)
             return (
-              <path key={region.code} d={region.path} fill={fill} fillRule="evenodd"
+              <path key={region.code} d={mapPaths[region.code]} fill={fill} fillRule="evenodd"
                 stroke={active ? "#083d33" : "#fff"} strokeWidth={active ? 3 : 1}
                 role="button" tabIndex={0} aria-pressed={active}
-                aria-label={population === null ? region.name[language] : `${region.name[language]} · ${number.format(population)}`}
+                aria-label={`${region.name[language]} · ${number.format(population)}`}
                 className="cursor-pointer hover:brightness-90 focus-visible:stroke-[#083d33] focus-visible:stroke-[3]"
                 onClick={select}
                 onKeyDown={event => {
@@ -98,25 +94,20 @@ export default function GovernorateMap() {
           </div>
           <div aria-live="polite" className="rounded-lg bg-muted p-4">
             <p className="font-semibold">{selected?.name[language] ?? labels.allRegions}</p>
-            {selected && <p dir="ltr" className="text-start text-sm text-muted-foreground">{selected.code}</p>}
-            {selectedPopulation !== null && (
-              <>
-                <p className="mt-2 text-2xl font-bold tabular-nums">{number.format(selectedPopulation)}</p>
-                <p className="text-sm">{selected ? labels.estimate : labels.total}</p>
-              </>
-            )}
+            {selected && <p className="text-sm text-muted-foreground"><bdi>{selected.code}</bdi></p>}
+            <p className="mt-2 text-2xl font-bold tabular-nums">{number.format(selectedPopulation)}</p>
+            <p className="text-sm">{selected ? labels.estimate : labels.total}</p>
           </div>
-          {map.raster ? (
-            <ul className="space-y-1 text-sm">
-              {bands.map(band => <li key={band.color} className="flex items-center gap-2"><span className="size-3 rounded-sm" style={{ backgroundColor: band.color }} />{band[language]}</li>)}
-            </ul>
-          ) : <p className="text-sm text-muted-foreground">{labels.missing}</p>}
+          <ul className="space-y-1 text-sm">
+            {bands.map(band => <li key={band.color} className="flex items-center gap-2"><span className="size-3 rounded-sm" style={{ backgroundColor: band.color }} />{band[language]}</li>)}
+          </ul>
         </div>
       </div>
-      {map.raster && <p className="text-sm text-muted-foreground">{labels.mapMethod}</p>}
+      <p className="text-sm text-muted-foreground">{map.method[language]} {labels.mapCoverage(number.format(map.coverage.noDataCells))}</p>
       <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm underline underline-offset-2">
+        <a href={map.raster.sourceUrl}>{labels.mapSource}</a>
         <a href={map.boundaries.sourceUrl}>{labels.boundarySource}</a>
-        <a href="https://landscan.ornl.gov/">{labels.mapSource}</a>
+        <a href={publicAssetPath("/data/syria-governorate-population-landscan2025.json")} download>{labels.download}</a>
       </div>
     </section>
   )

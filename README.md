@@ -23,7 +23,7 @@ The default build uses the tracked public snapshot in `src/data/guide-sources.js
 ## Statistics data
 
 - The national comparison uses the common years in the UN WPP 2024 series and the U.S. Census Bureau IDB November 2026 release. Both are midyear populations. The chart marks the UN medium projections beginning in 2024. The source fields and download URLs are recorded in the JSON under `public/data/`. Reproduce the second series with `python3 scripts/import-census-population.py idbzip.zip public/data/syria-population-idb2026.json`. [UN WPP](https://population.un.org/wpp/) · [IDB release notes](https://www.census.gov/programs-surveys/international-programs/data/tools/international-data-base/idb-release-notes/2026.html)
-- The governorate map is tracked in the [draft and data checklist](docs/governorate-map.md).
+- The governorate map uses modelled 2025 ambient population from ORNL LandScan Mosaic and OCHA administrative boundaries. See the [source, coverage checks and reproduction steps](docs/governorate-map.md).
 
 ## Production cutover
 

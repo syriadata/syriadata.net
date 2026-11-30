@@ -1,8 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import GovernorateMap from "@/components/governorate-map"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { commonPopulationYears } from "@/lib/population"
+import { publicAssetPath } from "@/lib/utils"
 import un from "../../../public/data/syria-demographics-wpp2024.json"
 import census from "../../../public/data/syria-population-idb2026.json"
 
@@ -75,6 +77,8 @@ export default function Statistics() {
     <main className="container max-w-[1120px] space-y-10 px-4 py-8 sm:py-12">
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{labels.title}</h1>
 
+      <GovernorateMap />
+
       <section id="population-history" aria-labelledby="history-title" className="space-y-4 rounded-xl border bg-card p-4 sm:p-7">
         <div>
           <h2 id="history-title" className="text-2xl font-bold">{labels.chartTitle}</h2>
@@ -116,8 +120,8 @@ export default function Statistics() {
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm underline underline-offset-2">
           <a href={un.methodology_url}>{labels.un}</a>
           <a href={census.source_url}>{labels.idb}</a>
-          <a href="/data/syria-demographics-wpp2024.json" download>{labels.downloadUn}</a>
-          <a href="/data/syria-population-idb2026.json" download>{labels.downloadCensus}</a>
+          <a href={publicAssetPath("/data/syria-demographics-wpp2024.json")} download>{labels.downloadUn}</a>
+          <a href={publicAssetPath("/data/syria-population-idb2026.json")} download>{labels.downloadCensus}</a>
         </div>
         <details>
           <summary className="cursor-pointer font-medium">{labels.dataTable}</summary>

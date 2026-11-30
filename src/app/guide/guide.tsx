@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import Image from 'next/image';
+import { publicAssetPath } from '@/lib/utils';
 import { Check, Plus } from 'lucide-react';
 import sources from '@/data/guide-sources.json';
 
@@ -229,7 +230,7 @@ export default function Guide() {
                   <div className="flex items-center gap-2">
                     {source.logo && (
                       <Image
-                        src={source.logo}
+                        src={publicAssetPath(source.logo)}
                         alt=""
                         onError={event => {
                           const image = event.currentTarget;

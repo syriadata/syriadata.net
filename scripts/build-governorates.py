@@ -1,32 +1,45 @@
-"""Build the governorate map from OCHA ADM1 and the ORNL Mosaic v2 count raster."""
+"""Build the Syria governorate map from OCHA COD-AB and LandScan Mosaic 2025."""
 
 import argparse
 import hashlib
 import json
-from math import cos, radians
+from math import cos, isclose, radians
 from pathlib import Path
 from zipfile import ZipFile
 
 from shapely import coverage_is_valid, coverage_simplify, union_all
-from shapely.geometry import shape, mapping
+from shapely.geometry import mapping, shape
 
-BOUNDARY_URL = "https://data.humdata.org/dataset/cod-ab-syr"
-RASTER_URL = "https://landscan.ornl.gov/"
 CODES = [f"SY{index:02d}" for index in range(1, 15)]
+AMBIENT_MEMBER = "landscan-mosaic-2025/ambient/landscan-mosaic-2025-ambient.tif"
+RASTER_URL = "https://doi.org/10.48690/LSM/1MHC-AQ17"
+BOUNDARIES = {
+    "source": "OCHA / HDX Syria COD-AB v02",
+    "sourceUrl": "https://data.humdata.org/dataset/cod-ab-syr",
+    "license": "CC BY 3.0 IGO",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+}
 
 
 def load_boundaries(archive):
     with ZipFile(archive) as zipped:
         collection = json.loads(zipped.read("syr_admin1.geojson"))
+        country, = json.loads(zipped.read("syr_admin0.geojson"))["features"]
     features = sorted(collection["features"], key=lambda feature: feature["properties"]["adm1_pcode"])
     if [feature["properties"]["adm1_pcode"] for feature in features] != CODES:
         raise ValueError("Expected all fourteen unique OCHA governorate P-codes")
     geometries = [shape(feature["geometry"]) for feature in features]
-    if any(geometry.is_empty or not geometry.is_valid for geometry in geometries):
-        raise ValueError("OCHA governorate geometry is invalid")
-    if abs(sum(geometry.area for geometry in geometries) - union_all(geometries).area) > 1e-8:
+    national_boundary = shape(country["geometry"])
+    if any(feature["properties"]["version"] != "v02" for feature in [country, *features]):
+        raise ValueError("Expected OCHA COD-AB v02 boundaries")
+    if any(geometry.is_empty or not geometry.is_valid for geometry in [national_boundary, *geometries]):
+        raise ValueError("OCHA boundary geometry is invalid")
+    union = union_all(geometries)
+    if not isclose(sum(geometry.area for geometry in geometries), union.area, abs_tol=1e-8, rel_tol=0):
         raise ValueError("OCHA governorate polygons overlap")
-    return features, geometries
+    if not union.equals(national_boundary):
+        raise ValueError("OCHA governorates do not cover the national boundary")
+    return features, geometries, national_boundary
 
 
 def map_paths(geometries):
@@ -49,66 +62,121 @@ def map_paths(geometries):
     return [polygon_paths(geometry) for geometry in display]
 
 
-def count_population(geometries, raster):
+def count_population(geometries, national_boundary, archive):
     import numpy as np
     import rasterio
-    from rasterio.features import rasterize
-    from rasterio.warp import transform_geom
+    from rasterio.features import geometry_window, rasterize
+    from rasterio.transform import from_origin
+    from rasterio.windows import Window
 
-    totals = np.zeros(len(geometries) + 1, dtype="float64")
-    with rasterio.open(raster) as source:
-        if source.count != 1 or source.crs is None:
-            raise ValueError("Expected the single-band georeferenced population-count raster")
-        zones = [(transform_geom("EPSG:4326", source.crs, mapping(geometry)), index)
-                 for index, geometry in enumerate(geometries, start=1)]
-        for _, window in source.block_windows(1):
+    zones = [(mapping(geometry), index) for index, geometry in enumerate(geometries, start=1)]
+    country = mapping(national_boundary)
+    totals = np.zeros(len(zones) + 1, dtype="float64")
+    valid_cells = np.zeros(len(totals), dtype="int64")
+    no_data_cells = np.zeros(len(totals), dtype="int64")
+    outside_population = 0.0
+    national_population = 0.0
+
+    # GDAL can read the full-resolution tiles directly from the local ZIP.
+    with rasterio.open(f"/vsizip/{archive.resolve()}/{AMBIENT_MEMBER}") as source:
+        tags = source.tags()
+        if (source.count != 1 or source.crs is None or source.crs.to_epsg() != 4326
+                or source.shape != (216_000, 432_000)
+                or not source.transform.almost_equals(from_origin(-180, 90, 1 / 1200, 1 / 1200), precision=1e-12)
+                or source.nodata != -9999 or source.scales != (1.0,) or source.offsets != (0.0,)
+                or tags.get("DOI", "").lower() != RASTER_URL.lower()
+                or tags.get("YEAR") != "2025" or tags.get("PRODUCT") != "ambient population"
+                or tags.get("UNITS") != "persons per pixel" or tags.get("AGGREGATION") != "sum"):
+            raise ValueError("Expected the native 2025 LandScan Mosaic global ambient population-count layer")
+
+        extent = geometry_window(source, [country], boundless=True)
+        if extent != geometry_window(source, [country]):
+            raise ValueError("The raster does not cover the OCHA national extent")
+        block_height = source.block_shapes[0][0]
+        first_row, end_row = int(extent.row_off), int(extent.row_off + extent.height)
+        for row in range(first_row, end_row, block_height):
+            window = Window(extent.col_off, row, extent.width, min(block_height, end_row - row))
             values = source.read(1, window=window, masked=True)
-            valid = ~np.ma.getmaskarray(values)
+            missing = np.ma.getmaskarray(values)
+            valid = ~missing
             if not np.isfinite(values.data[valid]).all() or (values.data[valid] < 0).any():
                 raise ValueError("Raster contains invalid population counts")
-            labels = rasterize(zones, out_shape=values.shape,
-                               transform=source.window_transform(window), dtype="uint8")
-            totals += np.bincount(labels[valid], weights=values.data[valid], minlength=len(totals))
-        if np.any(totals[1:] <= 0):
-            raise ValueError("At least one governorate has no population counts")
-        with raster.open("rb") as file:
-            digest = hashlib.file_digest(file, "sha256").hexdigest()
-        return totals.tolist(), {
-            "source": "Oak Ridge National Laboratory, LandScan Mosaic Syria v2, 2025",
-            "sourceUrl": RASTER_URL,
-            "file": raster.name,
-            "sha256": digest,
-            "crs": str(source.crs),
-            "unassignedPopulation": float(totals[0]),
-        }
+            grid = dict(out_shape=values.shape, transform=source.window_transform(window), dtype="uint8")
+            labels = rasterize(zones, **grid)
+            in_syria = rasterize([country], **grid).astype(bool)
+            if np.any((labels != 0) & ~in_syria):
+                raise ValueError("An assigned cell is outside the OCHA national boundary")
+            counted = in_syria & valid
+            totals += np.bincount(labels[counted], weights=values.data[counted], minlength=len(totals))
+            valid_cells += np.bincount(labels[counted], minlength=len(totals))
+            no_data_cells += np.bincount(labels[in_syria & missing], minlength=len(totals))
+            national_population += values.data[counted].sum(dtype="float64")
+            outside_population += values.data[~in_syria & valid].sum(dtype="float64")
+
+    if not np.all(totals[1:] > 0) or valid_cells[0] or no_data_cells[0]:
+        raise ValueError("The ADM1 labels must assign every in-country cell and each governorate must have population")
+    if not isclose(float(totals[1:].sum()), national_population, abs_tol=1e-5, rel_tol=0):
+        raise ValueError("Summed governorate counts do not match the independent ADM0 mask")
+
+    with ZipFile(archive) as zipped, zipped.open(AMBIENT_MEMBER) as file:
+        digest = hashlib.file_digest(file, "sha256").hexdigest()
+    raster = {
+        "source": "Oak Ridge National Laboratory, LandScan Mosaic 2025: Global Dynamic Population, Version 1.0",
+        "sourceUrl": RASTER_URL,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "referenceYear": 2025,
+        "releaseDate": "2026-08-07",
+        "layer": "ambient",
+        "resolutionArcSeconds": 3,
+        "unit": "persons per cell",
+        "file": AMBIENT_MEMBER,
+        "sha256": digest,
+    }
+    coverage = {
+        "validCells": int(valid_cells.sum()),
+        "noDataCells": int(no_data_cells.sum()),
+        "noDataByGovernorate": {code: int(count) for code, count in zip(CODES, no_data_cells[1:], strict=True) if count},
+        "unassignedPopulation": float(totals[0]),
+        "unroundedPopulation": round(national_population, 6),
+        "excludedPopulationInBoundingBox": round(outside_population, 6),
+    }
+    return [round(float(value)) for value in totals[1:]], raster, coverage
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("boundaries", type=Path, help="HDX syr_admin_boundaries.geojson.zip")
-    parser.add_argument("output", type=Path)
-    parser.add_argument("--raster", type=Path, help="Verified 2025 LandScan Mosaic Syria v2 count GeoTIFF")
+    parser.add_argument("output", type=Path, help="Simplified SVG paths keyed by OCHA P-code")
+    parser.add_argument("--landscan", type=Path, help="ORNL landscan-mosaic_global-2025-assets.zip")
+    parser.add_argument("--population-output", type=Path, help="Attributed governorate estimates JSON")
     args = parser.parse_args()
+    if bool(args.landscan) != bool(args.population_output):
+        parser.error("--landscan and --population-output must be used together")
 
-    features, geometries = load_boundaries(args.boundaries)
-    paths = map_paths(geometries)
-    populations, raster = [None] * len(CODES), None
-    if args.raster:
-        totals, raster = count_population(geometries, args.raster)
-        populations = [round(value) for value in totals[1:]]
-
-    governorates = [
-        {"code": props["adm1_pcode"], "name": {"ar": props["adm1_name1"], "en": props["adm1_name"]},
-         "path": path, "population": population}
-        for props, path, population in zip((f["properties"] for f in features), paths, populations, strict=True)
-    ]
-    dataset = {
-        "boundaries": {"source": "OCHA / HDX Syria COD-AB v02", "sourceUrl": BOUNDARY_URL},
-        "raster": raster,
-        "total": sum(populations) if raster else None,
-        "governorates": governorates,
-    }
-    args.output.write_text(json.dumps(dataset, ensure_ascii=False, separators=(",", ":")) + "\n")
+    features, geometries, country = load_boundaries(args.boundaries)
+    paths = dict(zip(CODES, map_paths(geometries), strict=True))
+    if args.landscan:
+        populations, raster, coverage = count_population(geometries, country, args.landscan)
+        with args.boundaries.open("rb") as file:
+            boundaries = {**BOUNDARIES, "sha256": hashlib.file_digest(file, "sha256").hexdigest()}
+        dataset = {
+            "raster": raster,
+            "boundaries": boundaries,
+            "method": {
+                "ar": "جُمعت تقديرات السكان على مدار ٢٤ ساعة بإسناد كل خلية إلى المحافظة التي يقع فيها مركزها. استُبعدت الخلايا خارج الحدود والخلايا التي لا تتوفر لها بيانات. قُرّب تقدير كل محافظة إلى أقرب عدد صحيح ثم جُمعت القيم المقرّبة.",
+                "en": "Modelled 24-hour average population counts were summed by the governorate containing each cell centre. Cells outside the boundaries and cells with no data were excluded. Each governorate estimate was rounded to the nearest person, then the rounded values were added.",
+            },
+            "coverage": coverage,
+            "total": sum(populations),
+            "governorates": [
+                {"code": props["adm1_pcode"], "name": {"ar": props["adm1_name1"], "en": props["adm1_name"]},
+                 "population": population}
+                for props, population in zip((feature["properties"] for feature in features), populations, strict=True)
+            ],
+        }
+        args.population_output.write_text(json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(paths, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

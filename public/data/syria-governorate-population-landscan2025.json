@@ -1,0 +1,152 @@
+{
+  "raster": {
+    "source": "Oak Ridge National Laboratory, LandScan Mosaic 2025: Global Dynamic Population, Version 1.0",
+    "sourceUrl": "https://doi.org/10.48690/LSM/1MHC-AQ17",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "referenceYear": 2025,
+    "releaseDate": "2026-08-07",
+    "layer": "ambient",
+    "resolutionArcSeconds": 3,
+    "unit": "persons per cell",
+    "file": "landscan-mosaic-2025/ambient/landscan-mosaic-2025-ambient.tif",
+    "sha256": "55a6b9dea22b2992da48c9237b2cc24baca359a2608ba91ee1ba2292ba466650"
+  },
+  "boundaries": {
+    "source": "OCHA / HDX Syria COD-AB v02",
+    "sourceUrl": "https://data.humdata.org/dataset/cod-ab-syr",
+    "license": "CC BY 3.0 IGO",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "sha256": "448f0603d6c2866c095bf684ba7c7d3875656a3a145a7bba1cd5516ffcf7ee29"
+  },
+  "method": {
+    "ar": "جُمعت تقديرات السكان على مدار ٢٤ ساعة بإسناد كل خلية إلى المحافظة التي يقع فيها مركزها. استُبعدت الخلايا خارج الحدود والخلايا التي لا تتوفر لها بيانات. قُرّب تقدير كل محافظة إلى أقرب عدد صحيح ثم جُمعت القيم المقرّبة.",
+    "en": "Modelled 24-hour average population counts were summed by the governorate containing each cell centre. Cells outside the boundaries and cells with no data were excluded. Each governorate estimate was rounded to the nearest person, then the rounded values were added."
+  },
+  "coverage": {
+    "validCells": 26758935,
+    "noDataCells": 283,
+    "noDataByGovernorate": {
+      "SY06": 280,
+      "SY10": 3
+    },
+    "unassignedPopulation": 0.0,
+    "unroundedPopulation": 25178766.584103,
+    "excludedPopulationInBoundingBox": 14190334.435787
+  },
+  "total": 25178769,
+  "governorates": [
+    {
+      "code": "SY01",
+      "name": {
+        "ar": "دمشق",
+        "en": "Damascus"
+      },
+      "population": 853768
+    },
+    {
+      "code": "SY02",
+      "name": {
+        "ar": "حلب",
+        "en": "Aleppo"
+      },
+      "population": 4726864
+    },
+    {
+      "code": "SY03",
+      "name": {
+        "ar": "ريف دمشق",
+        "en": "Rural Damascus"
+      },
+      "population": 3288302
+    },
+    {
+      "code": "SY04",
+      "name": {
+        "ar": "حمص",
+        "en": "Homs"
+      },
+      "population": 2229148
+    },
+    {
+      "code": "SY05",
+      "name": {
+        "ar": "حماة",
+        "en": "Hama"
+      },
+      "population": 1965768
+    },
+    {
+      "code": "SY06",
+      "name": {
+        "ar": "اللاذقية",
+        "en": "Lattakia"
+      },
+      "population": 1170909
+    },
+    {
+      "code": "SY07",
+      "name": {
+        "ar": "إدلب",
+        "en": "Idleb"
+      },
+      "population": 1806609
+    },
+    {
+      "code": "SY08",
+      "name": {
+        "ar": "الحسكة",
+        "en": "Al-Hasakeh"
+      },
+      "population": 1778227
+    },
+    {
+      "code": "SY09",
+      "name": {
+        "ar": "دير الزور",
+        "en": "Deir-ez-Zor"
+      },
+      "population": 1692873
+    },
+    {
+      "code": "SY10",
+      "name": {
+        "ar": "طرطوس",
+        "en": "Tartous"
+      },
+      "population": 1768226
+    },
+    {
+      "code": "SY11",
+      "name": {
+        "ar": "الرقة",
+        "en": "Ar-Raqqa"
+      },
+      "population": 1348463
+    },
+    {
+      "code": "SY12",
+      "name": {
+        "ar": "درعا",
+        "en": "Dar'a"
+      },
+      "population": 1456472
+    },
+    {
+      "code": "SY13",
+      "name": {
+        "ar": "السويداء",
+        "en": "As-Sweida"
+      },
+      "population": 708355
+    },
+    {
+      "code": "SY14",
+      "name": {
+        "ar": "القنيطرة",
+        "en": "Quneitra"
+      },
+      "population": 384785
+    }
+  ]
+}

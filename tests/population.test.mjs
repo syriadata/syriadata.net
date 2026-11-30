@@ -24,15 +24,19 @@ test("the published comparison has distinct figures from the two source releases
   assert.equal(un.observations.find(row => row.year === 2024).status, "medium_projection")
 })
 
-test("the draft map has 14 unique OCHA governorates and reports complete estimates or unavailable", () => {
-  const { governorates, raster, total } = JSON.parse(readFileSync(new URL("../src/data/drafts/syria-governorates.json", import.meta.url)))
-  assert.deepEqual(governorates.map(row => row.code).sort(), Array.from({ length: 14 }, (_, i) => `SY${String(i + 1).padStart(2, "0")}`))
-  assert.ok(governorates.every(row => row.name.ar && row.name.en && row.path.startsWith("M")))
-  if (raster) {
-    assert.ok(governorates.every(row => Number.isFinite(row.population) && row.population > 0))
-    assert.equal(total, governorates.reduce((sum, row) => sum + row.population, 0))
-  } else {
-    assert.equal(total, null)
-    assert.ok(governorates.every(row => row.population === null))
-  }
+test("the published LandScan ambient estimates and map cover the same 14 OCHA governorates", () => {
+  const { governorates, raster, coverage, total } = readData("syria-governorate-population-landscan2025")
+  const paths = JSON.parse(readFileSync(new URL("../src/data/syria-governorate-paths.json", import.meta.url)))
+  const codes = Array.from({ length: 14 }, (_, i) => `SY${String(i + 1).padStart(2, "0")}`)
+  assert.deepEqual(governorates.map(row => row.code), codes)
+  assert.deepEqual(Object.keys(paths).sort(), codes)
+  assert.ok(Object.values(paths).every(path => path.startsWith("M")))
+  assert.ok(governorates.every(row => row.name.ar && row.name.en && Number.isSafeInteger(row.population) && row.population > 0))
+  assert.equal(raster.sourceUrl.toLowerCase(), "https://doi.org/10.48690/lsm/1mhc-aq17")
+  assert.equal(raster.layer, "ambient")
+  assert.equal(raster.referenceYear, 2025)
+  assert.equal(coverage.unassignedPopulation, 0)
+  assert.equal(coverage.noDataCells, 283)
+  assert.equal(total, 25_178_769)
+  assert.equal(total, governorates.reduce((sum, row) => sum + row.population, 0))
 })

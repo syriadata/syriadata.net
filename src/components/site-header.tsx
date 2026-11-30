@@ -5,6 +5,7 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/contexts/LanguageContext"
+import { publicAssetPath } from "@/lib/utils"
 
 const pages = [
   { href: "/guide/", en: "Data guide", ar: "دليل البيانات" },
@@ -20,7 +21,7 @@ export default function SiteHeader() {
     <header className="border-b bg-background">
       <div className="container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
         <Link href="/" className="inline-flex items-center">
-          <Image src="/logo-black.png" alt={language === "ar" ? "بيانات سوريا" : "SyriaData"} width={82} height={42} className="h-auto" />
+          <Image src={publicAssetPath("/logo-black.png")} alt={language === "ar" ? "بيانات سوريا" : "SyriaData"} width={82} height={42} className="h-auto" />
         </Link>
         <nav aria-label={language === "ar" ? "القائمة الرئيسية" : "Main navigation"} className="flex items-center gap-3 text-sm sm:gap-6">
           {pages.map(page => (
