@@ -9,13 +9,19 @@ export const statusLabels: Record<Status, Record<Language, string>> = {
 
 export const transitionLabels = { ar: "سنة الانتقال غير محدّدة", en: "transition year unspecified" }
 
-export function indicatorLocale(language: Language) {
+function indicatorLocale(language: Language) {
   return language === "ar" ? "ar-SY-u-nu-arab" : "en"
+}
+
+export function indicatorNumberFormatter(language: Language, options: Intl.NumberFormatOptions = {}) {
+  const formatter = new Intl.NumberFormat(indicatorLocale(language), options)
+  if (language === "en") return formatter.format
+  return (value: number) => formatter.format(value).replace("٫", ".")
 }
 
 export function formatPeriod(period: string, language: Language, short = false) {
   const locale = indicatorLocale(language)
-  if (period.length === 4) return new Intl.NumberFormat(locale, { useGrouping: false }).format(Number(period))
+  if (period.length === 4) return indicatorNumberFormatter(language, { useGrouping: false })(Number(period))
   const date = new Date(`${period.length === 7 ? period + "-01" : period}T00:00:00Z`)
   return new Intl.DateTimeFormat(locale, {
     timeZone: "UTC", year: "numeric", month: short ? "short" : "long",
@@ -42,7 +48,7 @@ export function csvForView(indicator: Indicator, view: IndicatorView): string {
 export function citationForYear(indicator: Indicator, view: IndicatorView, language: Language, shareUrl: string): string {
   const row = view.rows.find(item => item.period === view.period)
   if (!row) return ""
-  const numbers = new Intl.NumberFormat(indicatorLocale(language), { useGrouping: false, maximumFractionDigits: 20 })
+  const numbers = indicatorNumberFormatter(language, { useGrouping: false, maximumFractionDigits: 20 })
   const title = language === "ar" ? `سوريا، ${indicator.title.ar}` : `Syria, ${indicator.title.en}`
   const lines = row.cells.flatMap((cell, index) => {
     if (!cell) return []
@@ -50,7 +56,7 @@ export function citationForYear(indicator: Indicator, view: IndicatorView, langu
     const status = cell.status === "mixed"
       ? `${statusLabels.mixed[language]} · ${transitionLabels[language]}`
       : statusLabels[cell.status][language]
-    return `${title} (${formatPeriod(row.period, language)}). ${numbers.format(cell.value)} ${indicator.unit[language]} (${status}). ${publisher[language]}, ${release[language]}. ${sourceUrl}`
+    return `${title} (${formatPeriod(row.period, language)}). ${numbers(cell.value)} ${indicator.unit[language]} (${status}). ${publisher[language]}, ${release[language]}. ${sourceUrl}`
   })
   return [...lines, shareUrl].join("\n")
 }

@@ -7,7 +7,7 @@ import { useLanguage } from "@/contexts/LanguageContext"
 import basket from "@/data/syria-cost-of-living-wfp.json"
 import { indicatorTitles } from "@/data/indicator-titles.mjs"
 import { indicators } from "@/data/indicators"
-import { formatPeriod, indicatorLocale, statusLabels } from "@/lib/indicator-export"
+import { formatPeriod, indicatorNumberFormatter, statusLabels } from "@/lib/indicator-export"
 import { resolveView } from "@/lib/indicator-view"
 
 const copy = {
@@ -32,7 +32,6 @@ const cardStyle = "group flex flex-col gap-3 rounded-xl border bg-card p-5 hover
 export default function Statistics() {
   const { language } = useLanguage()
   const labels = copy[language]
-  const locale = indicatorLocale(language)
   const dateLabel = (period: string) => formatPeriod(period, language)
   const latestBasket = basket.months.at(-1)!
 
@@ -54,7 +53,7 @@ export default function Statistics() {
               const view = resolveView(indicator, null, null)
               const last = view.rows.at(-1)
               const cell = last?.cells[0]
-              const value = cell && new Intl.NumberFormat(locale, { maximumFractionDigits: indicator.decimals }).format(cell.value)
+              const value = cell && indicatorNumberFormatter(language, { maximumFractionDigits: indicator.decimals })(cell.value)
               const edition = view.series[0].release[language]
               const comparison = view.source === "compare"
               return (

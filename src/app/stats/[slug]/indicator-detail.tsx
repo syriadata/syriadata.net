@@ -5,7 +5,7 @@ import { useState, useSyncExternalStore } from "react"
 import { ArrowDownToLine, Copy, Link2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/contexts/LanguageContext"
-import { citationForYear, csvForView, formatPeriod, indicatorLocale, statusLabels, transitionLabels } from "@/lib/indicator-export"
+import { citationForYear, csvForView, formatPeriod, indicatorNumberFormatter, statusLabels, transitionLabels } from "@/lib/indicator-export"
 import { resolveView, type Indicator, type ViewSource } from "@/lib/indicator-view"
 import { publicAssetPath } from "@/lib/utils"
 import IndicatorChart, { seriesColors } from "./indicator-chart"
@@ -69,8 +69,8 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
   const selectedRow = view.rows[selectedIndex]
   const [feedback, setFeedback] = useState<{ type: "citation" | "share"; copied: boolean; location: string; language: string } | null>(null)
   const visibleFeedback = feedback?.location === location && feedback.language === language ? feedback : null
-  const numbers = new Intl.NumberFormat(indicatorLocale(language), { maximumFractionDigits: indicator.decimals })
-  const axisNumbers = new Intl.NumberFormat(indicatorLocale(language), { maximumFractionDigits: 2 })
+  const numbers = indicatorNumberFormatter(language, { maximumFractionDigits: indicator.decimals })
+  const axisNumbers = indicatorNumberFormatter(language, { maximumFractionDigits: 2 })
   const yearOrPeriod = view.rows.some(row => row.period.length > 4) ? labels.period : labels.year
   const dateLabel = (period: string) => formatPeriod(period, language)
   const scale = indicator.slug === "population" ? 1_000_000 : 1
@@ -152,7 +152,7 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
         </ul>
         {selectedRow ? (
           <>
-            <IndicatorChart view={view} valueLabel={value => axisNumbers.format(value / scale)} periodLabel={period => formatPeriod(period, language, true)} />
+            <IndicatorChart view={view} valueLabel={value => axisNumbers(value / scale)} periodLabel={period => formatPeriod(period, language, true)} />
             <label className="flex items-center gap-3 text-sm font-semibold">
               {yearOrPeriod}
               <input type="range" dir="ltr" min={0} max={view.rows.length - 1} value={selectedIndex}
@@ -164,7 +164,7 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
               {selectedRow.cells.map((cell, index) => cell && (
                 <div key={view.series[index].id}>
                   <dt className="text-sm">{labels.sourceNames[view.series[index].id]} · {statusLabels[cell.status][language]}</dt>
-                  <dd className="text-2xl font-bold tabular-nums"><bdi>{numbers.format(cell.value)}</bdi> <span className="text-sm font-medium">{indicator.unit[language]}</span></dd>
+                  <dd className="text-2xl font-bold tabular-nums"><bdi>{numbers(cell.value)}</bdi> <span className="text-sm font-medium">{indicator.unit[language]}</span></dd>
                 </div>
               ))}
             </dl>
@@ -198,7 +198,7 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
                         <td key={view.series[index].id} className="p-2">
                           {cell ? (
                             <>
-                              <bdi>{numbers.format(cell.value)}</bdi>
+                              <bdi>{numbers(cell.value)}</bdi>
                               {cell.status !== "published" && <span className="block text-xs text-muted-foreground">{statusLabels[cell.status][language]}</span>}
                             </>
                           ) : <span className="text-muted-foreground">{labels.missing}</span>}

@@ -2,7 +2,7 @@
 
 - Make available data about Syria discoverable through one organized gateway. Help researchers find and compare data across publishers and recover dated copies when source pages or downloads disappear.
 - This is the main Next.js repository. Use `/` for the homepage, `/guide/` for the data directory, and `/stats/` for published statistics. Keep the Vercel submission service in its separate repository.
-- Write public content in Arabic first, with equivalent English translations. Default to Arabic and RTL. Use the shared language provider and verify English and LTR, including labels, errors, accessible names and chart controls.
+- Write public content in Arabic first, with equivalent English translations. Default to Arabic and RTL. Use a period as the decimal separator in Arabic numbers. Use the shared language provider and verify English and LTR, including labels, errors, accessible names and chart controls.
 - Reuse shared components, typography and styles. Preserve the static GitHub Pages export and direct navigation to each route.
 - Reuse standard bilingual topic and format categories. Combine synonyms and group mirrors under the original source entry. Record original publisher links and preserve distinct datasets and releases. Keep approved catalog additions bilingual. The checked-in catalog supports local builds. Google Sheets credentials belong in the build environment.
 - Record statistical sources, release versions, definitions, units, geographic and time coverage, and methods. Show each source over its full published coverage. Compare published values with compatible definitions and units over matching reporting periods. Label estimates and projections and show gaps in coverage. Keep unverified features out of public routes and assets.

@@ -6,7 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext"
 import { indicators } from "@/data/indicators"
 import { indicatorTitles } from "@/data/indicator-titles.mjs"
 import basket from "@/data/syria-cost-of-living-wfp.json"
-import { formatPeriod, indicatorLocale } from "@/lib/indicator-export"
+import { formatPeriod, indicatorNumberFormatter } from "@/lib/indicator-export"
 import { resolveView } from "@/lib/indicator-view"
 import map from "../../../../public/data/syria-governorate-population-landscan2025.json"
 import IndicatorChart from "../[slug]/indicator-chart"
@@ -62,10 +62,10 @@ export default function CostOfLiving({ guideHref }: { guideHref?: string }) {
   const month = basket.months.find(item => item.period === period)!
   const currency = t.currency[month.denomination as keyof typeof t.currency]
   const formatMonth = (value: string) => formatPeriod(value, language)
-  const number = new Intl.NumberFormat(indicatorLocale(language), { maximumFractionDigits: 2 })
+  const number = indicatorNumberFormatter(language, { maximumFractionDigits: 2 })
   const values = Object.entries(month.values).sort((a, b) => b[1] - a[1])
   const highest = values[0][1]
-  const source = `${t.bulletin} ${number.format(month.issue)}`
+  const source = `${t.bulletin} ${number(month.issue)}`
 
   return (
     <main className="container mx-auto max-w-5xl space-y-6 px-4 py-8 sm:py-12">
@@ -92,7 +92,7 @@ export default function CostOfLiving({ guideHref }: { guideHref?: string }) {
         <div className="rounded-lg bg-[#edf6f2] p-4 sm:p-6" aria-live="polite">
           <p className="text-sm font-semibold text-[#225c51]">{t.national} · {formatMonth(period)}</p>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
-            <bdi className="text-4xl font-bold tabular-nums sm:text-5xl">{number.format(month.national)}</bdi>
+            <bdi className="text-4xl font-bold tabular-nums sm:text-5xl">{number(month.national)}</bdi>
             <span className="font-medium">{currency}</span>
           </p>
           <p className="mt-2 text-sm text-muted-foreground">{t.publisher} · <a href={month.url} className="underline underline-offset-4">{source}</a></p>
@@ -116,7 +116,7 @@ export default function CostOfLiving({ guideHref }: { guideHref?: string }) {
                     <div aria-hidden="true" className="h-2 min-w-0 flex-1 rounded-full bg-[#edf6f2]">
                       <div className="h-full rounded-full bg-[#398376]" style={{ width: `${value / highest * 100}%` }} />
                     </div>
-                    <bdi className="min-w-[7ch] text-end tabular-nums">{number.format(value)}</bdi>
+                    <bdi className="min-w-[7ch] text-end tabular-nums">{number(value)}</bdi>
                   </div>
                 </td>
               </tr>
@@ -131,7 +131,7 @@ export default function CostOfLiving({ guideHref }: { guideHref?: string }) {
         <h2 id="cost-cpi-title" className="text-2xl font-bold">{t.cpi}</h2>
         <p id="cost-cpi-description" className="text-sm text-muted-foreground">{t.cpiDescription}</p>
         <IndicatorChart view={inflation} titleId="cost-cpi-title" descriptionId="cost-cpi-description"
-          valueLabel={value => `${number.format(value)}%`} periodLabel={formatMonth} />
+          valueLabel={value => `${number(value)}%`} periodLabel={formatMonth} />
         <Link href="/stats/inflation/" className="text-sm font-semibold text-[#03695d] underline underline-offset-4">{t.cpiLink}</Link>
       </section>
     </main>

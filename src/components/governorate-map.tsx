@@ -7,8 +7,8 @@ import { publicAssetPath } from "@/lib/utils"
 import map from "../../public/data/syria-governorate-population-landscan2025.json"
 
 const bands = [
-  { limit: 500_000, color: "#dcefe9", en: "Under 0.5m", ar: "أقل من ٠٫٥ مليون" },
-  { limit: 1_000_000, color: "#abd6c9", en: "0.5–1m", ar: "٠٫٥–١ مليون" },
+  { limit: 500_000, color: "#dcefe9", en: "Under 0.5m", ar: "أقل من ⁦٠.٥⁩ مليون" },
+  { limit: 1_000_000, color: "#abd6c9", en: "0.5–1m", ar: "⁦٠.٥–١⁩ مليون" },
   { limit: 2_000_000, color: "#65b29f", en: "1–2m", ar: "١–٢ مليون" },
   { limit: 3_000_000, color: "#338776", en: "2–3m", ar: "٢–٣ ملايين" },
   { limit: Infinity, color: "#125b50", en: "3m or more", ar: "٣ ملايين فأكثر" },
@@ -17,7 +17,7 @@ const bands = [
 const text = {
   ar: {
     mapTitle: "السكان حسب المحافظة",
-    mapDescription: "متوسط عدد السكان على مدار ٢٤ ساعة من LandScan Mosaic لعام ٢٠٢٥، الإصدار العالمي ١٫٠.",
+    mapDescription: "متوسط عدد السكان على مدار ٢٤ ساعة من LandScan Mosaic لعام ٢٠٢٥، الإصدار العالمي ١.٠.",
     selectRegion: "المحافظة",
     allRegions: "جميع المحافظات",
     estimate: "تقدير عدد السكان",

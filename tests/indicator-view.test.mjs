@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { resolveView, chartSegments } from "../src/lib/indicator-view.ts"
-import { csvForView, citationForYear } from "../src/lib/indicator-export.ts"
+import { csvForView, citationForYear, indicatorNumberFormatter } from "../src/lib/indicator-export.ts"
 
 const series = (id, observations) => ({
   id, release: { en: "2026 release", ar: "إصدار ٢٠٢٦" },
@@ -52,7 +52,7 @@ test("exports follow the selection and preserve precision and release metadata",
     for (const fragment of [shareUrl, un.sourceUrl, idb.sourceUrl, indicator.unit[language], un.release[language]]) {
       assert.ok(citation.includes(fragment), fragment)
     }
-    assert.match(citation, language === "en" ? /2024.*4\.1234.*Medium projection/ : /٢٠٢٤.*٤٫١٢٣٤.*الإسقاط المتوسط/)
+    assert.match(citation, language === "en" ? /2024.*4\.1234.*Medium projection/ : /٢٠٢٤.*٤\.١٢٣٤.*الإسقاط المتوسط/)
   }
 })
 
@@ -103,4 +103,11 @@ test("monthly and daily chart segments preserve gaps and precision changes", () 
   const points = ["2024-02-29", "2024-03-01", "2024-03", "2024-04", "2024-06"]
     .map(period => ({ period, value: 1, status: "published" }))
   assert.deepEqual(chartSegments(points).map(segment => segment.points.length), [2, 2, 1])
+})
+
+
+test("Arabic numbers use a dot for decimals with a distinct thousands separator", () => {
+  const options = { maximumFractionDigits: 2 }
+  assert.equal(indicatorNumberFormatter("ar", options)(24926.88), "٢٤٬٩٢٦.٨٨")
+  assert.equal(indicatorNumberFormatter("en", options)(24926.88), "24,926.88")
 })
