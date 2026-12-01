@@ -9,6 +9,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import Image from 'next/image';
 import { publicAssetPath } from '@/lib/utils';
 import { Check, Plus } from 'lucide-react';
+import Link from 'next/link';
+import { indicatorGuideEntry } from '@/data/indicator-guide-links';
 import sources from '@/data/guide-sources.json';
 
 interface Format {
@@ -223,46 +225,58 @@ export default function Guide() {
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredSources.map((source: Source) => (
-            <a href={source.url} target="_blank" rel="noopener noreferrer" key={source.url} className="h-full">
-              <Card className="hover:shadow-lg transition-shadow h-full">
-                <CardHeader className="h-full flex flex-col">
-                  <div className="flex items-center gap-2">
-                    {source.logo && (
-                      <Image
-                        src={publicAssetPath(source.logo)}
-                        alt=""
-                        onError={event => {
-                          const image = event.currentTarget;
-                          const fallback = publicAssetPath('/globe.svg');
-                          if (image.getAttribute('src') !== fallback) image.src = fallback;
-                        }}
-                        width={80}
-                        height={80}
-                        className="size-16 shrink-0 rounded object-contain"
-                      />
-                    )}
-                    <CardTitle className="text-primary">{source.title[language]}</CardTitle>
-                  </div>
-                  <CardDescription className="flex-grow text-primary">
-                    {source.description[language]}
-                  </CardDescription>
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {source.formats?.map((format: Format) => (
-                      <span key={format.id} className="inline-flex items-center rounded-full bg-muted px-2 py-1 text-xs">
-                        {format[language]}
-                      </span>
+          {filteredSources.map((source: Source) => {
+            const entry = indicatorGuideEntry(source.url);
+            return (
+              <Card key={source.url} id={entry?.anchor} className="flex h-full flex-col hover:shadow-lg transition-shadow">
+                <a href={source.url} target="_blank" rel="noopener noreferrer" className="block grow rounded-lg">
+                  <CardHeader className="h-full flex flex-col">
+                    <div className="flex items-center gap-2">
+                      {source.logo && (
+                        <Image
+                          src={publicAssetPath(source.logo)}
+                          alt=""
+                          onError={event => {
+                            const image = event.currentTarget;
+                            const fallback = publicAssetPath('/globe.svg');
+                            if (image.getAttribute('src') !== fallback) image.src = fallback;
+                          }}
+                          width={80}
+                          height={80}
+                          className="size-16 shrink-0 rounded object-contain"
+                        />
+                      )}
+                      <CardTitle className="text-primary">{source.title[language]}</CardTitle>
+                    </div>
+                    <CardDescription className="flex-grow text-primary">
+                      {source.description[language]}
+                    </CardDescription>
+                    <div className="mt-2 flex flex-wrap gap-1">
+                      {source.formats?.map((format: Format) => (
+                        <span key={format.id} className="inline-flex items-center rounded-full bg-muted px-2 py-1 text-xs">
+                          {format[language]}
+                        </span>
+                      ))}
+                      {source.topics?.map((topic: Format) => (
+                        <span key={topic.id} className="inline-flex items-center rounded-full bg-muted px-2 py-1 text-xs">
+                          {topic[language]}
+                        </span>
+                      ))}
+                    </div>
+                  </CardHeader>
+                </a>
+                {entry && (
+                  <ul className="mx-6 mb-5 flex flex-wrap gap-x-3 gap-y-2 border-t pt-3 text-sm text-[#03695d]">
+                    {entry.indicators.map(({ slug, title }) => (
+                      <li key={slug}>
+                        <Link href={`/stats/${slug}/`} className="underline underline-offset-4">{title[language]}</Link>
+                      </li>
                     ))}
-                    {source.topics?.map((topic: Format) => (
-                      <span key={topic.id} className="inline-flex items-center rounded-full bg-muted px-2 py-1 text-xs">
-                        {topic[language]}
-                      </span>
-                    ))}
-                  </div>
-                </CardHeader>
+                  </ul>
+                )}
               </Card>
-            </a>
-          ))}
+            );
+          })}
           {submissionsOnMain ? (
             <Dialog open={dialogOpen} onOpenChange={handleDialogOpenChange}>
               <DialogTrigger asChild>

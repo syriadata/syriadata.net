@@ -1,0 +1,255 @@
+{
+  "country": "SYR",
+  "indicator": "FP.CPI.TOTL.ZG",
+  "release": "2026-11-11",
+  "retrieved": "2026-12-01",
+  "publisher": "IMF International Financial Statistics via World Bank World Development Indicators",
+  "unit": "annual percent change",
+  "sourceUrl": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=SY",
+  "apiUrl": "https://api.worldbank.org/v2/country/SYR/indicator/FP.CPI.TOTL.ZG?source=2&format=json&per_page=100",
+  "methodologyUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "observations": [
+    {
+      "year": 1960,
+      "value": 5.11890951276098
+    },
+    {
+      "year": 1961,
+      "value": 1.95889088150075
+    },
+    {
+      "year": 1962,
+      "value": -3.8461538461533
+    },
+    {
+      "year": 1963,
+      "value": 1.91666666666658
+    },
+    {
+      "year": 1964,
+      "value": 5.3965658217502
+    },
+    {
+      "year": 1965,
+      "value": -3.87897595034944
+    },
+    {
+      "year": 1966,
+      "value": 3.79338175948377
+    },
+    {
+      "year": 1967,
+      "value": 6.45412130637525
+    },
+    {
+      "year": 1968,
+      "value": 2.84879474068661
+    },
+    {
+      "year": 1969,
+      "value": -1.98863636363598
+    },
+    {
+      "year": 1970,
+      "value": 4.63768115941982
+    },
+    {
+      "year": 1971,
+      "value": 5.60941828254849
+    },
+    {
+      "year": 1972,
+      "value": 2.09836065573833
+    },
+    {
+      "year": 1973,
+      "value": 20.3596660244059
+    },
+    {
+      "year": 1974,
+      "value": 15.5282817502668
+    },
+    {
+      "year": 1975,
+      "value": 11.4649681528663
+    },
+    {
+      "year": 1976,
+      "value": 11.4285714285715
+    },
+    {
+      "year": 1977,
+      "value": 11.9658119658115
+    },
+    {
+      "year": 1978,
+      "value": 4.8091603053437
+    },
+    {
+      "year": 1979,
+      "value": 4.55207574654037
+    },
+    {
+      "year": 1980,
+      "value": 19.2964123998608
+    },
+    {
+      "year": 1981,
+      "value": 18.3941605839416
+    },
+    {
+      "year": 1982,
+      "value": 14.3033292231811
+    },
+    {
+      "year": 1983,
+      "value": 6.1272923408846
+    },
+    {
+      "year": 1984,
+      "value": 9.22951819475496
+    },
+    {
+      "year": 1985,
+      "value": 17.2529313232832
+    },
+    {
+      "year": 1986,
+      "value": 36.0634920634915
+    },
+    {
+      "year": 1987,
+      "value": 59.4843677088197
+    },
+    {
+      "year": 1988,
+      "value": 34.5622119815669
+    },
+    {
+      "year": 1989,
+      "value": 11.3992172211348
+    },
+    {
+      "year": 1990,
+      "value": 19.3968672229543
+    },
+    {
+      "year": 1991,
+      "value": 9.00000000000003
+    },
+    {
+      "year": 1992,
+      "value": 11.0091743119264
+    },
+    {
+      "year": 1993,
+      "value": 13.2231404958679
+    },
+    {
+      "year": 1994,
+      "value": 15.3284671532845
+    },
+    {
+      "year": 1995,
+      "value": 7.97995780590686
+    },
+    {
+      "year": 1996,
+      "value": 8.24989009915509
+    },
+    {
+      "year": 1997,
+      "value": 1.88611136179086
+    },
+    {
+      "year": 1998,
+      "value": -0.797165633303916
+    },
+    {
+      "year": 1999,
+      "value": -3.70370370370365
+    },
+    {
+      "year": 2000,
+      "value": -3.84615384615378
+    },
+    {
+      "year": 2001,
+      "value": 2.99999999999995
+    },
+    {
+      "year": 2002,
+      "value": -0.130505282417401
+    },
+    {
+      "year": 2003,
+      "value": 5.79682944905841
+    },
+    {
+      "year": 2004,
+      "value": 4.43314136719838
+    },
+    {
+      "year": 2005,
+      "value": 7.24034939348534
+    },
+    {
+      "year": 2006,
+      "value": 10.0241105377571
+    },
+    {
+      "year": 2007,
+      "value": 3.90770950443607
+    },
+    {
+      "year": 2008,
+      "value": 15.7453252219708
+    },
+    {
+      "year": 2009,
+      "value": 2.92089711805366
+    },
+    {
+      "year": 2010,
+      "value": 4.3974138315007
+    },
+    {
+      "year": 2011,
+      "value": 4.7531638888563
+    },
+    {
+      "year": 2012,
+      "value": 36.7022953364138
+    },
+    {
+      "year": 2013,
+      "value": 40.0318378290723
+    },
+    {
+      "year": 2014,
+      "value": 10.9271141804296
+    },
+    {
+      "year": 2015,
+      "value": 38.4611429599732
+    },
+    {
+      "year": 2016,
+      "value": 47.7051615298923
+    },
+    {
+      "year": 2017,
+      "value": 18.0752696281771
+    },
+    {
+      "year": 2018,
+      "value": 0.940983843906768
+    },
+    {
+      "year": 2019,
+      "value": 13.417565322857
+    }
+  ]
+}

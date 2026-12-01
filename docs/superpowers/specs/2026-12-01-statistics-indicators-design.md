@@ -1,12 +1,12 @@
 # SyriaData’s first demographic and economic indicator collection
 
-Design for maintainer review, 1 December 2026.
+Approved by the maintainer on 1 December 2026.
 
 ## What readers should be able to do
 
 A reader looking up a statistic about Syria should be able to find a trend in Arabic, understand what the figure measures, switch between comparable sources, and cite the exact release they used. English provides the same experience. The guide remains the place to discover open sources about Syria. Its publisher entries are starting points for locating individual datasets and checking their provenance.
 
-The maintainer selected a first release covering both demographics and the economy. The exact indicators, routes, defaults, and publication rules below are proposed design decisions.
+The maintainer selected a first release covering both demographics and the economy and approved the indicators, routes, defaults, and publication rules below.
 
 ## Approaches considered
 
@@ -39,7 +39,7 @@ Use the existing static `/stats/` page as an index, grouped under السكان a
 
 Use stable detail URLs under `/stats/population/`, `/stats/fertility-rate/`, `/stats/life-expectancy/`, and `/stats/inflation/`. Preserve the existing `/stats/#population-history` entry point with a clearly labeled link at that anchor to the full population comparison.
 
-The maintainer confirmed that the 2025 LandScan governorate map stays public at `/stats/#governorates`, with its existing JSON download. Keep its description of ambient population (the average number of people present over a 24-hour period) visible alongside the map. The national midyear population indicator has a different definition and geography. Update the draft designation in AGENTS.md during implementation to reflect the LandScan release. WorldPop comparison remains pending selection and validation of a source layer.
+The maintainer confirmed that the 2025 LandScan governorate map stays public at `/stats/#governorates`. Its download is the checked-in JSON aggregate for 14 governorates, currently 3,911 bytes. The original global archive and raster are external inputs for reproducing the aggregation. Building, deploying, and visiting the site must work without retrieving or bundling them. Keep the definition of ambient population (the average number of people present over a 24-hour period) visible alongside the map. The national midyear population indicator has a different definition and geography. Update the draft designation in AGENTS.md during implementation to reflect the LandScan release. WorldPop comparison remains pending selection and validation of a source layer.
 
 On each indicator page, lead with its question or plain-language title, definition and unit, then present the trend and year control. Provide an accessible table, a CSV of the displayed series, a copyable citation, the original publisher link, and a share link. Link to the corresponding existing guide entry where available. From relevant guide entries, link back to the indicator pages. Match guide entries by stable publisher URL or explicit identifier, with a working publisher link if a future catalog refresh removes an entry. Use the existing shared header and language provider throughout.
 
