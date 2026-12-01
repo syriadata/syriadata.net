@@ -1,0 +1,57 @@
+{
+  "publisher": "World Food Programme VAM",
+  "upstream": "Damascus Cash Working Group",
+  "measure": "Minimum Expenditure Basket",
+  "householdSize": 5,
+  "retrieved": "2026-12-01",
+  "months": [
+    {
+      "period": "2026-06",
+      "issue": 138,
+      "national": 26551,
+      "denomination": "new_syp",
+      "url": "https://reliefweb.int/attachments/698c5c0b-f121-45ec-8e57-d1d1f12e1c1f/WFP%20Syria%20Price%20Bulletin%202026_June.pdf#page=4",
+      "sourceSha256": "bc87198f567ff1b068824a868b550e95d620ae24955ea839fddd59d19f98a500",
+      "values": {
+        "SY01": 28249.82,
+        "SY02": 26192.84,
+        "SY03": 26624.79,
+        "SY04": 25605.41,
+        "SY05": 25543.7,
+        "SY06": 27991.16,
+        "SY07": 26699.15,
+        "SY08": 25326.14,
+        "SY09": 25545.45,
+        "SY10": 28968.17,
+        "SY11": 26426.92,
+        "SY12": 26728.08,
+        "SY13": 29367.15,
+        "SY14": 25133.5
+      }
+    },
+    {
+      "period": "2026-07",
+      "issue": 139,
+      "national": 26069,
+      "denomination": "new_syp",
+      "url": "https://docs.wfp.org/api/documents/WFP-0000175819/download/#page=4",
+      "sourceSha256": "4e610d5fd3ca4af2d38b6f4aa53ddfbd6a5b28a49aec38e893bbe7d77a600f2e",
+      "values": {
+        "SY01": 27275.1,
+        "SY02": 25469.06,
+        "SY03": 26518.82,
+        "SY04": 25009.19,
+        "SY05": 26707.12,
+        "SY06": 25747.18,
+        "SY07": 25823.09,
+        "SY08": 25524.82,
+        "SY09": 25169.37,
+        "SY10": 26236.99,
+        "SY11": 25398.76,
+        "SY12": 26437.3,
+        "SY13": 28464.28,
+        "SY14": 24926.88
+      }
+    }
+  ]
+}

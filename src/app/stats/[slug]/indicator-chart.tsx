@@ -1,4 +1,4 @@
-import { chartSegments, type IndicatorView, type SourceId } from "@/lib/indicator-view"
+import { chartSegments, periodDate, type IndicatorView, type SourceId } from "@/lib/indicator-view"
 
 export const seriesColors: Record<SourceId, string> = { un: "#03695d", idb: "#91451c", wdi: "#03695d" }
 
@@ -9,28 +9,32 @@ function tickStep(span: number) {
   return ([1, 2, 2.5, 5, 10].find(step => step * magnitude >= span / 5) ?? 10) * magnitude
 }
 
-export default function IndicatorChart({ view, valueLabel, yearLabel }: {
+export default function IndicatorChart({ view, valueLabel, periodLabel, titleId = "indicator-title", descriptionId = "indicator-description indicator-legend" }: {
   view: IndicatorView
   valueLabel: (value: number) => string
-  yearLabel: (year: number) => string
+  periodLabel: (period: string) => string
+  titleId?: string
+  descriptionId?: string
 }) {
-  const firstYear = view.rows[0].year
-  const lastYear = view.rows.at(-1)!.year
-  const values = view.rows.flatMap(row => row.cells.map(cell => cell.value))
+  const start = periodDate(view.rows[0].period).getTime()
+  const end = periodDate(view.rows.at(-1)!.period).getTime()
+  const values = view.rows.flatMap(row => row.cells.flatMap(cell => cell ? cell.value : []))
   const low = Math.min(0, ...values)
   const high = Math.max(0, ...values)
   const step = tickStep(high - low || 1)
   const lowStep = Math.floor(low / step)
   const highStep = Math.ceil((high || (low === 0 ? 1 : 0)) / step)
-  const x = (year: number) => firstYear === lastYear ? (plot.left + plot.right) / 2 :
-    plot.left + (year - firstYear) / (lastYear - firstYear) * (plot.right - plot.left)
+  const x = (period: string) => start === end ? (plot.left + plot.right) / 2 :
+    plot.left + (periodDate(period).getTime() - start) / (end - start) * (plot.right - plot.left)
   const y = (value: number) => plot.bottom - (value / step - lowStep) / (highStep - lowStep) * (plot.bottom - plot.top)
-  const yearTicks = Array.from({ length: 5 }, (_, i) => Math.round(firstYear + (lastYear - firstYear) * i / 4))
+  const ticks = Array.from({ length: 5 }, (_, i) => view.rows[Math.round((view.rows.length - 1) * i / 4)].period)
+  const distinctTicks = [...new Set(ticks)].filter((period, i, all) =>
+    i === 0 || x(period) - x(all[i - 1]) >= 76)
   const yTicks = Array.from({ length: highStep - lowStep + 1 }, (_, i) => (lowStep + i) * step)
-  const selected = view.rows.find(row => row.year === view.year)
+  const selected = view.rows.find(row => row.period === view.period)
 
   return (
-    <svg viewBox="0 0 640 276" role="img" aria-labelledby="indicator-title" aria-describedby="indicator-description indicator-legend"
+    <svg viewBox="0 0 640 276" role="img" aria-labelledby={titleId} aria-describedby={descriptionId}
       className="w-full [direction:ltr] text-[19px] text-muted-foreground sm:text-[14px]">
       {yTicks.map(tick => (
         <g key={tick}>
@@ -38,23 +42,25 @@ export default function IndicatorChart({ view, valueLabel, yearLabel }: {
           <text x={plot.left - 8} y={y(tick)} textAnchor="end" dominantBaseline="middle" fill="currentColor">{valueLabel(tick)}</text>
         </g>
       ))}
-      {[...new Set(yearTicks)].map(year => (
-        <text key={year} x={x(year)} y={267} textAnchor="middle" fill="currentColor">{yearLabel(year)}</text>
-      ))}
-      {view.series.map((series, index) => chartSegments(view.rows.map(row => row.cells[index])).map(({ projected, points }) => {
+      {distinctTicks.map(period => {
+        const position = x(period)
+        const anchor = position <= plot.left ? "start" : position >= plot.right ? "end" : "middle"
+        return <text key={period} x={position} y={267} textAnchor={anchor} fill="currentColor">{periodLabel(period)}</text>
+      })}
+      {view.series.map((series, index) => chartSegments(view.rows.flatMap(row => row.cells[index] ?? [])).map(({ projected, points }) => {
         const color = seriesColors[series.id]
-        const first = points[0]
+        const first = points[0].period ?? String(points[0].year)
         if (points.length === 1) {
-          return <circle key={`${series.id}-${first.year}-${projected}`} cx={x(first.year)} cy={y(first.value)} r={3} fill={color} />
+          return <circle key={`${series.id}-${first}-${projected}`} cx={x(first)} cy={y(points[0].value)} r={3} fill={color} />
         }
-        const path = points.map((point, i) => `${i ? "L" : "M"}${x(point.year)},${y(point.value)}`).join(" ")
-        return <path key={`${series.id}-${first.year}-${projected}`} d={path} fill="none" stroke={color} strokeWidth={3} strokeDasharray={projected ? "6 5" : undefined} />
+        const path = points.map((point, i) => `${i ? "L" : "M"}${x(point.period ?? String(point.year))},${y(point.value)}`).join(" ")
+        return <path key={`${series.id}-${first}-${projected}`} d={path} fill="none" stroke={color} strokeWidth={3} strokeDasharray={projected ? "6 5" : undefined} />
       }))}
       {selected && (
         <g>
-          <line x1={x(selected.year)} x2={x(selected.year)} y1={plot.top} y2={plot.bottom} stroke="#88978f" strokeDasharray="3 4" />
-          {selected.cells.map((cell, index) => (
-            <circle key={view.series[index].id} cx={x(selected.year)} cy={y(cell.value)} r={5} fill={seriesColors[view.series[index].id]} stroke="white" />
+          <line x1={x(selected.period)} x2={x(selected.period)} y1={plot.top} y2={plot.bottom} stroke="#88978f" strokeDasharray="3 4" />
+          {selected.cells.map((cell, index) => cell && (
+            <circle key={view.series[index].id} cx={x(selected.period)} cy={y(cell.value)} r={5} fill={seriesColors[view.series[index].id]} stroke="white" />
           ))}
         </g>
       )}

@@ -5,15 +5,15 @@ import { useState, useSyncExternalStore } from "react"
 import { ArrowDownToLine, Copy, Link2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/contexts/LanguageContext"
-import { citationForYear, csvForView, indicatorLocale, statusLabels, transitionLabels } from "@/lib/indicator-export"
+import { citationForYear, csvForView, formatPeriod, indicatorLocale, statusLabels, transitionLabels } from "@/lib/indicator-export"
 import { resolveView, type Indicator, type ViewSource } from "@/lib/indicator-view"
 import { publicAssetPath } from "@/lib/utils"
 import IndicatorChart, { seriesColors } from "./indicator-chart"
 
 const copy = {
   ar: {
-    index: "كل الإحصاءات", source: "مصدر البيانات", compare: "مقارنة المصادر", year: "السنة", unit: "الوحدة",
-    coverage: "السنوات المتاحة", selected: "القيم للسنة المختارة", empty: "لا توجد سنوات مشتركة بين المصادر المختارة.",
+    index: "كل الإحصاءات", source: "مصدر البيانات", compare: "مقارنة الفترات المشتركة", timeline: "كامل السجل الزمني", year: "السنة", period: "الفترة", missing: "لا تتوفر قيمة", unit: "الوحدة",
+    coverage: "التغطية الزمنية", selected: "القيم للسنة المختارة", empty: "لا توجد فترات متطابقة بين المصادر المختارة.",
     csv: "تنزيل CSV", citation: "نسخ الاستشهاد", share: "نسخ الرابط", copied: "تم النسخ.", manual: "انسخ النص من الحقل أدناه.",
     table: "عرض جدول البيانات", methods: "المصادر والمنهجية", publisher: "بيانات الناشر", methodology: "المنهجية",
     snapshot: "تنزيل نسخة البيانات الأصلية", guide: "عرض المصدر في دليل البيانات", rounding: "تُعرض القيم حتى منزلتين عشريتين. يتضمّن ملف CSV القيم بدقّتها الأصلية.",
@@ -21,8 +21,8 @@ const copy = {
     sourceNames: { un: "الأمم المتحدة", idb: "مكتب الإحصاء الأميركي", wdi: "مؤشرات التنمية العالمية" },
   },
   en: {
-    index: "All statistics", source: "Data source", compare: "Compare sources", year: "Year", unit: "Unit",
-    coverage: "Available years", selected: "Values for the selected year", empty: "The selected sources have no years in common.",
+    index: "All statistics", source: "Data source", compare: "Compare shared periods", timeline: "Full timeline", year: "Year", period: "Period", missing: "No value available", unit: "Unit",
+    coverage: "Coverage", selected: "Values for the selected year", empty: "The selected sources have no matching reporting periods.",
     csv: "Download CSV", citation: "Copy citation", share: "Copy link", copied: "Copied.", manual: "Copy the text from the field below.",
     table: "View data table", methods: "Sources and methodology", publisher: "Publisher data", methodology: "Methodology",
     snapshot: "Download source snapshot", guide: "View source in the data guide", rounding: "Values display up to two decimal places. The CSV keeps their original precision.",
@@ -47,11 +47,12 @@ function currentLocation() {
   return window.location.href
 }
 
-function viewUrl(location: string, source: ViewSource, year: number | null) {
+function viewUrl(location: string, source: ViewSource, period: string | null) {
   const url = new URL(location)
   url.searchParams.set("source", source)
-  if (year === null) url.searchParams.delete("year")
-  else url.searchParams.set("year", String(year))
+  url.searchParams.delete("year")
+  url.searchParams.delete("period")
+  if (period) url.searchParams.set(period.length === 4 ? "year" : "period", period)
   return url
 }
 
@@ -63,21 +64,22 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
   const labels = copy[language]
   const location = useSyncExternalStore(subscribeToLocation, currentLocation, serverLocation)
   const params = location ? new URL(location).searchParams : null
-  const view = resolveView(indicator, params?.get("source") ?? null, params?.get("year") ?? null)
-  const selectedIndex = view.rows.findIndex(row => row.year === view.year)
+  const view = resolveView(indicator, params?.get("source") ?? null, params?.get("period") ?? params?.get("year") ?? null)
+  const selectedIndex = view.rows.findIndex(row => row.period === view.period)
   const selectedRow = view.rows[selectedIndex]
   const [feedback, setFeedback] = useState<{ type: "citation" | "share"; copied: boolean; location: string; language: string } | null>(null)
   const visibleFeedback = feedback?.location === location && feedback.language === language ? feedback : null
   const numbers = new Intl.NumberFormat(indicatorLocale(language), { maximumFractionDigits: indicator.decimals })
   const axisNumbers = new Intl.NumberFormat(indicatorLocale(language), { maximumFractionDigits: 2 })
-  const years = new Intl.NumberFormat(indicatorLocale(language), { useGrouping: false })
+  const yearOrPeriod = view.rows.some(row => row.period.length > 4) ? labels.period : labels.year
+  const dateLabel = (period: string) => formatPeriod(period, language)
   const scale = indicator.slug === "population" ? 1_000_000 : 1
-  const shareUrl = location ? viewUrl(location, view.source, view.year).href : ""
+  const shareUrl = location ? viewUrl(location, view.source, view.period).href : ""
   const citation = citationForYear(indicator, view, language, shareUrl)
 
-  function setSelection(source: ViewSource, year: number | null, addHistory: boolean) {
-    const next = resolveView(indicator, source, year === null ? null : String(year))
-    const url = viewUrl(currentLocation(), next.source, next.year)
+  function setSelection(source: ViewSource, period: string | null, addHistory: boolean) {
+    const next = resolveView(indicator, source, period)
+    const url = viewUrl(currentLocation(), next.source, next.period)
     if (addHistory) window.history.pushState(null, "", url)
     else window.history.replaceState(null, "", url)
     setFeedback(null)
@@ -117,9 +119,10 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
           {indicator.series.length > 1 ? (
             <label className="grid gap-1 text-sm font-semibold">
               {labels.source}
-              <select value={view.source} onChange={event => setSelection(event.target.value as ViewSource, view.year, true)}
+              <select value={view.source} onChange={event => setSelection(event.target.value as ViewSource, view.period, true)}
                 className="w-full rounded-md border bg-background px-3 py-2 font-normal">
                 <option value="compare">{labels.compare}</option>
+                <option value="timeline">{labels.timeline}</option>
                 {indicator.series.map(series => <option key={series.id} value={series.id}>{labels.sourceNames[series.id]}</option>)}
               </select>
             </label>
@@ -127,7 +130,7 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
           {selectedRow && (
             <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <span>{labels.unit} · {indicator.unit[language]}{scale !== 1 ? ` (${labels.scale})` : ""}</span>
-              <span>{labels.coverage} · <bdi dir="ltr">{years.format(view.rows[0].year)}–{years.format(view.rows.at(-1)!.year)}</bdi></span>
+              <span>{labels.coverage} · <bdi dir="ltr">{dateLabel(view.rows[0].period)}–{dateLabel(view.rows.at(-1)!.period)}</bdi></span>
             </p>
           )}
         </div>
@@ -138,7 +141,7 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
               <span className="w-5 border-t-2" style={{ borderColor: seriesColors[series.id] }} />
               {labels.sourceNames[series.id]}
               {series.id === "idb" && <span className="text-muted-foreground">· {statusLabels.mixed[language]} ({transitionLabels[language]})</span>}
-              {view.rows.some(row => row.cells[index].status === "medium_projection") && (
+              {view.rows.some(row => row.cells[index]?.status === "medium_projection") && (
                 <span className="inline-flex items-center gap-2 text-muted-foreground">
                   <span className="w-5 border-t-2 border-dashed" style={{ borderColor: seriesColors[series.id] }} />
                   {statusLabels.medium_projection[language]}
@@ -149,16 +152,16 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
         </ul>
         {selectedRow ? (
           <>
-            <IndicatorChart view={view} valueLabel={value => axisNumbers.format(value / scale)} yearLabel={year => years.format(year)} />
+            <IndicatorChart view={view} valueLabel={value => axisNumbers.format(value / scale)} periodLabel={period => formatPeriod(period, language, true)} />
             <label className="flex items-center gap-3 text-sm font-semibold">
-              {labels.year}
+              {yearOrPeriod}
               <input type="range" dir="ltr" min={0} max={view.rows.length - 1} value={selectedIndex}
-                aria-valuetext={years.format(selectedRow.year)} className="w-full accent-[#03695d]"
-                onChange={event => setSelection(view.source, view.rows[Number(event.target.value)].year, false)} />
-              <bdi>{years.format(selectedRow.year)}</bdi>
+                aria-valuetext={dateLabel(selectedRow.period)} className="w-full accent-[#03695d]"
+                onChange={event => setSelection(view.source, view.rows[Number(event.target.value)].period, false)} />
+              <bdi>{dateLabel(selectedRow.period)}</bdi>
             </label>
             <dl aria-label={labels.selected} className="grid gap-3 rounded-lg bg-muted p-4 sm:grid-cols-2" aria-live="polite">
-              {selectedRow.cells.map((cell, index) => (
+              {selectedRow.cells.map((cell, index) => cell && (
                 <div key={view.series[index].id}>
                   <dt className="text-sm">{labels.sourceNames[view.series[index].id]} · {statusLabels[cell.status][language]}</dt>
                   <dd className="text-2xl font-bold tabular-nums"><bdi>{numbers.format(cell.value)}</bdi> <span className="text-sm font-medium">{indicator.unit[language]}</span></dd>
@@ -185,16 +188,20 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
               <div className="max-h-96 overflow-auto">
                 <table className="mt-2 w-full text-start text-sm tabular-nums">
                   <thead><tr className="border-b">
-                    <th scope="col" className="p-2 text-start">{labels.year}</th>
+                    <th scope="col" className="p-2 text-start">{yearOrPeriod}</th>
                     {view.series.map(series => <th key={series.id} scope="col" className="p-2 text-start">{labels.sourceNames[series.id]} ({indicator.unit[language]})</th>)}
                   </tr></thead>
                   <tbody>{view.rows.map(row => (
-                    <tr key={row.year} className={row.year === view.year ? "border-b bg-muted" : "border-b"}>
-                      <th scope="row" className="p-2 text-start">{years.format(row.year)}</th>
+                    <tr key={row.period} className={row.period === view.period ? "border-b bg-muted" : "border-b"}>
+                      <th scope="row" className="p-2 text-start">{dateLabel(row.period)}</th>
                       {row.cells.map((cell, index) => (
                         <td key={view.series[index].id} className="p-2">
-                          <bdi>{numbers.format(cell.value)}</bdi>
-                          {cell.status !== "published" && <span className="block text-xs text-muted-foreground">{statusLabels[cell.status][language]}</span>}
+                          {cell ? (
+                            <>
+                              <bdi>{numbers.format(cell.value)}</bdi>
+                              {cell.status !== "published" && <span className="block text-xs text-muted-foreground">{statusLabels[cell.status][language]}</span>}
+                            </>
+                          ) : <span className="text-muted-foreground">{labels.missing}</span>}
                         </td>
                       ))}
                     </tr>

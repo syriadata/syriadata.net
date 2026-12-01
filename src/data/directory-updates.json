@@ -102,6 +102,42 @@
         }
       ],
       "logo": "/globe.svg"
+    },
+    {
+      "title": {
+        "ar": "برنامج الأغذية العالمي – سوريا",
+        "en": "World Food Programme – Syria"
+      },
+      "description": {
+        "ar": "نظرة عامة على سوريا من بوابة برنامج الأغذية العالمي لتحليل الأمن الغذائي ورصد الأسواق.",
+        "en": "Syria overview from the World Food Programme’s portal for food security analysis and market monitoring."
+      },
+      "url": "https://dataviz.vam.wfp.org/the-middle-east-and-northern-africa/syrian-arab-republic/overview?current_page=1&country=syr",
+      "logo": "/globe.svg",
+      "formats": [
+        {
+          "id": "stats",
+          "en": "Statistics & Indicators",
+          "ar": "احصائيات ومؤشرات"
+        },
+        {
+          "id": "visualizations",
+          "en": "Visualizations",
+          "ar": "رسوم بيانية"
+        }
+      ],
+      "topics": [
+        {
+          "id": "humanitarian",
+          "en": "Humanitarian",
+          "ar": "إنسانية"
+        },
+        {
+          "id": "economy",
+          "en": "Economy",
+          "ar": "اقتصاد"
+        }
+      ]
     }
   ],
   "urls": {

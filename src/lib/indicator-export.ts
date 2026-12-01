@@ -13,31 +13,44 @@ export function indicatorLocale(language: Language) {
   return language === "ar" ? "ar-SY-u-nu-arab" : "en"
 }
 
+export function formatPeriod(period: string, language: Language, short = false) {
+  const locale = indicatorLocale(language)
+  if (period.length === 4) return new Intl.NumberFormat(locale, { useGrouping: false }).format(Number(period))
+  const date = new Date(`${period.length === 7 ? period + "-01" : period}T00:00:00Z`)
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: "UTC", year: "numeric", month: short ? "short" : "long",
+    day: period.length === 10 ? "numeric" : undefined,
+  }).format(date)
+}
+
 function csvCell(value: string | number) {
   const text = String(value)
   return /[",\r\n]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text
 }
 
 export function csvForView(indicator: Indicator, view: IndicatorView): string {
-  const rows = view.rows.flatMap(row => row.cells.map((cell, index) => {
+  const rows = view.rows.flatMap(row => row.cells.flatMap((cell, index) => {
+    if (!cell) return []
     const series = view.series[index]
-    return [row.year, series.id, cell.value, indicator.unit.en, cell.status, series.release.en, series.sourceUrl, series.publisher.en]
+    return [row.period, series.id, cell.value, indicator.unit.en, cell.status, series.release.en, series.sourceUrl, series.publisher.en]
       .map(csvCell).join(",")
   }))
-  return ["year,source,value,unit,status,release,source_url,publisher", ...rows].join("\r\n") + "\r\n"
+  const periodColumn = view.rows.some(row => row.period.length > 4) ? "period" : "year"
+  return [`${periodColumn},source,value,unit,status,release,source_url,publisher`, ...rows].join("\r\n") + "\r\n"
 }
 
 export function citationForYear(indicator: Indicator, view: IndicatorView, language: Language, shareUrl: string): string {
-  const row = view.rows.find(item => item.year === view.year)
+  const row = view.rows.find(item => item.period === view.period)
   if (!row) return ""
   const numbers = new Intl.NumberFormat(indicatorLocale(language), { useGrouping: false, maximumFractionDigits: 20 })
   const title = language === "ar" ? `سوريا، ${indicator.title.ar}` : `Syria, ${indicator.title.en}`
-  const lines = row.cells.map((cell, index) => {
+  const lines = row.cells.flatMap((cell, index) => {
+    if (!cell) return []
     const { publisher, release, sourceUrl } = view.series[index]
     const status = cell.status === "mixed"
       ? `${statusLabels.mixed[language]} · ${transitionLabels[language]}`
       : statusLabels[cell.status][language]
-    return `${title} (${numbers.format(row.year)}). ${numbers.format(cell.value)} ${indicator.unit[language]} (${status}). ${publisher[language]}, ${release[language]}. ${sourceUrl}`
+    return `${title} (${formatPeriod(row.period, language)}). ${numbers.format(cell.value)} ${indicator.unit[language]} (${status}). ${publisher[language]}, ${release[language]}. ${sourceUrl}`
   })
   return [...lines, shareUrl].join("\n")
 }

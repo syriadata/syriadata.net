@@ -73,3 +73,34 @@ test("the published IDB citation describes the unresolved transition in both lan
   assert.match(citationForYear(indicator, view, "en", "https://example.test/"), /transition year unspecified/)
   assert.match(citationForYear(indicator, view, "ar", "https://example.test/"), /سنة الانتقال غير محدّدة/)
 })
+
+test("full timeline keeps source-only periods and compares only identical periods", () => {
+  const first = series("un", [[2024, 3], [2025, 4]])
+  const second = {
+    ...series("idb", []),
+    observations: [
+      { period: "2024-09-09", value: 7, status: "estimate" },
+      { period: "2025", value: 8, status: "estimate" },
+      { period: "2026-01", value: 9, status: "estimate" },
+    ],
+  }
+  const mixed = { ...indicator, series: [first, second] }
+  const full = resolveView(mixed, "timeline", "2024-09-09")
+  assert.equal(full.period, "2024-09-09")
+  assert.deepEqual(full.rows.map(row => [row.period, row.cells.map(cell => cell?.value ?? null)]), [
+    ["2024", [3, null]], ["2024-09-09", [null, 7]], ["2025", [4, 8]], ["2026-01", [null, 9]],
+  ])
+  assert.deepEqual(resolveView(mixed, "compare", null).rows.map(row => row.period), ["2025"])
+  assert.match(csvForView(mixed, full), /2024-09-09,idb,7/)
+  assert.doesNotMatch(citationForYear(mixed, full, "en", ""), /https:\/\/example\.test\/un/)
+  assert.equal(resolveView(mixed, "timeline", "2024-02-30").period, "2026-01")
+  const disjoint = { ...indicator, series: [first, series("idb", [[2026, 8]])] }
+  assert.equal(resolveView(disjoint, "timeline", null).rows.length, 3)
+  assert.equal(resolveView(disjoint, "compare", null).rows.length, 0)
+})
+
+test("monthly and daily chart segments preserve gaps and precision changes", () => {
+  const points = ["2024-02-29", "2024-03-01", "2024-03", "2024-04", "2024-06"]
+    .map(period => ({ period, value: 1, status: "published" }))
+  assert.deepEqual(chartSegments(points).map(segment => segment.points.length), [2, 2, 1])
+})
