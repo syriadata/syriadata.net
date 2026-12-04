@@ -1,0 +1,62 @@
+{
+  "nationalHistory": [
+    { "issue": 138, "firstPeriod": "2025-06", "values": [20020, 19472, 20643, 22123, 22908, 22743, 22320, 23785, 24307, 26392, 26510, 26567, 26551] },
+    { "issue": 139, "firstPeriod": "2025-07", "values": [19472, 20643, 22123, 22908, 22743, 22320, 23785, 24307, 26392, 26510, 26567, 26551, 26069] }
+  ],
+  "retailItems": [
+    { "id": "apples", "ar": "التفاح", "en": "Apples", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "white-beans", "ar": "الفاصولياء البيضاء", "en": "White beans", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "bakery-bread", "ar": "خبز الفرن", "en": "Bakery bread", "unit": "kg", "quantity": 1.1, "annex": 1 },
+    { "id": "shop-bread", "ar": "خبز المتجر", "en": "Shop bread", "unit": "kg", "quantity": 1.1, "annex": 1 },
+    { "id": "bulgur", "ar": "البرغل", "en": "Bulgur", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "carrots", "ar": "الجزر", "en": "Carrots", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "cheese", "ar": "الجبن", "en": "Cheese", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "chickpeas", "ar": "الحمّص", "en": "Chickpeas", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "eggplants", "ar": "الباذنجان", "en": "Eggplants", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "eggs", "ar": "البيض", "en": "Eggs", "unit": "eggs", "quantity": 30, "annex": 1 },
+    { "id": "lentils", "ar": "العدس", "en": "Lentils", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "chicken", "ar": "دجاج منزوع الريش", "en": "Plucked chicken", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "oil", "ar": "الزيت", "en": "Oil", "unit": "L", "quantity": 1, "annex": 1 },
+    { "id": "onions", "ar": "البصل", "en": "Onions", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "parsley", "ar": "البقدونس", "en": "Parsley", "unit": "packet", "quantity": 1, "annex": 1 },
+    { "id": "potatoes", "ar": "البطاطا", "en": "Potatoes", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "rice", "ar": "الأرز", "en": "Rice", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "salt", "ar": "ملح معالج باليود", "en": "Iodised salt", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "sugar", "ar": "السكر", "en": "Sugar", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "tomatoes", "ar": "البندورة", "en": "Tomatoes", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "yogurt", "ar": "اللبن", "en": "Yogurt", "unit": "kg", "quantity": 1, "annex": 1 },
+    { "id": "dishwashing-liquid", "ar": "سائل غسل الصحون", "en": "Dishwashing liquid", "unit": "ml", "quantity": 900, "annex": 2 },
+    { "id": "gas", "ar": "الغاز", "en": "Gas", "unit": "kg", "quantity": 25, "annex": 2 },
+    { "id": "parallel-market-gas", "ar": "الغاز في السوق الموازية", "en": "Gas, parallel market", "unit": "kg", "quantity": 25, "annex": 2 },
+    { "id": "internet", "ar": "باقة الإنترنت", "en": "Internet bundle", "unit": "GB", "quantity": 1, "annex": 2 },
+    { "id": "soap", "ar": "صابون متعدّد الاستخدامات", "en": "Multipurpose soap", "unit": "piece", "quantity": 1, "annex": 2 },
+    { "id": "sanitary-pads", "ar": "الفوط الصحية", "en": "Sanitary pads", "unit": "pcs", "quantity": 10, "annex": 2 },
+    { "id": "toothpaste", "ar": "معجون الأسنان", "en": "Toothpaste", "unit": "ml", "quantity": 100, "annex": 2 }
+  ],
+  "retailReleases": [
+    {
+      "issue": 138,
+      "values": {
+        "apples": 174, "white-beans": 239, "bakery-bread": 48, "shop-bread": 106,
+        "bulgur": 112, "carrots": 90, "cheese": 406, "chickpeas": 183,
+        "eggplants": 60, "eggs": 355, "lentils": 151, "chicken": 305,
+        "oil": 277, "onions": 53, "parsley": 17, "potatoes": 55,
+        "rice": 134, "salt": 48, "sugar": 94, "tomatoes": 65,
+        "yogurt": 96, "dishwashing-liquid": 160, "gas": 1706, "parallel-market-gas": 2027,
+        "internet": 205, "soap": 44, "sanitary-pads": 120, "toothpaste": 159
+      }
+    },
+    {
+      "issue": 139,
+      "values": {
+        "apples": 149, "white-beans": 232, "bakery-bread": 49, "shop-bread": 110,
+        "bulgur": 109, "carrots": 107, "cheese": 412, "chickpeas": 188,
+        "eggplants": 50, "eggs": 345, "lentils": 147, "chicken": 381,
+        "oil": 268, "onions": 54, "parsley": 17, "potatoes": 52,
+        "rice": 131, "salt": 46, "sugar": 91, "tomatoes": 44,
+        "yogurt": 96, "dishwashing-liquid": 154, "gas": 1543, "parallel-market-gas": 1958,
+        "internet": 205, "soap": 43, "sanitary-pads": 118, "toothpaste": 159
+      }
+    }
+  ]
+}

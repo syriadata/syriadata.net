@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import catalog from "@/data/guide-sources.json"
 import { indicatorSourceLink } from "@/data/indicator-guide-links"
 import { indicatorTitles } from "@/data/indicator-titles.mjs"
-import CostOfLiving from "./cost-of-living"
+import Explorer from "@/components/explorer/explorer"
 
 export const metadata: Metadata = {
   title: indicatorTitles["cost-of-living"].ar,
@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 
 export default function CostOfLivingPage() {
   const guideLink = indicatorSourceLink("wfp", "https://www.wfp.org/countries/syrian-arab-republic", catalog)
-  return <CostOfLiving guideHref={guideLink.inGuide ? guideLink.href : undefined} />
+  return <Explorer guideHref={guideLink.inGuide ? guideLink.href : undefined} />
 }

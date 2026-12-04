@@ -1,3 +1,4 @@
+import { csvCell } from "./csv.mjs"
 import type { Indicator, IndicatorView, Language, Status } from "./indicator-view"
 
 export const statusLabels: Record<Status, Record<Language, string>> = {
@@ -27,11 +28,6 @@ export function formatPeriod(period: string, language: Language, short = false) 
     timeZone: "UTC", year: "numeric", month: short ? "short" : "long",
     day: period.length === 10 ? "numeric" : undefined,
   }).format(date)
-}
-
-function csvCell(value: string | number) {
-  const text = String(value)
-  return /[",\r\n]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text
 }
 
 export function csvForView(indicator: Indicator, view: IndicatorView): string {
