@@ -16,30 +16,30 @@ const copy = {
     coverage: "التغطية الزمنية", selected: "القيم للسنة المختارة", empty: "لا توجد فترات متطابقة بين المصادر المختارة.",
     csv: "تنزيل CSV", citation: "نسخ الاستشهاد", share: "نسخ الرابط", copied: "تم النسخ.", manual: "انسخ النص من الحقل أدناه.",
     table: "عرض جدول البيانات", methods: "المصادر والمنهجية", publisher: "بيانات الناشر", methodology: "المنهجية",
-    snapshot: "تنزيل نسخة البيانات الأصلية", guide: "عرض المصدر في دليل البيانات", rounding: "تُعرض القيم حتى منزلتين عشريتين. يتضمّن ملف CSV القيم بدقّتها الأصلية.",
-    scale: "بالمليون",
-    sourceNames: { un: "الأمم المتحدة", idb: "مكتب الإحصاء الأميركي", wdi: "مؤشرات التنمية العالمية" },
+    snapshot: "تنزيل نسخة بيانات سوريا", guide: "عرض المصدر في دليل البيانات", rounding: "تُعرض القيم حتى منزلتين عشريتين. يتضمّن ملف CSV القيم بدقّتها الأصلية.",
+    scale: "بالمليون", uncertainty: "نطاق عدم اليقين المنشور",
+    sourceNames: { un: "الأمم المتحدة", idb: "مكتب الإحصاء الأميركي", wdi: "مؤشرات التنمية العالمية", igme: "الأمم المتحدة / اليونيسف" },
   },
   en: {
     index: "All statistics", source: "Data source", compare: "Compare shared periods", timeline: "Full timeline", year: "Year", period: "Period", missing: "No value available", unit: "Unit",
     coverage: "Coverage", selected: "Values for the selected year", empty: "The selected sources have no matching reporting periods.",
     csv: "Download CSV", citation: "Copy citation", share: "Copy link", copied: "Copied.", manual: "Copy the text from the field below.",
     table: "View data table", methods: "Sources and methodology", publisher: "Publisher data", methodology: "Methodology",
-    snapshot: "Download source snapshot", guide: "View source in the data guide", rounding: "Values display up to two decimal places. The CSV keeps their original precision.",
-    scale: "in millions",
-    sourceNames: { un: "United Nations", idb: "U.S. Census Bureau", wdi: "World Development Indicators" },
+    snapshot: "Download Syria data snapshot", guide: "View source in the data guide", rounding: "Values display up to two decimal places. The CSV keeps their original precision.",
+    scale: "in millions", uncertainty: "Published uncertainty range",
+    sourceNames: { un: "United Nations", idb: "U.S. Census Bureau", wdi: "World Development Indicators", igme: "UN IGME / UNICEF" },
   },
 }
 
-const selectionEvent = "indicatorselection"
+const indicatorSelectionEvent = "indicatorselection"
 const serverLocation = () => ""
 
 function subscribeToLocation(callback: () => void) {
   window.addEventListener("popstate", callback)
-  window.addEventListener(selectionEvent, callback)
+  window.addEventListener(indicatorSelectionEvent, callback)
   return () => {
     window.removeEventListener("popstate", callback)
-    window.removeEventListener(selectionEvent, callback)
+    window.removeEventListener(indicatorSelectionEvent, callback)
   }
 }
 
@@ -47,24 +47,34 @@ function currentLocation() {
   return window.location.href
 }
 
-function viewUrl(location: string, source: ViewSource, period: string | null) {
+function viewUrl(location: string, source: ViewSource, period: string | null, embeddedSlug: string | null) {
   const url = new URL(location)
   url.searchParams.set("source", source)
+  if (embeddedSlug) {
+    url.searchParams.set("view", "indicators")
+    url.searchParams.set("indicator", embeddedSlug)
+    if (period) url.searchParams.set("indicator-period", period)
+    else url.searchParams.delete("indicator-period")
+    return url
+  }
   url.searchParams.delete("year")
   url.searchParams.delete("period")
   if (period) url.searchParams.set(period.length === 4 ? "year" : "period", period)
   return url
 }
 
-export default function IndicatorDetail({ indicator, guideLinks }: {
+export default function IndicatorDetail({ indicator, guideLinks, embedded = false }: {
   indicator: Indicator
   guideLinks: Record<string, { href: string; inGuide: boolean }>
+  embedded?: boolean
 }) {
   const { language } = useLanguage()
   const labels = copy[language]
   const location = useSyncExternalStore(subscribeToLocation, currentLocation, serverLocation)
   const params = location ? new URL(location).searchParams : null
-  const view = resolveView(indicator, params?.get("source") ?? null, params?.get("period") ?? params?.get("year") ?? null)
+  const embeddedSlug = embedded ? indicator.slug : null
+  const requestedPeriod = embedded ? params?.get("indicator-period") : (params?.get("period") ?? params?.get("year"))
+  const view = resolveView(indicator, params?.get("source") ?? null, requestedPeriod ?? null)
   const selectedIndex = view.rows.findIndex(row => row.period === view.period)
   const selectedRow = view.rows[selectedIndex]
   const [feedback, setFeedback] = useState<{ type: "citation" | "share"; copied: boolean; location: string; language: string } | null>(null)
@@ -74,16 +84,16 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
   const yearOrPeriod = view.rows.some(row => row.period.length > 4) ? labels.period : labels.year
   const dateLabel = (period: string) => formatPeriod(period, language)
   const scale = indicator.slug === "population" ? 1_000_000 : 1
-  const shareUrl = location ? viewUrl(location, view.source, view.period).href : ""
+  const shareUrl = location ? viewUrl(location, view.source, view.period, embeddedSlug).href : ""
   const citation = citationForYear(indicator, view, language, shareUrl)
 
   function setSelection(source: ViewSource, period: string | null, addHistory: boolean) {
     const next = resolveView(indicator, source, period)
-    const url = viewUrl(currentLocation(), next.source, next.period)
+    const url = viewUrl(currentLocation(), next.source, next.period, embeddedSlug)
     if (addHistory) window.history.pushState(null, "", url)
     else window.history.replaceState(null, "", url)
     setFeedback(null)
-    window.dispatchEvent(new Event(selectionEvent))
+    window.dispatchEvent(new Event(indicatorSelectionEvent))
   }
 
   function downloadCsv() {
@@ -106,11 +116,14 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
     setFeedback({ type, copied, location, language })
   }
 
+  const Container = embedded ? "div" : "main"
+  const Heading = embedded ? "h2" : "h1"
+
   return (
-    <main className="container mx-auto max-w-5xl space-y-6 px-4 py-8 sm:py-12">
-      <Link href="/stats/" className="text-sm font-semibold text-[#03695d] underline underline-offset-4">{labels.index}</Link>
+    <Container className={embedded ? "min-w-0 space-y-5" : "container mx-auto max-w-5xl space-y-6 px-4 py-8 sm:py-12"}>
+      {!embedded && <Link href="/stats/" className="text-sm font-semibold text-[#03695d] underline underline-offset-4">{labels.index}</Link>}
       <header className="space-y-3">
-        <h1 id="indicator-title" className="text-3xl font-bold leading-tight sm:text-5xl">{indicator.question[language]}</h1>
+        <Heading id="indicator-title" className={embedded ? "text-2xl font-bold leading-tight sm:text-3xl" : "text-3xl font-bold leading-tight sm:text-5xl"}>{indicator.question[language]}</Heading>
         <p id="indicator-description" className="max-w-3xl text-muted-foreground">{indicator.definition[language]}</p>
       </header>
 
@@ -140,11 +153,11 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
             <li key={series.id} className="flex items-center gap-2">
               <span className="w-5 border-t-2" style={{ borderColor: seriesColors[series.id] }} />
               {labels.sourceNames[series.id]}
-              {series.id === "idb" && <span className="text-muted-foreground">· {statusLabels.mixed[language]} ({transitionLabels[language]})</span>}
-              {view.rows.some(row => row.cells[index]?.status === "medium_projection") && (
+              {view.rows.some(row => row.cells[index]?.status === "mixed") && <span className="text-muted-foreground">· {statusLabels.mixed[language]} ({transitionLabels[language]})</span>}
+              {view.rows.some(row => row.cells[index]?.status === (series.id === "un" ? "medium_projection" : "projection")) && (
                 <span className="inline-flex items-center gap-2 text-muted-foreground">
                   <span className="w-5 border-t-2 border-dashed" style={{ borderColor: seriesColors[series.id] }} />
-                  {statusLabels.medium_projection[language]}
+                  {statusLabels[series.id === "un" ? "medium_projection" : "projection"][language]}
                 </span>
               )}
             </li>
@@ -165,6 +178,9 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
                 <div key={view.series[index].id}>
                   <dt className="text-sm">{labels.sourceNames[view.series[index].id]} · {statusLabels[cell.status][language]}</dt>
                   <dd className="text-2xl font-bold tabular-nums"><bdi>{numbers(cell.value)}</bdi> <span className="text-sm font-medium">{indicator.unit[language]}</span></dd>
+                  {cell.uncertainty && <dd className="mt-1 text-xs text-muted-foreground">
+                    {labels.uncertainty} · <bdi dir="ltr">{numbers(cell.uncertainty.lower)}–{numbers(cell.uncertainty.upper)}</bdi>
+                  </dd>}
                 </div>
               ))}
             </dl>
@@ -232,6 +248,6 @@ export default function IndicatorDetail({ indicator, guideLinks }: {
           ))}
         </div>
       </section>
-    </main>
+    </Container>
   )
 }

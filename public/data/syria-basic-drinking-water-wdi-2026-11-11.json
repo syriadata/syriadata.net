@@ -1,0 +1,116 @@
+{
+  "country": "SYR",
+  "indicator": "SH.H2O.BASW.ZS",
+  "release": "2026-11-11",
+  "retrieved": "2026-12-05",
+  "publisher": "WHO/UNICEF Joint Monitoring Programme for Water Supply, Sanitation and Hygiene",
+  "unit": "percent of population",
+  "sourceSha256": "a7ce4696e2d562e1c6a35b8c2bfc646aab4850e8828624e25810ed59342f2102",
+  "sourceUrl": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=SY",
+  "apiUrl": "https://api.worldbank.org/v2/country/SYR/indicator/SH.H2O.BASW.ZS?format=json&per_page=100",
+  "methodologyUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SH.H2O.BASW.ZS",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "observations": [
+    {
+      "year": 2000,
+      "value": 91.6158541063871
+    },
+    {
+      "year": 2001,
+      "value": 91.7586218999109
+    },
+    {
+      "year": 2002,
+      "value": 91.8997721443818
+    },
+    {
+      "year": 2003,
+      "value": 92.0391528942306
+    },
+    {
+      "year": 2004,
+      "value": 92.1769036904115
+    },
+    {
+      "year": 2005,
+      "value": 92.3127500006423
+    },
+    {
+      "year": 2006,
+      "value": 92.4468435279916
+    },
+    {
+      "year": 2007,
+      "value": 92.5793268908565
+    },
+    {
+      "year": 2008,
+      "value": 92.7100619487553
+    },
+    {
+      "year": 2009,
+      "value": 92.8389950924631
+    },
+    {
+      "year": 2010,
+      "value": 92.9663113079077
+    },
+    {
+      "year": 2011,
+      "value": 93.0142407575588
+    },
+    {
+      "year": 2012,
+      "value": 93.0666090748755
+    },
+    {
+      "year": 2013,
+      "value": 93.1236567198274
+    },
+    {
+      "year": 2014,
+      "value": 93.1852908581408
+    },
+    {
+      "year": 2015,
+      "value": 93.3313690922038
+    },
+    {
+      "year": 2016,
+      "value": 93.4743194436067
+    },
+    {
+      "year": 2017,
+      "value": 93.6141078832072
+    },
+    {
+      "year": 2018,
+      "value": 93.7507061762982
+    },
+    {
+      "year": 2019,
+      "value": 93.8841397011328
+    },
+    {
+      "year": 2020,
+      "value": 94.0143506731298
+    },
+    {
+      "year": 2021,
+      "value": 94.0536912960994
+    },
+    {
+      "year": 2022,
+      "value": 94.077936305752
+    },
+    {
+      "year": 2023,
+      "value": 94.1020342428863
+    },
+    {
+      "year": 2024,
+      "value": 94.1259941580026
+    }
+  ]
+}

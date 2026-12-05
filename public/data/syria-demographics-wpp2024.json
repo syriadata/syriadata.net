@@ -4,9 +4,12 @@
   "source_url": "https://population.un.org/wpp/",
   "source_file": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
   "methodology_url": "https://population.un.org/wpp/assets/Files/WPP2024_Methodology.pdf",
-  "retrieved": "2026-11-29",
+  "license": "CC BY 3.0 IGO",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/igo/",
+  "retrieved": "2026-12-05",
+  "source_sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
   "population_reference_date": "1 July",
-  "note": "The WPP 2024 historical estimation period ends in 2023. The 2024–2026 entries use its medium projection. Population is expressed in persons, converted from thousands in the source.",
+  "note": "Estimates through 2023; medium projections from 2024. Population is expressed in persons, converted from thousands in the source.",
   "source_columns": {
     "population": "TPopulation1July",
     "median_age_years": "MedianAgePop",
@@ -629,6 +632,598 @@
       "median_age_years": 23.8105,
       "total_fertility_births_per_woman": 2.6176,
       "life_expectancy_at_birth_years": 73.4268
+    },
+    {
+      "year": 2027,
+      "status": "medium_projection",
+      "population": 27261538,
+      "median_age_years": 24.2566,
+      "total_fertility_births_per_woman": 2.5789,
+      "life_expectancy_at_birth_years": 73.5775
+    },
+    {
+      "year": 2028,
+      "status": "medium_projection",
+      "population": 28006551,
+      "median_age_years": 24.6801,
+      "total_fertility_births_per_woman": 2.543,
+      "life_expectancy_at_birth_years": 73.7274
+    },
+    {
+      "year": 2029,
+      "status": "medium_projection",
+      "population": 28719304,
+      "median_age_years": 25.0856,
+      "total_fertility_births_per_woman": 2.5086,
+      "life_expectancy_at_birth_years": 73.8809
+    },
+    {
+      "year": 2030,
+      "status": "medium_projection",
+      "population": 29395540,
+      "median_age_years": 25.4739,
+      "total_fertility_births_per_woman": 2.4796,
+      "life_expectancy_at_birth_years": 74.0433
+    },
+    {
+      "year": 2031,
+      "status": "medium_projection",
+      "population": 30029817,
+      "median_age_years": 25.8481,
+      "total_fertility_births_per_woman": 2.4519,
+      "life_expectancy_at_birth_years": 74.1895
+    },
+    {
+      "year": 2032,
+      "status": "medium_projection",
+      "population": 30633651,
+      "median_age_years": 26.2115,
+      "total_fertility_births_per_woman": 2.424,
+      "life_expectancy_at_birth_years": 74.3511
+    },
+    {
+      "year": 2033,
+      "status": "medium_projection",
+      "population": 31212470,
+      "median_age_years": 26.5676,
+      "total_fertility_births_per_woman": 2.3933,
+      "life_expectancy_at_birth_years": 74.5046
+    },
+    {
+      "year": 2034,
+      "status": "medium_projection",
+      "population": 31768131,
+      "median_age_years": 26.9244,
+      "total_fertility_births_per_woman": 2.3637,
+      "life_expectancy_at_birth_years": 74.6577
+    },
+    {
+      "year": 2035,
+      "status": "medium_projection",
+      "population": 32294793,
+      "median_age_years": 27.2908,
+      "total_fertility_births_per_woman": 2.3345,
+      "life_expectancy_at_birth_years": 74.8068
+    },
+    {
+      "year": 2036,
+      "status": "medium_projection",
+      "population": 32788145,
+      "median_age_years": 27.6763,
+      "total_fertility_births_per_woman": 2.3067,
+      "life_expectancy_at_birth_years": 74.9516
+    },
+    {
+      "year": 2037,
+      "status": "medium_projection",
+      "population": 33258403,
+      "median_age_years": 28.0783,
+      "total_fertility_births_per_woman": 2.2857,
+      "life_expectancy_at_birth_years": 75.0974
+    },
+    {
+      "year": 2038,
+      "status": "medium_projection",
+      "population": 33710715,
+      "median_age_years": 28.4826,
+      "total_fertility_births_per_woman": 2.2635,
+      "life_expectancy_at_birth_years": 75.2473
+    },
+    {
+      "year": 2039,
+      "status": "medium_projection",
+      "population": 34131233,
+      "median_age_years": 28.8875,
+      "total_fertility_births_per_woman": 2.2444,
+      "life_expectancy_at_birth_years": 75.4019
+    },
+    {
+      "year": 2040,
+      "status": "medium_projection",
+      "population": 34533185,
+      "median_age_years": 29.2851,
+      "total_fertility_births_per_woman": 2.2248,
+      "life_expectancy_at_birth_years": 75.5557
+    },
+    {
+      "year": 2041,
+      "status": "medium_projection",
+      "population": 34916934,
+      "median_age_years": 29.6806,
+      "total_fertility_births_per_woman": 2.2047,
+      "life_expectancy_at_birth_years": 75.7088
+    },
+    {
+      "year": 2042,
+      "status": "medium_projection",
+      "population": 35279861,
+      "median_age_years": 30.0738,
+      "total_fertility_births_per_woman": 2.1822,
+      "life_expectancy_at_birth_years": 75.8639
+    },
+    {
+      "year": 2043,
+      "status": "medium_projection",
+      "population": 35623329,
+      "median_age_years": 30.4619,
+      "total_fertility_births_per_woman": 2.1632,
+      "life_expectancy_at_birth_years": 76.0042
+    },
+    {
+      "year": 2044,
+      "status": "medium_projection",
+      "population": 35944390,
+      "median_age_years": 30.8384,
+      "total_fertility_births_per_woman": 2.1442,
+      "life_expectancy_at_birth_years": 76.1551
+    },
+    {
+      "year": 2045,
+      "status": "medium_projection",
+      "population": 36265286,
+      "median_age_years": 31.191,
+      "total_fertility_births_per_woman": 2.1283,
+      "life_expectancy_at_birth_years": 76.3001
+    },
+    {
+      "year": 2046,
+      "status": "medium_projection",
+      "population": 36583262,
+      "median_age_years": 31.493,
+      "total_fertility_births_per_woman": 2.1124,
+      "life_expectancy_at_birth_years": 76.4507
+    },
+    {
+      "year": 2047,
+      "status": "medium_projection",
+      "population": 36878637,
+      "median_age_years": 31.7368,
+      "total_fertility_births_per_woman": 2.0983,
+      "life_expectancy_at_birth_years": 76.6
+    },
+    {
+      "year": 2048,
+      "status": "medium_projection",
+      "population": 37171022,
+      "median_age_years": 31.9036,
+      "total_fertility_births_per_woman": 2.0838,
+      "life_expectancy_at_birth_years": 76.7412
+    },
+    {
+      "year": 2049,
+      "status": "medium_projection",
+      "population": 37477690,
+      "median_age_years": 32.0028,
+      "total_fertility_births_per_woman": 2.0705,
+      "life_expectancy_at_birth_years": 76.8818
+    },
+    {
+      "year": 2050,
+      "status": "medium_projection",
+      "population": 37793372,
+      "median_age_years": 32.075,
+      "total_fertility_births_per_woman": 2.055,
+      "life_expectancy_at_birth_years": 77.0189
+    },
+    {
+      "year": 2051,
+      "status": "medium_projection",
+      "population": 38104385,
+      "median_age_years": 32.1492,
+      "total_fertility_births_per_woman": 2.0402,
+      "life_expectancy_at_birth_years": 77.168
+    },
+    {
+      "year": 2052,
+      "status": "medium_projection",
+      "population": 38405282,
+      "median_age_years": 32.2467,
+      "total_fertility_births_per_woman": 2.0275,
+      "life_expectancy_at_birth_years": 77.3184
+    },
+    {
+      "year": 2053,
+      "status": "medium_projection",
+      "population": 38721838,
+      "median_age_years": 32.3744,
+      "total_fertility_births_per_woman": 2.0154,
+      "life_expectancy_at_birth_years": 77.4612
+    },
+    {
+      "year": 2054,
+      "status": "medium_projection",
+      "population": 39054293,
+      "median_age_years": 32.5295,
+      "total_fertility_births_per_woman": 2.0049,
+      "life_expectancy_at_birth_years": 77.6109
+    },
+    {
+      "year": 2055,
+      "status": "medium_projection",
+      "population": 39368398,
+      "median_age_years": 32.7168,
+      "total_fertility_births_per_woman": 1.9949,
+      "life_expectancy_at_birth_years": 77.7494
+    },
+    {
+      "year": 2056,
+      "status": "medium_projection",
+      "population": 39670581,
+      "median_age_years": 32.9282,
+      "total_fertility_births_per_woman": 1.984,
+      "life_expectancy_at_birth_years": 77.8955
+    },
+    {
+      "year": 2057,
+      "status": "medium_projection",
+      "population": 39961168,
+      "median_age_years": 33.168,
+      "total_fertility_births_per_woman": 1.9734,
+      "life_expectancy_at_birth_years": 78.0336
+    },
+    {
+      "year": 2058,
+      "status": "medium_projection",
+      "population": 40238147,
+      "median_age_years": 33.4439,
+      "total_fertility_births_per_woman": 1.9647,
+      "life_expectancy_at_birth_years": 78.175
+    },
+    {
+      "year": 2059,
+      "status": "medium_projection",
+      "population": 40530398,
+      "median_age_years": 33.7368,
+      "total_fertility_births_per_woman": 1.9553,
+      "life_expectancy_at_birth_years": 78.3151
+    },
+    {
+      "year": 2060,
+      "status": "medium_projection",
+      "population": 40823977,
+      "median_age_years": 34.0453,
+      "total_fertility_births_per_woman": 1.9479,
+      "life_expectancy_at_birth_years": 78.457
+    },
+    {
+      "year": 2061,
+      "status": "medium_projection",
+      "population": 41088486,
+      "median_age_years": 34.3707,
+      "total_fertility_births_per_woman": 1.9393,
+      "life_expectancy_at_birth_years": 78.601
+    },
+    {
+      "year": 2062,
+      "status": "medium_projection",
+      "population": 41335313,
+      "median_age_years": 34.7078,
+      "total_fertility_births_per_woman": 1.9315,
+      "life_expectancy_at_birth_years": 78.7442
+    },
+    {
+      "year": 2063,
+      "status": "medium_projection",
+      "population": 41578973,
+      "median_age_years": 35.05,
+      "total_fertility_births_per_woman": 1.9229,
+      "life_expectancy_at_birth_years": 78.8932
+    },
+    {
+      "year": 2064,
+      "status": "medium_projection",
+      "population": 41823207,
+      "median_age_years": 35.3943,
+      "total_fertility_births_per_woman": 1.9153,
+      "life_expectancy_at_birth_years": 79.0378
+    },
+    {
+      "year": 2065,
+      "status": "medium_projection",
+      "population": 42068747,
+      "median_age_years": 35.7392,
+      "total_fertility_births_per_woman": 1.907,
+      "life_expectancy_at_birth_years": 79.1784
+    },
+    {
+      "year": 2066,
+      "status": "medium_projection",
+      "population": 42294461,
+      "median_age_years": 36.0925,
+      "total_fertility_births_per_woman": 1.9007,
+      "life_expectancy_at_birth_years": 79.3282
+    },
+    {
+      "year": 2067,
+      "status": "medium_projection",
+      "population": 42492722,
+      "median_age_years": 36.4558,
+      "total_fertility_births_per_woman": 1.8962,
+      "life_expectancy_at_birth_years": 79.4774
+    },
+    {
+      "year": 2068,
+      "status": "medium_projection",
+      "population": 42677395,
+      "median_age_years": 36.8222,
+      "total_fertility_births_per_woman": 1.8884,
+      "life_expectancy_at_birth_years": 79.6173
+    },
+    {
+      "year": 2069,
+      "status": "medium_projection",
+      "population": 42839336,
+      "median_age_years": 37.1945,
+      "total_fertility_births_per_woman": 1.8819,
+      "life_expectancy_at_birth_years": 79.7586
+    },
+    {
+      "year": 2070,
+      "status": "medium_projection",
+      "population": 42982251,
+      "median_age_years": 37.5691,
+      "total_fertility_births_per_woman": 1.874,
+      "life_expectancy_at_birth_years": 79.8969
+    },
+    {
+      "year": 2071,
+      "status": "medium_projection",
+      "population": 43123472,
+      "median_age_years": 37.9366,
+      "total_fertility_births_per_woman": 1.869,
+      "life_expectancy_at_birth_years": 80.0401
+    },
+    {
+      "year": 2072,
+      "status": "medium_projection",
+      "population": 43261218,
+      "median_age_years": 38.2957,
+      "total_fertility_births_per_woman": 1.8638,
+      "life_expectancy_at_birth_years": 80.189
+    },
+    {
+      "year": 2073,
+      "status": "medium_projection",
+      "population": 43381016,
+      "median_age_years": 38.651,
+      "total_fertility_births_per_woman": 1.8604,
+      "life_expectancy_at_birth_years": 80.3459
+    },
+    {
+      "year": 2074,
+      "status": "medium_projection",
+      "population": 43481646,
+      "median_age_years": 39.0016,
+      "total_fertility_births_per_woman": 1.8537,
+      "life_expectancy_at_birth_years": 80.4922
+    },
+    {
+      "year": 2075,
+      "status": "medium_projection",
+      "population": 43575382,
+      "median_age_years": 39.3392,
+      "total_fertility_births_per_woman": 1.8475,
+      "life_expectancy_at_birth_years": 80.6339
+    },
+    {
+      "year": 2076,
+      "status": "medium_projection",
+      "population": 43662464,
+      "median_age_years": 39.6614,
+      "total_fertility_births_per_woman": 1.8416,
+      "life_expectancy_at_birth_years": 80.779
+    },
+    {
+      "year": 2077,
+      "status": "medium_projection",
+      "population": 43725970,
+      "median_age_years": 39.9754,
+      "total_fertility_births_per_woman": 1.8378,
+      "life_expectancy_at_birth_years": 80.9236
+    },
+    {
+      "year": 2078,
+      "status": "medium_projection",
+      "population": 43766728,
+      "median_age_years": 40.2796,
+      "total_fertility_births_per_woman": 1.8327,
+      "life_expectancy_at_birth_years": 81.0644
+    },
+    {
+      "year": 2079,
+      "status": "medium_projection",
+      "population": 43813248,
+      "median_age_years": 40.5573,
+      "total_fertility_births_per_woman": 1.8269,
+      "life_expectancy_at_birth_years": 81.2102
+    },
+    {
+      "year": 2080,
+      "status": "medium_projection",
+      "population": 43889937,
+      "median_age_years": 40.7927,
+      "total_fertility_births_per_woman": 1.8221,
+      "life_expectancy_at_birth_years": 81.3536
+    },
+    {
+      "year": 2081,
+      "status": "medium_projection",
+      "population": 43971330,
+      "median_age_years": 40.9981,
+      "total_fertility_births_per_woman": 1.8178,
+      "life_expectancy_at_birth_years": 81.4929
+    },
+    {
+      "year": 2082,
+      "status": "medium_projection",
+      "population": 44033886,
+      "median_age_years": 41.1866,
+      "total_fertility_births_per_woman": 1.8132,
+      "life_expectancy_at_birth_years": 81.6298
+    },
+    {
+      "year": 2083,
+      "status": "medium_projection",
+      "population": 44077522,
+      "median_age_years": 41.358,
+      "total_fertility_births_per_woman": 1.8096,
+      "life_expectancy_at_birth_years": 81.7661
+    },
+    {
+      "year": 2084,
+      "status": "medium_projection",
+      "population": 44108508,
+      "median_age_years": 41.5086,
+      "total_fertility_births_per_woman": 1.8045,
+      "life_expectancy_at_birth_years": 81.8999
+    },
+    {
+      "year": 2085,
+      "status": "medium_projection",
+      "population": 44142310,
+      "median_age_years": 41.6293,
+      "total_fertility_births_per_woman": 1.7997,
+      "life_expectancy_at_birth_years": 82.0324
+    },
+    {
+      "year": 2086,
+      "status": "medium_projection",
+      "population": 44149497,
+      "median_age_years": 41.7416,
+      "total_fertility_births_per_woman": 1.7946,
+      "life_expectancy_at_birth_years": 82.1674
+    },
+    {
+      "year": 2087,
+      "status": "medium_projection",
+      "population": 44136238,
+      "median_age_years": 41.8452,
+      "total_fertility_births_per_woman": 1.7907,
+      "life_expectancy_at_birth_years": 82.2998
+    },
+    {
+      "year": 2088,
+      "status": "medium_projection",
+      "population": 44135056,
+      "median_age_years": 41.9225,
+      "total_fertility_births_per_woman": 1.7904,
+      "life_expectancy_at_birth_years": 82.4299
+    },
+    {
+      "year": 2089,
+      "status": "medium_projection",
+      "population": 44138102,
+      "median_age_years": 41.9837,
+      "total_fertility_births_per_woman": 1.7875,
+      "life_expectancy_at_birth_years": 82.5697
+    },
+    {
+      "year": 2090,
+      "status": "medium_projection",
+      "population": 44123099,
+      "median_age_years": 42.0492,
+      "total_fertility_births_per_woman": 1.7835,
+      "life_expectancy_at_birth_years": 82.6961
+    },
+    {
+      "year": 2091,
+      "status": "medium_projection",
+      "population": 44101402,
+      "median_age_years": 42.1162,
+      "total_fertility_births_per_woman": 1.781,
+      "life_expectancy_at_birth_years": 82.8313
+    },
+    {
+      "year": 2092,
+      "status": "medium_projection",
+      "population": 44080744,
+      "median_age_years": 42.1843,
+      "total_fertility_births_per_woman": 1.7759,
+      "life_expectancy_at_birth_years": 82.9631
+    },
+    {
+      "year": 2093,
+      "status": "medium_projection",
+      "population": 44052054,
+      "median_age_years": 42.2638,
+      "total_fertility_births_per_woman": 1.7728,
+      "life_expectancy_at_birth_years": 83.0947
+    },
+    {
+      "year": 2094,
+      "status": "medium_projection",
+      "population": 44013438,
+      "median_age_years": 42.3587,
+      "total_fertility_births_per_woman": 1.7673,
+      "life_expectancy_at_birth_years": 83.2291
+    },
+    {
+      "year": 2095,
+      "status": "medium_projection",
+      "population": 43975476,
+      "median_age_years": 42.4645,
+      "total_fertility_births_per_woman": 1.7655,
+      "life_expectancy_at_birth_years": 83.3595
+    },
+    {
+      "year": 2096,
+      "status": "medium_projection",
+      "population": 43935136,
+      "median_age_years": 42.5851,
+      "total_fertility_births_per_woman": 1.7621,
+      "life_expectancy_at_birth_years": 83.4844
+    },
+    {
+      "year": 2097,
+      "status": "medium_projection",
+      "population": 43877577,
+      "median_age_years": 42.7311,
+      "total_fertility_births_per_woman": 1.7592,
+      "life_expectancy_at_birth_years": 83.6066
+    },
+    {
+      "year": 2098,
+      "status": "medium_projection",
+      "population": 43817373,
+      "median_age_years": 42.8931,
+      "total_fertility_births_per_woman": 1.7571,
+      "life_expectancy_at_birth_years": 83.7334
+    },
+    {
+      "year": 2099,
+      "status": "medium_projection",
+      "population": 43753607,
+      "median_age_years": 43.0715,
+      "total_fertility_births_per_woman": 1.7571,
+      "life_expectancy_at_birth_years": 83.8578
+    },
+    {
+      "year": 2100,
+      "status": "medium_projection",
+      "population": 43686647,
+      "median_age_years": 43.264,
+      "total_fertility_births_per_woman": 1.7565,
+      "life_expectancy_at_birth_years": 83.9709
     }
   ]
 }

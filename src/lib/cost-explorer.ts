@@ -93,7 +93,7 @@ export function basketComparison(period: string) {
 }
 
 export type ExplorerState = {
-  view: "basket" | "retail" | "sources"
+  view: "basket" | "retail" | "sources" | "indicators"
   period: string
   first: string
   second: string
@@ -105,7 +105,7 @@ export type ExplorerState = {
 
 export function readExplorerState(params: URLSearchParams): ExplorerState {
   const requestedView = params.get("view")
-  const view = requestedView === "sources" || requestedView === "retail" ? requestedView : "basket"
+  const view = requestedView === "sources" || requestedView === "retail" || requestedView === "indicators" ? requestedView : "basket"
   const periods = view === "retail" ? retailPeriods : basketPeriods
   const requestedPeriod = params.get("period") ?? ""
   const area = (key: string) => governorates.find(({ code }) => code === params.get(key))?.code ?? ""

@@ -3,7 +3,7 @@ import Explorer from "@/components/explorer/explorer"
 
 export const metadata: Metadata = {
   title: "مستكشف بيانات سوريا",
-  description: "استكشف تكلفة المعيشة وأسعار السلع في سوريا. قارن المحافظات واطّلع على المصادر ونزّل البيانات.",
+  description: "استكشف الأسعار ومؤشرات السكان والصحة والخدمات في سوريا. قارن المحافظات والمصادر ونزّل البيانات.",
   alternates: { canonical: "/" },
 }
 

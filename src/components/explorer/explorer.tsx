@@ -2,19 +2,22 @@
 
 import Link from "next/link"
 import { useState, useSyncExternalStore } from "react"
-import { ArrowUpRight, ChartNoAxesCombined, FileText, Link2, ShoppingBasket } from "lucide-react"
+import { ArrowUpRight, ChartNoAxesCombined, FileText, Link2, LineChart, ShoppingBasket } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { indicators } from "@/data/indicators"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { basketPeriods, explorerQuery, readExplorerState, retailPeriods, type ExplorerState } from "@/lib/cost-explorer"
 import { formatPeriod } from "@/lib/indicator-export"
 import BasketPanel from "./basket-panel"
 import { selectClass } from "./controls"
 import { copy } from "./copy"
+import IndicatorPanel from "./indicator-panel"
 import RetailPanel from "./retail-panel"
 import SourcePanel from "./source-panel"
 
 const views = [
   { id: "basket", icon: ChartNoAxesCombined },
+  { id: "indicators", icon: LineChart },
   { id: "retail", icon: ShoppingBasket },
   { id: "sources", icon: FileText },
 ] as const
@@ -44,7 +47,9 @@ export default function Explorer({ guideHref = "/guide/", home = false }: { guid
   const { language } = useLanguage()
   const t = copy[language]
   const location = useSyncExternalStore(subscribeToUrl, currentUrl, initialUrl)
-  const state = readExplorerState(location ? new URL(location).searchParams : new URLSearchParams())
+  const search = location ? new URL(location).searchParams : new URLSearchParams()
+  const state = readExplorerState(search)
+  const indicator = indicators.find(item => item.slug === search.get("indicator")) ?? indicators[0]
   const [feedback, setFeedback] = useState<{ location: string; copied: boolean; href: string } | null>(null)
   const share = feedback?.location === location ? feedback : null
 
@@ -56,6 +61,16 @@ export default function Explorer({ guideHref = "/guide/", home = false }: { guid
     if (next.view === state.view) window.history.replaceState(null, "", url)
     else window.history.pushState(null, "", url)
     setFeedback(null)
+    window.dispatchEvent(new Event(selectionEvent))
+  }
+
+  function selectIndicator(slug: string) {
+    if (slug === indicator.slug) return
+    const url = new URL(currentUrl())
+    url.searchParams.set("indicator", slug)
+    url.searchParams.delete("indicator-period")
+    url.searchParams.delete("source")
+    window.history.pushState(null, "", url)
     window.dispatchEvent(new Event(selectionEvent))
   }
 
@@ -82,7 +97,7 @@ export default function Explorer({ guideHref = "/guide/", home = false }: { guid
             <h1 className="text-[2.1rem] font-bold leading-tight tracking-tight sm:text-5xl">{t.title}</h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#d3e8de] sm:text-base">{t.intro}</p>
           </div>
-          {state.view !== "sources" && (
+          {(state.view === "basket" || state.view === "retail") && (
             <div className="rounded-lg border border-[#54796d] bg-white/[0.06] px-4 py-2.5 text-sm">
               <div className="font-medium text-[#c5dfd3]">{state.view === "retail" ? t.retailCoverage : t.nationalCoverage}</div>
               <bdi className="mt-1 block font-semibold">{from} – {to}</bdi>
@@ -91,7 +106,7 @@ export default function Explorer({ guideHref = "/guide/", home = false }: { guid
         </header>
 
         <div className="my-4 flex flex-wrap items-center justify-between gap-3 sm:my-5">
-          <nav aria-label={t.views} className="flex max-w-full flex-wrap gap-1 rounded-xl border border-[#d9e7e1] bg-white p-1 shadow-sm">
+          <nav aria-label={t.views} className="grid max-w-full grid-cols-2 gap-1 rounded-xl sm:flex sm:flex-wrap border border-[#d9e7e1] bg-white p-1 shadow-sm">
             {views.map(({ id, icon: Icon }) => (
               <button type="button" key={id} aria-pressed={id === state.view} onClick={() => { if (id !== state.view) update({ view: id, sort: "highest" }) }}
                 className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176452] sm:gap-2 sm:px-4 ${id === state.view ? "bg-[#176452] text-white" : "text-[#30564a] hover:bg-[#edf6f1]"}`}>
@@ -99,9 +114,9 @@ export default function Explorer({ guideHref = "/guide/", home = false }: { guid
               </button>
             ))}
           </nav>
-          <Button variant="outline" size="sm" onClick={copyLink} className="border-[#cbdcd5] bg-white text-[#174c3e]">
+          {state.view !== "indicators" && <Button variant="outline" size="sm" onClick={copyLink} className="border-[#cbdcd5] bg-white text-[#174c3e]">
             <Link2 aria-hidden="true" />{t.share}
-          </Button>
+          </Button>}
         </div>
         {share && (
           <div className="mb-4 space-y-2 rounded-lg bg-[#edf6f1] p-3 text-sm text-[#30564a]">
@@ -111,6 +126,7 @@ export default function Explorer({ guideHref = "/guide/", home = false }: { guid
         )}
 
         {state.view === "basket" && <BasketPanel language={language} state={state} onChange={update} />}
+        {state.view === "indicators" && <IndicatorPanel language={language} indicator={indicator} onIndicator={selectIndicator} />}
         {state.view === "retail" && <RetailPanel language={language} state={state} onChange={update} />}
         {state.view === "sources" && <SourcePanel language={language} />}
 

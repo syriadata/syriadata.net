@@ -1,0 +1,116 @@
+{
+  "country": "SYR",
+  "indicator": "EG.ELC.ACCS.ZS",
+  "release": "2026-11-11",
+  "retrieved": "2026-12-05",
+  "publisher": "Tracking SDG 7, World Bank Global Electrification Database",
+  "unit": "percent of population",
+  "sourceSha256": "15fad26760e034e9163c00d83e38a626191362bba2817f5718d077cb07036eb4",
+  "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=SY",
+  "apiUrl": "https://api.worldbank.org/v2/country/SYR/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100",
+  "methodologyUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.ELC.ACCS.ZS",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "observations": [
+    {
+      "year": 2000,
+      "value": 93.4
+    },
+    {
+      "year": 2001,
+      "value": 93.1
+    },
+    {
+      "year": 2002,
+      "value": 86.6
+    },
+    {
+      "year": 2003,
+      "value": 92.6
+    },
+    {
+      "year": 2004,
+      "value": 92.3
+    },
+    {
+      "year": 2005,
+      "value": 92
+    },
+    {
+      "year": 2006,
+      "value": 99.5
+    },
+    {
+      "year": 2007,
+      "value": 91.5
+    },
+    {
+      "year": 2008,
+      "value": 91.3
+    },
+    {
+      "year": 2009,
+      "value": 91.1
+    },
+    {
+      "year": 2010,
+      "value": 92.7
+    },
+    {
+      "year": 2011,
+      "value": 91.5
+    },
+    {
+      "year": 2012,
+      "value": 90.7
+    },
+    {
+      "year": 2013,
+      "value": 90.4
+    },
+    {
+      "year": 2014,
+      "value": 90.2
+    },
+    {
+      "year": 2015,
+      "value": 90
+    },
+    {
+      "year": 2016,
+      "value": 89.8
+    },
+    {
+      "year": 2017,
+      "value": 89.6
+    },
+    {
+      "year": 2018,
+      "value": 86
+    },
+    {
+      "year": 2019,
+      "value": 89.2
+    },
+    {
+      "year": 2020,
+      "value": 89
+    },
+    {
+      "year": 2021,
+      "value": 88.8
+    },
+    {
+      "year": 2022,
+      "value": 89
+    },
+    {
+      "year": 2023,
+      "value": 88.4
+    },
+    {
+      "year": 2024,
+      "value": 89.3
+    }
+  ]
+}

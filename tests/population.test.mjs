@@ -19,8 +19,9 @@ test("the published comparison has distinct figures from the two source releases
   const un = readData("syria-demographics-wpp2024")
   const idb = readData("syria-population-idb2026")
   const years = commonPopulationYears(un.observations, idb.observations)
-  assert.equal(years.length, 77)
-  assert.deepEqual(years.at(-1), { year: 2026, un: 26472497, idb: 21215255 })
+  assert.equal(years.length, 151)
+  assert.equal(years.at(-1).year, 2100)
+  assert.deepEqual(years.find(row => row.year === 2026), { year: 2026, un: 26472497, idb: 21215255 })
   assert.equal(un.observations.find(row => row.year === 2024).status, "medium_projection")
 })
 

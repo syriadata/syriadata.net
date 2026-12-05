@@ -6,22 +6,22 @@ import GovernorateMap from "@/components/governorate-map"
 import { useLanguage } from "@/contexts/LanguageContext"
 import basket from "@/data/syria-cost-of-living-wfp.json"
 import { indicatorTitles } from "@/data/indicator-titles.mjs"
-import { indicators } from "@/data/indicators"
+import { indicators, indicatorTopics } from "@/data/indicators"
 import { formatPeriod, indicatorNumberFormatter, statusLabels } from "@/lib/indicator-export"
 import { resolveView } from "@/lib/indicator-view"
 
 const copy = {
   ar: {
     title: "إحصاءات سوريا",
-    description: "استكشف كيف تغيّر سكان سوريا واقتصادها عبر الزمن، واطّلع على القيم ومصادرها.",
-    demographics: "السكان", economy: "الاقتصاد", sources: "قارن بين مصدرين", map: "خريطة سكان المحافظات",
+    description: "استكشف مؤشرات السكان والصحة والخدمات والاقتصاد في سوريا، واطّلع على القيم ومصادرها.",
+    sources: "قارن بين مصدرين", map: "خريطة سكان المحافظات",
     basket: "سلة الاحتياجات الأساسية لأسرة من خمسة أفراد",
     noOverlap: "لا توجد سنوات مشتركة",
   },
   en: {
     title: "Syria in statistics",
-    description: "Explore how Syria’s population and economy have changed over time, with data and sources for every indicator.",
-    demographics: "Demographics", economy: "Economy", sources: "Compare two sources", map: "Governorate population map",
+    description: "Explore Syria’s population, health, essential services and economy, with data and sources for every indicator.",
+    sources: "Compare two sources", map: "Governorate population map",
     basket: "Essential needs basket for a household of five",
     noOverlap: "No years in common",
   },
@@ -45,9 +45,9 @@ export default function Statistics() {
         </a>
       </header>
 
-      {(["demographics", "economy"] as const).map(topic => (
+      {(["demographics", "services", "economy"] as const).map(topic => (
         <section key={topic} aria-labelledby={topic}>
-          <h2 id={topic} className="mb-3 text-2xl font-bold">{labels[topic]}</h2>
+          <h2 id={topic} className="mb-3 text-2xl font-bold">{indicatorTopics[topic][language]}</h2>
           <div className="grid gap-3 md:grid-cols-3">
             {indicators.filter(indicator => indicator.topic === topic).map(indicator => {
               const view = resolveView(indicator, null, null)

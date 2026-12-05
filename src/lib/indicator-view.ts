@@ -1,12 +1,13 @@
 export type Language = "ar" | "en"
 export type LocalizedText = Record<Language, string>
-export type SourceId = "un" | "idb" | "wdi"
+export type SourceId = "un" | "idb" | "wdi" | "igme"
 export type ViewSource = SourceId | "compare" | "timeline"
-export type Status = "estimate" | "medium_projection" | "mixed" | "published"
+export type Status = "estimate" | "medium_projection" | "projection" | "mixed" | "published"
 
 export type Observation = ({ year: number; period?: never } | { period: string; year?: never }) & {
   value: number
   status: Status
+  uncertainty?: { lower: number; upper: number }
 }
 
 export interface IndicatorSeries {
@@ -24,12 +25,13 @@ export interface IndicatorSeries {
 
 export interface Indicator {
   slug: string
-  topic: "demographics" | "economy"
+  topic: "demographics" | "economy" | "services"
   title: LocalizedText
   question: LocalizedText
   definition: LocalizedText
   unit: LocalizedText
   decimals: number
+  defaultPeriod?: string
   series: IndicatorSeries[]
 }
 
@@ -77,9 +79,10 @@ export function resolveView(indicator: Indicator, requestedSource: string | null
   })
 
   let selected = rows.at(-1)
-  if (rows.length && requestedPeriod && isPeriod(requestedPeriod)) {
-    const exact = rows.find(row => row.period === requestedPeriod)
-    const target = periodDate(requestedPeriod).getTime()
+  const targetPeriod = requestedPeriod && isPeriod(requestedPeriod) ? requestedPeriod : indicator.defaultPeriod
+  if (rows.length && targetPeriod) {
+    const exact = rows.find(row => row.period === targetPeriod)
+    const target = periodDate(targetPeriod).getTime()
     const distance = (period: string) => Math.abs(periodDate(period).getTime() - target)
     selected = exact ?? rows.reduce((nearest, row) =>
       distance(row.period) < distance(nearest.period) ? row : nearest)
@@ -90,7 +93,7 @@ export function resolveView(indicator: Indicator, requestedSource: string | null
 export function chartSegments(observations: Observation[]) {
   const segments: { projected: boolean; points: Observation[] }[] = []
   for (const point of observations) {
-    const projected = point.status === "medium_projection"
+    const projected = point.status === "medium_projection" || point.status === "projection"
     const segment = segments.at(-1)
     const previous = segment?.points.at(-1)
     if (!segment || !previous || nextPeriod(observationPeriod(previous)) !== observationPeriod(point)) {

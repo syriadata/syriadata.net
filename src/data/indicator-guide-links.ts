@@ -15,10 +15,22 @@ const indicatorGuideEntries = [
     slugs: ["population", "fertility-rate", "life-expectancy"] as const,
   },
   {
+    source: "idb",
+    anchor: "source-census-idb",
+    url: "https://www.census.gov/programs-surveys/international-programs/about/idb.html",
+    slugs: ["population", "fertility-rate", "life-expectancy", "infant-mortality", "under-five-mortality"] as const,
+  },
+  {
+    source: "igme",
+    anchor: "source-unicef-syria",
+    url: "https://data.unicef.org/country/syr/",
+    slugs: ["infant-mortality", "under-five-mortality", "basic-drinking-water"] as const,
+  },
+  {
     source: "wdi",
     anchor: "source-world-bank",
     url: "https://data.worldbank.org/country/syrian-arab-republic",
-    slugs: ["inflation"] as const,
+    slugs: ["inflation", "electricity-access", "basic-drinking-water"] as const,
   },
 ]
 

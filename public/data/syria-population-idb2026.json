@@ -5,6 +5,15 @@
   "source_file": "https://www.census.gov/data-tools/demo/data/idb/dataset/idbzip.zip",
   "population_reference_date": "1 July",
   "source_column": "idb5yr.txt: W140000WOSY, POP",
+  "terms_url": "https://www.census.gov/about/policies/citation.html",
+  "source_columns": {
+    "population": "POP",
+    "total_fertility_births_per_woman": "TFR",
+    "life_expectancy_at_birth_years": "E0",
+    "infant_mortality_per_1000": "IMR",
+    "under_five_mortality_per_1000": "MR0_4"
+  },
+  "source_sha256": "d6c64e0a0dbfb3ae8e3c819476a043b9844ea3c2c30b92d53a305ec6f6eb5cff",
   "observations": [
     {
       "year": 1950,
@@ -224,391 +233,780 @@
     },
     {
       "year": 2004,
-      "population": 17920843
+      "population": 17920843,
+      "total_fertility_births_per_woman": 3.8788,
+      "life_expectancy_at_birth_years": 73.91,
+      "infant_mortality_per_1000": 18.44,
+      "under_five_mortality_per_1000": 22.21
     },
     {
       "year": 2005,
-      "population": 18407293
+      "population": 18407293,
+      "total_fertility_births_per_woman": 3.8192,
+      "life_expectancy_at_birth_years": 73.99,
+      "infant_mortality_per_1000": 18.28,
+      "under_five_mortality_per_1000": 22.01
     },
     {
       "year": 2006,
-      "population": 19242182
+      "population": 19242182,
+      "total_fertility_births_per_woman": 3.7596,
+      "life_expectancy_at_birth_years": 74.07,
+      "infant_mortality_per_1000": 18.13,
+      "under_five_mortality_per_1000": 21.81
     },
     {
       "year": 2007,
-      "population": 20491748
+      "population": 20491748,
+      "total_fertility_births_per_woman": 3.7,
+      "life_expectancy_at_birth_years": 74.15,
+      "infant_mortality_per_1000": 17.98,
+      "under_five_mortality_per_1000": 21.61
     },
     {
       "year": 2008,
-      "population": 21222019
+      "population": 21222019,
+      "total_fertility_births_per_woman": 3.7,
+      "life_expectancy_at_birth_years": 74.24,
+      "infant_mortality_per_1000": 17.83,
+      "under_five_mortality_per_1000": 21.41
     },
     {
       "year": 2009,
-      "population": 21541136
+      "population": 21541136,
+      "total_fertility_births_per_woman": 3.7,
+      "life_expectancy_at_birth_years": 74.32,
+      "infant_mortality_per_1000": 17.68,
+      "under_five_mortality_per_1000": 21.21
     },
     {
       "year": 2010,
-      "population": 22046531
+      "population": 22046531,
+      "total_fertility_births_per_woman": 3.7,
+      "life_expectancy_at_birth_years": 74.4,
+      "infant_mortality_per_1000": 17.53,
+      "under_five_mortality_per_1000": 21.02
     },
     {
       "year": 2011,
-      "population": 22451422
+      "population": 22451422,
+      "total_fertility_births_per_woman": 3.6,
+      "life_expectancy_at_birth_years": 73.97,
+      "infant_mortality_per_1000": 16.33,
+      "under_five_mortality_per_1000": 19.91
     },
     {
       "year": 2012,
-      "population": 22342437
+      "population": 22342437,
+      "total_fertility_births_per_woman": 3.5,
+      "life_expectancy_at_birth_years": 68.03,
+      "infant_mortality_per_1000": 17.19,
+      "under_five_mortality_per_1000": 22.78
     },
     {
       "year": 2013,
-      "population": 21247975
+      "population": 21247975,
+      "total_fertility_births_per_woman": 3.4,
+      "life_expectancy_at_birth_years": 64.68,
+      "infant_mortality_per_1000": 17.63,
+      "under_five_mortality_per_1000": 24.67
     },
     {
       "year": 2014,
-      "population": 19858952
+      "population": 19858952,
+      "total_fertility_births_per_woman": 3.3,
+      "life_expectancy_at_birth_years": 63.7,
+      "infant_mortality_per_1000": 17.7,
+      "under_five_mortality_per_1000": 25.31
     },
     {
       "year": 2015,
-      "population": 18832374
+      "population": 18832374,
+      "total_fertility_births_per_woman": 3.2,
+      "life_expectancy_at_birth_years": 66.37,
+      "infant_mortality_per_1000": 24.36,
+      "under_five_mortality_per_1000": 30.49
     },
     {
       "year": 2016,
-      "population": 18217005
+      "population": 18217005,
+      "total_fertility_births_per_woman": 3.14,
+      "life_expectancy_at_birth_years": 66.17,
+      "infant_mortality_per_1000": 17.41,
+      "under_five_mortality_per_1000": 24.0
     },
     {
       "year": 2017,
-      "population": 17852684
+      "population": 17852684,
+      "total_fertility_births_per_woman": 3.07,
+      "life_expectancy_at_birth_years": 68.35,
+      "infant_mortality_per_1000": 17.1,
+      "under_five_mortality_per_1000": 22.75
     },
     {
       "year": 2018,
-      "population": 17607798
+      "population": 17607798,
+      "total_fertility_births_per_woman": 3.01,
+      "life_expectancy_at_birth_years": 69.55,
+      "infant_mortality_per_1000": 17.09,
+      "under_five_mortality_per_1000": 22.22
     },
     {
       "year": 2019,
-      "population": 17760012
+      "population": 17760012,
+      "total_fertility_births_per_woman": 2.96,
+      "life_expectancy_at_birth_years": 69.63,
+      "infant_mortality_per_1000": 15.4,
+      "under_five_mortality_per_1000": 20.44
     },
     {
       "year": 2020,
-      "population": 18038771
+      "population": 18038771,
+      "total_fertility_births_per_woman": 2.9,
+      "life_expectancy_at_birth_years": 70.19,
+      "infant_mortality_per_1000": 15.86,
+      "under_five_mortality_per_1000": 20.38
     },
     {
       "year": 2021,
-      "population": 18194645
+      "population": 18194645,
+      "total_fertility_births_per_woman": 2.848,
+      "life_expectancy_at_birth_years": 70.51,
+      "infant_mortality_per_1000": 15.12,
+      "under_five_mortality_per_1000": 19.46
     },
     {
       "year": 2022,
-      "population": 18521831
+      "population": 18521831,
+      "total_fertility_births_per_woman": 2.796,
+      "life_expectancy_at_birth_years": 71.52,
+      "infant_mortality_per_1000": 18.59,
+      "under_five_mortality_per_1000": 22.17
     },
     {
       "year": 2023,
-      "population": 19036994
+      "population": 19036994,
+      "total_fertility_births_per_woman": 2.744,
+      "life_expectancy_at_birth_years": 73.78,
+      "infant_mortality_per_1000": 18.95,
+      "under_five_mortality_per_1000": 22.92
     },
     {
       "year": 2024,
-      "population": 19637076
+      "population": 19637076,
+      "total_fertility_births_per_woman": 2.692,
+      "life_expectancy_at_birth_years": 74.06,
+      "infant_mortality_per_1000": 18.47,
+      "under_five_mortality_per_1000": 22.33
     },
     {
       "year": 2025,
-      "population": 20387023
+      "population": 20387023,
+      "total_fertility_births_per_woman": 2.64,
+      "life_expectancy_at_birth_years": 74.35,
+      "infant_mortality_per_1000": 18.01,
+      "under_five_mortality_per_1000": 21.76
     },
     {
       "year": 2026,
-      "population": 21215255
+      "population": 21215255,
+      "total_fertility_births_per_woman": 2.6,
+      "life_expectancy_at_birth_years": 74.63,
+      "infant_mortality_per_1000": 17.55,
+      "under_five_mortality_per_1000": 21.2
     },
     {
       "year": 2027,
-      "population": 22096802
+      "population": 22096802,
+      "total_fertility_births_per_woman": 2.56,
+      "life_expectancy_at_birth_years": 74.91,
+      "infant_mortality_per_1000": 17.11,
+      "under_five_mortality_per_1000": 20.65
     },
     {
       "year": 2028,
-      "population": 22984625
+      "population": 22984625,
+      "total_fertility_births_per_woman": 2.52,
+      "life_expectancy_at_birth_years": 75.19,
+      "infant_mortality_per_1000": 16.68,
+      "under_five_mortality_per_1000": 20.12
     },
     {
       "year": 2029,
-      "population": 23878481
+      "population": 23878481,
+      "total_fertility_births_per_woman": 2.48,
+      "life_expectancy_at_birth_years": 75.46,
+      "infant_mortality_per_1000": 16.26,
+      "under_five_mortality_per_1000": 19.6
     },
     {
       "year": 2030,
-      "population": 24778514
+      "population": 24778514,
+      "total_fertility_births_per_woman": 2.44,
+      "life_expectancy_at_birth_years": 75.73,
+      "infant_mortality_per_1000": 15.85,
+      "under_five_mortality_per_1000": 19.1
     },
     {
       "year": 2031,
-      "population": 25657419
+      "population": 25657419,
+      "total_fertility_births_per_woman": 2.412,
+      "life_expectancy_at_birth_years": 76.0,
+      "infant_mortality_per_1000": 15.45,
+      "under_five_mortality_per_1000": 18.61
     },
     {
       "year": 2032,
-      "population": 26487003
+      "population": 26487003,
+      "total_fertility_births_per_woman": 2.384,
+      "life_expectancy_at_birth_years": 76.27,
+      "infant_mortality_per_1000": 15.06,
+      "under_five_mortality_per_1000": 18.12
     },
     {
       "year": 2033,
-      "population": 27265624
+      "population": 27265624,
+      "total_fertility_births_per_woman": 2.356,
+      "life_expectancy_at_birth_years": 76.53,
+      "infant_mortality_per_1000": 14.68,
+      "under_five_mortality_per_1000": 17.66
     },
     {
       "year": 2034,
-      "population": 27992432
+      "population": 27992432,
+      "total_fertility_births_per_woman": 2.328,
+      "life_expectancy_at_birth_years": 76.79,
+      "infant_mortality_per_1000": 14.3,
+      "under_five_mortality_per_1000": 17.2
     },
     {
       "year": 2035,
-      "population": 28666758
+      "population": 28666758,
+      "total_fertility_births_per_woman": 2.3,
+      "life_expectancy_at_birth_years": 77.05,
+      "infant_mortality_per_1000": 13.94,
+      "under_five_mortality_per_1000": 16.76
     },
     {
       "year": 2036,
-      "population": 29288446
+      "population": 29288446,
+      "total_fertility_births_per_woman": 2.28,
+      "life_expectancy_at_birth_years": 77.31,
+      "infant_mortality_per_1000": 13.59,
+      "under_five_mortality_per_1000": 16.33
     },
     {
       "year": 2037,
-      "population": 29857316
+      "population": 29857316,
+      "total_fertility_births_per_woman": 2.26,
+      "life_expectancy_at_birth_years": 77.56,
+      "infant_mortality_per_1000": 13.25,
+      "under_five_mortality_per_1000": 15.9
     },
     {
       "year": 2038,
-      "population": 30371982
+      "population": 30371982,
+      "total_fertility_births_per_woman": 2.24,
+      "life_expectancy_at_birth_years": 77.81,
+      "infant_mortality_per_1000": 12.91,
+      "under_five_mortality_per_1000": 15.5
     },
     {
       "year": 2039,
-      "population": 30831569
+      "population": 30831569,
+      "total_fertility_births_per_woman": 2.22,
+      "life_expectancy_at_birth_years": 78.06,
+      "infant_mortality_per_1000": 12.58,
+      "under_five_mortality_per_1000": 15.1
     },
     {
       "year": 2040,
-      "population": 31234978
+      "population": 31234978,
+      "total_fertility_births_per_woman": 2.2,
+      "life_expectancy_at_birth_years": 78.31,
+      "infant_mortality_per_1000": 12.27,
+      "under_five_mortality_per_1000": 14.71
     },
     {
       "year": 2041,
-      "population": 31609756
+      "population": 31609756,
+      "total_fertility_births_per_woman": 2.186,
+      "life_expectancy_at_birth_years": 78.56,
+      "infant_mortality_per_1000": 11.95,
+      "under_five_mortality_per_1000": 14.32
     },
     {
       "year": 2042,
-      "population": 31984415
+      "population": 31984415,
+      "total_fertility_births_per_woman": 2.172,
+      "life_expectancy_at_birth_years": 78.8,
+      "infant_mortality_per_1000": 11.65,
+      "under_five_mortality_per_1000": 13.96
     },
     {
       "year": 2043,
-      "population": 32358611
+      "population": 32358611,
+      "total_fertility_births_per_woman": 2.158,
+      "life_expectancy_at_birth_years": 79.04,
+      "infant_mortality_per_1000": 11.36,
+      "under_five_mortality_per_1000": 13.6
     },
     {
       "year": 2044,
-      "population": 32731810
+      "population": 32731810,
+      "total_fertility_births_per_woman": 2.144,
+      "life_expectancy_at_birth_years": 79.28,
+      "infant_mortality_per_1000": 11.07,
+      "under_five_mortality_per_1000": 13.25
     },
     {
       "year": 2045,
-      "population": 33103121
+      "population": 33103121,
+      "total_fertility_births_per_woman": 2.13,
+      "life_expectancy_at_birth_years": 79.51,
+      "infant_mortality_per_1000": 10.79,
+      "under_five_mortality_per_1000": 12.91
     },
     {
       "year": 2046,
-      "population": 33471884
+      "population": 33471884,
+      "total_fertility_births_per_woman": 2.12,
+      "life_expectancy_at_birth_years": 79.75,
+      "infant_mortality_per_1000": 10.51,
+      "under_five_mortality_per_1000": 12.57
     },
     {
       "year": 2047,
-      "population": 33838127
+      "population": 33838127,
+      "total_fertility_births_per_woman": 2.11,
+      "life_expectancy_at_birth_years": 79.98,
+      "infant_mortality_per_1000": 10.25,
+      "under_five_mortality_per_1000": 12.25
     },
     {
       "year": 2048,
-      "population": 34201520
+      "population": 34201520,
+      "total_fertility_births_per_woman": 2.1,
+      "life_expectancy_at_birth_years": 80.21,
+      "infant_mortality_per_1000": 9.99,
+      "under_five_mortality_per_1000": 11.93
     },
     {
       "year": 2049,
-      "population": 34561172
+      "population": 34561172,
+      "total_fertility_births_per_woman": 2.09,
+      "life_expectancy_at_birth_years": 80.44,
+      "infant_mortality_per_1000": 9.73,
+      "under_five_mortality_per_1000": 11.62
     },
     {
       "year": 2050,
-      "population": 34916135
+      "population": 34916135,
+      "total_fertility_births_per_woman": 2.08,
+      "life_expectancy_at_birth_years": 80.67,
+      "infant_mortality_per_1000": 9.49,
+      "under_five_mortality_per_1000": 11.32
     },
     {
       "year": 2051,
-      "population": 35265742
+      "population": 35265742,
+      "total_fertility_births_per_woman": 2.0724,
+      "life_expectancy_at_birth_years": 80.89,
+      "infant_mortality_per_1000": 9.25,
+      "under_five_mortality_per_1000": 11.03
     },
     {
       "year": 2052,
-      "population": 35609629
+      "population": 35609629,
+      "total_fertility_births_per_woman": 2.0648,
+      "life_expectancy_at_birth_years": 81.11,
+      "infant_mortality_per_1000": 9.01,
+      "under_five_mortality_per_1000": 10.75
     },
     {
       "year": 2053,
-      "population": 35947390
+      "population": 35947390,
+      "total_fertility_births_per_woman": 2.0572,
+      "life_expectancy_at_birth_years": 81.34,
+      "infant_mortality_per_1000": 8.78,
+      "under_five_mortality_per_1000": 10.47
     },
     {
       "year": 2054,
-      "population": 36278308
+      "population": 36278308,
+      "total_fertility_births_per_woman": 2.0496,
+      "life_expectancy_at_birth_years": 81.56,
+      "infant_mortality_per_1000": 8.56,
+      "under_five_mortality_per_1000": 10.2
     },
     {
       "year": 2055,
-      "population": 36601821
+      "population": 36601821,
+      "total_fertility_births_per_woman": 2.042,
+      "life_expectancy_at_birth_years": 81.77,
+      "infant_mortality_per_1000": 8.34,
+      "under_five_mortality_per_1000": 9.93
     },
     {
       "year": 2056,
-      "population": 36917419
+      "population": 36917419,
+      "total_fertility_births_per_woman": 2.0344,
+      "life_expectancy_at_birth_years": 81.99,
+      "infant_mortality_per_1000": 8.13,
+      "under_five_mortality_per_1000": 9.68
     },
     {
       "year": 2057,
-      "population": 37224617
+      "population": 37224617,
+      "total_fertility_births_per_woman": 2.0268,
+      "life_expectancy_at_birth_years": 82.2,
+      "infant_mortality_per_1000": 7.92,
+      "under_five_mortality_per_1000": 9.43
     },
     {
       "year": 2058,
-      "population": 37523200
+      "population": 37523200,
+      "total_fertility_births_per_woman": 2.0192,
+      "life_expectancy_at_birth_years": 82.41,
+      "infant_mortality_per_1000": 7.72,
+      "under_five_mortality_per_1000": 9.19
     },
     {
       "year": 2059,
-      "population": 37812968
+      "population": 37812968,
+      "total_fertility_births_per_woman": 2.0116,
+      "life_expectancy_at_birth_years": 82.62,
+      "infant_mortality_per_1000": 7.53,
+      "under_five_mortality_per_1000": 8.95
     },
     {
       "year": 2060,
-      "population": 38093867
+      "population": 38093867,
+      "total_fertility_births_per_woman": 2.004,
+      "life_expectancy_at_birth_years": 82.83,
+      "infant_mortality_per_1000": 7.33,
+      "under_five_mortality_per_1000": 8.71
     },
     {
       "year": 2061,
-      "population": 38365923
+      "population": 38365923,
+      "total_fertility_births_per_woman": 1.9964,
+      "life_expectancy_at_birth_years": 83.04,
+      "infant_mortality_per_1000": 7.15,
+      "under_five_mortality_per_1000": 8.49
     },
     {
       "year": 2062,
-      "population": 38629126
+      "population": 38629126,
+      "total_fertility_births_per_woman": 1.9888,
+      "life_expectancy_at_birth_years": 83.25,
+      "infant_mortality_per_1000": 6.97,
+      "under_five_mortality_per_1000": 8.27
     },
     {
       "year": 2063,
-      "population": 38883572
+      "population": 38883572,
+      "total_fertility_births_per_woman": 1.9812,
+      "life_expectancy_at_birth_years": 83.45,
+      "infant_mortality_per_1000": 6.79,
+      "under_five_mortality_per_1000": 8.06
     },
     {
       "year": 2064,
-      "population": 39129491
+      "population": 39129491,
+      "total_fertility_births_per_woman": 1.9736,
+      "life_expectancy_at_birth_years": 83.65,
+      "infant_mortality_per_1000": 6.62,
+      "under_five_mortality_per_1000": 7.85
     },
     {
       "year": 2065,
-      "population": 39367210
+      "population": 39367210,
+      "total_fertility_births_per_woman": 1.966,
+      "life_expectancy_at_birth_years": 83.85,
+      "infant_mortality_per_1000": 6.45,
+      "under_five_mortality_per_1000": 7.65
     },
     {
       "year": 2066,
-      "population": 39597013
+      "population": 39597013,
+      "total_fertility_births_per_woman": 1.9584,
+      "life_expectancy_at_birth_years": 84.05,
+      "infant_mortality_per_1000": 6.28,
+      "under_five_mortality_per_1000": 7.45
     },
     {
       "year": 2067,
-      "population": 39819114
+      "population": 39819114,
+      "total_fertility_births_per_woman": 1.9508,
+      "life_expectancy_at_birth_years": 84.25,
+      "infant_mortality_per_1000": 6.12,
+      "under_five_mortality_per_1000": 7.25
     },
     {
       "year": 2068,
-      "population": 40033700
+      "population": 40033700,
+      "total_fertility_births_per_woman": 1.9432,
+      "life_expectancy_at_birth_years": 84.45,
+      "infant_mortality_per_1000": 5.97,
+      "under_five_mortality_per_1000": 7.06
     },
     {
       "year": 2069,
-      "population": 40241090
+      "population": 40241090,
+      "total_fertility_births_per_woman": 1.9356,
+      "life_expectancy_at_birth_years": 84.64,
+      "infant_mortality_per_1000": 5.82,
+      "under_five_mortality_per_1000": 6.88
     },
     {
       "year": 2070,
-      "population": 40441646
+      "population": 40441646,
+      "total_fertility_births_per_woman": 1.928,
+      "life_expectancy_at_birth_years": 84.84,
+      "infant_mortality_per_1000": 5.67,
+      "under_five_mortality_per_1000": 6.71
     },
     {
       "year": 2071,
-      "population": 40635560
+      "population": 40635560,
+      "total_fertility_births_per_woman": 1.9204,
+      "life_expectancy_at_birth_years": 85.03,
+      "infant_mortality_per_1000": 5.52,
+      "under_five_mortality_per_1000": 6.53
     },
     {
       "year": 2072,
-      "population": 40822930
+      "population": 40822930,
+      "total_fertility_births_per_woman": 1.9128,
+      "life_expectancy_at_birth_years": 85.22,
+      "infant_mortality_per_1000": 5.38,
+      "under_five_mortality_per_1000": 6.37
     },
     {
       "year": 2073,
-      "population": 41003762
+      "population": 41003762,
+      "total_fertility_births_per_woman": 1.9052,
+      "life_expectancy_at_birth_years": 85.41,
+      "infant_mortality_per_1000": 5.25,
+      "under_five_mortality_per_1000": 6.2
     },
     {
       "year": 2074,
-      "population": 41178169
+      "population": 41178169,
+      "total_fertility_births_per_woman": 1.8976,
+      "life_expectancy_at_birth_years": 85.6,
+      "infant_mortality_per_1000": 5.11,
+      "under_five_mortality_per_1000": 6.04
     },
     {
       "year": 2075,
-      "population": 41346283
+      "population": 41346283,
+      "total_fertility_births_per_woman": 1.89,
+      "life_expectancy_at_birth_years": 85.78,
+      "infant_mortality_per_1000": 4.98,
+      "under_five_mortality_per_1000": 5.89
     },
     {
       "year": 2076,
-      "population": 41508012
+      "population": 41508012,
+      "total_fertility_births_per_woman": 1.8824,
+      "life_expectancy_at_birth_years": 85.97,
+      "infant_mortality_per_1000": 4.86,
+      "under_five_mortality_per_1000": 5.73
     },
     {
       "year": 2077,
-      "population": 41663212
+      "population": 41663212,
+      "total_fertility_births_per_woman": 1.8748,
+      "life_expectancy_at_birth_years": 86.15,
+      "infant_mortality_per_1000": 4.73,
+      "under_five_mortality_per_1000": 5.58
     },
     {
       "year": 2078,
-      "population": 41811667
+      "population": 41811667,
+      "total_fertility_births_per_woman": 1.8672,
+      "life_expectancy_at_birth_years": 86.34,
+      "infant_mortality_per_1000": 4.61,
+      "under_five_mortality_per_1000": 5.44
     },
     {
       "year": 2079,
-      "population": 41953263
+      "population": 41953263,
+      "total_fertility_births_per_woman": 1.8596,
+      "life_expectancy_at_birth_years": 86.52,
+      "infant_mortality_per_1000": 4.5,
+      "under_five_mortality_per_1000": 5.3
     },
     {
       "year": 2080,
-      "population": 42087917
+      "population": 42087917,
+      "total_fertility_births_per_woman": 1.852,
+      "life_expectancy_at_birth_years": 86.7,
+      "infant_mortality_per_1000": 4.38,
+      "under_five_mortality_per_1000": 5.16
     },
     {
       "year": 2081,
-      "population": 42215354
+      "population": 42215354,
+      "total_fertility_births_per_woman": 1.8444,
+      "life_expectancy_at_birth_years": 86.88,
+      "infant_mortality_per_1000": 4.27,
+      "under_five_mortality_per_1000": 5.03
     },
     {
       "year": 2082,
-      "population": 42335350
+      "population": 42335350,
+      "total_fertility_births_per_woman": 1.8368,
+      "life_expectancy_at_birth_years": 87.06,
+      "infant_mortality_per_1000": 4.16,
+      "under_five_mortality_per_1000": 4.9
     },
     {
       "year": 2083,
-      "population": 42447645
+      "population": 42447645,
+      "total_fertility_births_per_woman": 1.8292,
+      "life_expectancy_at_birth_years": 87.23,
+      "infant_mortality_per_1000": 4.05,
+      "under_five_mortality_per_1000": 4.77
     },
     {
       "year": 2084,
-      "population": 42552069
+      "population": 42552069,
+      "total_fertility_births_per_woman": 1.8216,
+      "life_expectancy_at_birth_years": 87.41,
+      "infant_mortality_per_1000": 3.95,
+      "under_five_mortality_per_1000": 4.65
     },
     {
       "year": 2085,
-      "population": 42648488
+      "population": 42648488,
+      "total_fertility_births_per_woman": 1.814,
+      "life_expectancy_at_birth_years": 87.59,
+      "infant_mortality_per_1000": 3.85,
+      "under_five_mortality_per_1000": 4.53
     },
     {
       "year": 2086,
-      "population": 42736624
+      "population": 42736624,
+      "total_fertility_births_per_woman": 1.8064,
+      "life_expectancy_at_birth_years": 87.76,
+      "infant_mortality_per_1000": 3.75,
+      "under_five_mortality_per_1000": 4.42
     },
     {
       "year": 2087,
-      "population": 42816382
+      "population": 42816382,
+      "total_fertility_births_per_woman": 1.7988,
+      "life_expectancy_at_birth_years": 87.93,
+      "infant_mortality_per_1000": 3.66,
+      "under_five_mortality_per_1000": 4.3
     },
     {
       "year": 2088,
-      "population": 42887673
+      "population": 42887673,
+      "total_fertility_births_per_woman": 1.7912,
+      "life_expectancy_at_birth_years": 88.1,
+      "infant_mortality_per_1000": 3.56,
+      "under_five_mortality_per_1000": 4.18
     },
     {
       "year": 2089,
-      "population": 42950418
+      "population": 42950418,
+      "total_fertility_births_per_woman": 1.7836,
+      "life_expectancy_at_birth_years": 88.27,
+      "infant_mortality_per_1000": 3.47,
+      "under_five_mortality_per_1000": 4.08
     },
     {
       "year": 2090,
-      "population": 43004585
+      "population": 43004585,
+      "total_fertility_births_per_woman": 1.776,
+      "life_expectancy_at_birth_years": 88.44,
+      "infant_mortality_per_1000": 3.38,
+      "under_five_mortality_per_1000": 3.97
     },
     {
       "year": 2091,
-      "population": 43050063
+      "population": 43050063,
+      "total_fertility_births_per_woman": 1.7684,
+      "life_expectancy_at_birth_years": 88.61,
+      "infant_mortality_per_1000": 3.3,
+      "under_five_mortality_per_1000": 3.87
     },
     {
       "year": 2092,
-      "population": 43086960
+      "population": 43086960,
+      "total_fertility_births_per_woman": 1.7608,
+      "life_expectancy_at_birth_years": 88.78,
+      "infant_mortality_per_1000": 3.21,
+      "under_five_mortality_per_1000": 3.77
     },
     {
       "year": 2093,
-      "population": 43115418
+      "population": 43115418,
+      "total_fertility_births_per_woman": 1.7532,
+      "life_expectancy_at_birth_years": 88.95,
+      "infant_mortality_per_1000": 3.13,
+      "under_five_mortality_per_1000": 3.68
     },
     {
       "year": 2094,
-      "population": 43135507
+      "population": 43135507,
+      "total_fertility_births_per_woman": 1.7456,
+      "life_expectancy_at_birth_years": 89.11,
+      "infant_mortality_per_1000": 3.05,
+      "under_five_mortality_per_1000": 3.58
     },
     {
       "year": 2095,
-      "population": 43147313
+      "population": 43147313,
+      "total_fertility_births_per_woman": 1.738,
+      "life_expectancy_at_birth_years": 89.28,
+      "infant_mortality_per_1000": 2.97,
+      "under_five_mortality_per_1000": 3.49
     },
     {
       "year": 2096,
-      "population": 43150846
+      "population": 43150846,
+      "total_fertility_births_per_woman": 1.7304,
+      "life_expectancy_at_birth_years": 89.44,
+      "infant_mortality_per_1000": 2.9,
+      "under_five_mortality_per_1000": 3.4
     },
     {
       "year": 2097,
-      "population": 43146380
+      "population": 43146380,
+      "total_fertility_births_per_woman": 1.7228,
+      "life_expectancy_at_birth_years": 89.6,
+      "infant_mortality_per_1000": 2.83,
+      "under_five_mortality_per_1000": 3.31
     },
     {
       "year": 2098,
-      "population": 43134266
+      "population": 43134266,
+      "total_fertility_births_per_woman": 1.7152,
+      "life_expectancy_at_birth_years": 89.77,
+      "infant_mortality_per_1000": 2.75,
+      "under_five_mortality_per_1000": 3.23
     },
     {
       "year": 2099,
-      "population": 43114676
+      "population": 43114676,
+      "total_fertility_births_per_woman": 1.7076,
+      "life_expectancy_at_birth_years": 89.93,
+      "infant_mortality_per_1000": 2.68,
+      "under_five_mortality_per_1000": 3.14
     },
     {
       "year": 2100,
-      "population": 43087686
+      "population": 43087686,
+      "total_fertility_births_per_woman": 1.7,
+      "life_expectancy_at_birth_years": 90.09,
+      "infant_mortality_per_1000": 2.61,
+      "under_five_mortality_per_1000": 3.06
     }
-  ]
+  ],
+  "retrieved": "2026-12-05"
 }

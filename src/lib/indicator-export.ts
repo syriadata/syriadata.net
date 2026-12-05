@@ -3,6 +3,7 @@ import type { Indicator, IndicatorView, Language, Status } from "./indicator-vie
 
 export const statusLabels: Record<Status, Record<Language, string>> = {
   estimate: { ar: "تقدير", en: "Estimate" },
+  projection: { ar: "إسقاط", en: "Projection" },
   medium_projection: { ar: "الإسقاط المتوسط", en: "Medium projection" },
   mixed: { ar: "تقديرات وإسقاطات", en: "Estimates and projections" },
   published: { ar: "قيمة منشورة", en: "Published value" },
@@ -31,14 +32,17 @@ export function formatPeriod(period: string, language: Language, short = false) 
 }
 
 export function csvForView(indicator: Indicator, view: IndicatorView): string {
+  const includesUncertainty = view.rows.some(row => row.cells.some(cell => cell?.uncertainty))
   const rows = view.rows.flatMap(row => row.cells.flatMap((cell, index) => {
     if (!cell) return []
     const series = view.series[index]
-    return [row.period, series.id, cell.value, indicator.unit.en, cell.status, series.release.en, series.sourceUrl, series.publisher.en]
+    return [row.period, series.id, cell.value, indicator.unit.en, cell.status, series.release.en, series.sourceUrl, series.publisher.en,
+      ...(includesUncertainty ? [cell.uncertainty?.lower ?? "", cell.uncertainty?.upper ?? ""] : [])]
       .map(csvCell).join(",")
   }))
   const periodColumn = view.rows.some(row => row.period.length > 4) ? "period" : "year"
-  return [`${periodColumn},source,value,unit,status,release,source_url,publisher`, ...rows].join("\r\n") + "\r\n"
+  const bounds = includesUncertainty ? ",uncertainty_lower,uncertainty_upper" : ""
+  return [`${periodColumn},source,value,unit,status,release,source_url,publisher${bounds}`, ...rows].join("\r\n") + "\r\n"
 }
 
 export function citationForYear(indicator: Indicator, view: IndicatorView, language: Language, shareUrl: string): string {

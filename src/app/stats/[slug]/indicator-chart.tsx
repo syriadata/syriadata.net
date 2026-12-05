@@ -1,6 +1,6 @@
 import { chartSegments, periodDate, type IndicatorView, type SourceId } from "@/lib/indicator-view"
 
-export const seriesColors: Record<SourceId, string> = { un: "#03695d", idb: "#91451c", wdi: "#03695d" }
+export const seriesColors: Record<SourceId, string> = { un: "#03695d", idb: "#91451c", wdi: "#03695d", igme: "#03695d" }
 
 const plot = { left: 67, right: 620, top: 20, bottom: 240 }
 

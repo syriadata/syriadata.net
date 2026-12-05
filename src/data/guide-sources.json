@@ -1168,5 +1168,41 @@
         "ar": "اقتصاد"
       }
     ]
+  },
+  {
+    "title": {
+      "en": "U.S. Census Bureau – International Database",
+      "ar": "مكتب الإحصاء الأميركي – قاعدة البيانات الدولية"
+    },
+    "description": {
+      "en": "National estimates and projections for Syria, including population, fertility and mortality. The release identifies the vintage and the available years vary by indicator.",
+      "ar": "تقديرات وإسقاطات على مستوى سوريا تشمل السكان والخصوبة والوفيات. يحدّد الإصدار تاريخ المراجعة، وتختلف السنوات المتاحة بحسب المؤشر."
+    },
+    "url": "https://www.census.gov/programs-surveys/international-programs/about/idb.html",
+    "formats": [
+      {
+        "id": "stats",
+        "en": "Statistics & Indicators",
+        "ar": "احصائيات ومؤشرات"
+      },
+      {
+        "id": "raw",
+        "en": "Raw",
+        "ar": "بيانات خام"
+      }
+    ],
+    "topics": [
+      {
+        "id": "population",
+        "en": "Population",
+        "ar": "سكان"
+      },
+      {
+        "id": "health",
+        "en": "Health",
+        "ar": "الصحة"
+      }
+    ],
+    "logo": "/globe.svg"
   }
 ]
