@@ -10,6 +10,8 @@ import Image from 'next/image';
 import { publicAssetPath } from '@/lib/utils';
 import { Check, Plus } from 'lucide-react';
 import Link from 'next/link';
+import { datasetsForSource, guideDatasetHref } from '@/data/guide-datasets';
+import { matchesGuideQuery } from '@/lib/guide-search';
 import { indicatorGuideEntry } from '@/data/indicator-guide-links';
 import sources from '@/data/guide-sources.json';
 
@@ -60,6 +62,7 @@ const uniqueTopics = uniqueTags(catalog.flatMap(source => source.topics ?? []));
 
 export default function Guide() {
   const { language } = useLanguage();
+  const [query, setQuery] = useState('');
   const [formatFilters, setFormatFilters] = useState<string[]>([]);
   const [topicFilters, setTopicFilters] = useState<string[]>([]);
   const [selectedFormats, setSelectedFormats] = useState<string[]>([]);
@@ -120,7 +123,7 @@ export default function Guide() {
       source.formats?.some((format: Format) => formatFilters.includes(format.id)) || false;
     const topicMatch = topicFilters.length === 0 ||
       source.topics?.some((topic: Format) => topicFilters.includes(topic.id)) || false;
-    return formatMatch && topicMatch;
+    return formatMatch && topicMatch && matchesGuideQuery(source, datasetsForSource(source.url), query);
   });
 
   return (
@@ -224,9 +227,15 @@ export default function Guide() {
             </ToggleGroup>
           </div>
         </div>
+        <label className="mb-5 grid max-w-lg gap-2 font-semibold">
+          {language === 'ar' ? 'ابحث في دليل البيانات' : 'Search the Data Guide'}
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)} className="rounded-md border bg-background px-3 py-2 font-normal" />
+        </label>
+        {filteredSources.length === 0 && <p role="status" className="mb-6">{language === 'ar' ? 'لا توجد مصادر مطابقة.' : 'No matching sources.'}</p>}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredSources.map((source: Source) => {
             const entry = indicatorGuideEntry(source.url);
+            const datasets = datasetsForSource(source.url);
             return (
               <Card key={source.url} id={entry?.anchor} className="flex h-full flex-col hover:shadow-lg transition-shadow">
                 <a href={source.url} target="_blank" rel="noopener noreferrer" className="block grow rounded-lg">
@@ -265,9 +274,14 @@ export default function Guide() {
                     </div>
                   </CardHeader>
                 </a>
-                {entry && (
+                {(entry || datasets.length > 0) && (
                   <ul className="mx-6 mb-5 flex flex-wrap gap-x-3 gap-y-2 border-t pt-3 text-sm text-[#03695d]">
-                    {entry.indicators.map(({ slug, title }) => (
+                    {datasets.map(dataset => (
+                      <li key={dataset.slug}>
+                        <Link href={guideDatasetHref(dataset.slug)} className="underline underline-offset-4">{dataset.title[language]} · {language === 'ar' ? 'الإصدارات' : 'Releases'}</Link>
+                      </li>
+                    ))}
+                    {entry?.indicators.map(({ slug, title }) => (
                       <li key={slug}>
                         <Link href={`/stats/${slug}/`} className="underline underline-offset-4">{title[language]}</Link>
                       </li>

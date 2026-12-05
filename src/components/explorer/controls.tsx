@@ -1,3 +1,5 @@
+import Link from "next/link"
+import { guideDatasetHref } from "@/data/guide-datasets"
 import { ArrowDownToLine, ExternalLink } from "lucide-react"
 import type { ReactNode } from "react"
 import { Button } from "@/components/ui/button"
@@ -42,6 +44,10 @@ export function SourceLink({ href, children }: { href: string; children: ReactNo
       {children}<ExternalLink aria-hidden="true" className="size-3 shrink-0" />
     </a>
   )
+}
+
+export function BulletinGuideLink({ issue, children }: { issue: number; children: ReactNode }) {
+  return <Link href={guideDatasetHref("wfp-syria-market-bulletins", String(issue))} className="block font-medium text-[#176452] underline underline-offset-4">{children}</Link>
 }
 
 export function sortObservations<T extends { value: number; change: number | null }>(rows: T[], sort: ExplorerSort, label: (row: T) => string, language: string) {

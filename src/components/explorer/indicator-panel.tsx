@@ -1,12 +1,13 @@
 import IndicatorDetail from "@/app/stats/[slug]/indicator-detail"
 import { indicatorSourceLink } from "@/data/indicator-guide-links"
 import catalog from "@/data/guide-sources.json"
-import { indicators, indicatorTopics } from "@/data/indicators"
+import { indicators } from "@/data/indicators"
+import { explorerSubtopics, explorerSubjectCodes } from "@/data/explorer-subjects"
 import type { Indicator, Language } from "@/lib/indicator-view"
 import { Select, panelClass } from "./controls"
 import { copy } from "./copy"
 
-const topics = Object.keys(indicatorTopics) as Indicator["topic"][]
+const topics = explorerSubtopics.filter(topic => indicators.some(item => explorerSubjectCodes(item.slug)[0] === topic.id))
 
 export default function IndicatorPanel({ language, indicator, onIndicator }: {
   language: Language
@@ -14,7 +15,7 @@ export default function IndicatorPanel({ language, indicator, onIndicator }: {
   onIndicator: (slug: string) => void
 }) {
   const guideLinks = Object.fromEntries(indicator.series.map(series =>
-    [series.id, indicatorSourceLink(series.id, series.sourceUrl, catalog)]))
+    [series.id, indicatorSourceLink(series.id, series.sourceUrl, catalog, indicator.slug)]))
 
   return (
     <div className="space-y-5">
@@ -22,8 +23,8 @@ export default function IndicatorPanel({ language, indicator, onIndicator }: {
         <div className="max-w-md">
           <Select label={copy[language].indicator} value={indicator.slug} onChange={onIndicator}>
             {topics.map(topic => (
-              <optgroup key={topic} label={indicatorTopics[topic][language]}>
-                {indicators.filter(item => item.topic === topic).map(item => (
+              <optgroup key={topic.id} label={topic[language]}>
+                {indicators.filter(item => explorerSubjectCodes(item.slug)[0] === topic.id).map(item => (
                   <option key={item.slug} value={item.slug}>{item.title[language]}</option>
                 ))}
               </optgroup>

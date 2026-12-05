@@ -1,9 +1,10 @@
+import Link from "next/link"
 import { FileText } from "lucide-react"
-import { basketRows, bulletins, nationalHistory, retailRows } from "@/lib/cost-explorer"
+import { bulletins, bulletinTables } from "@/lib/cost-explorer"
 import { formatPeriod, indicatorNumberFormatter } from "@/lib/indicator-export"
 import type { Language } from "@/lib/indicator-view"
 import { copy } from "./copy"
-import { Download, panelClass, SourceLink } from "./controls"
+import { BulletinGuideLink, Download, panelClass, SourceLink } from "./controls"
 
 export default function SourcePanel({ language }: { language: Language }) {
   const t = copy[language]
@@ -14,12 +15,8 @@ export default function SourcePanel({ language }: { language: Language }) {
       <p className="mt-1 max-w-2xl text-sm text-[#526e66]">{t.archiveDescription}</p>
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         {[...bulletins].reverse().map(release => {
-          const tables = [
-            { id: "national", label: t.nationalTrend, rows: nationalHistory.filter(row => row.issue === release.issue) },
-            { id: "governorates", label: t.governorateTable, rows: basketRows.filter(row => row.issue === release.issue && row.area !== "national") },
-            { id: "food", label: `${t.retail} · ${t.food}`, rows: retailRows.filter(row => row.issue === release.issue && row.table === "Annex 1") },
-            { id: "non-food", label: `${t.retail} · ${t.nonFood}`, rows: retailRows.filter(row => row.issue === release.issue && row.table === "Annex 2") },
-          ]
+          const labels = { national: t.nationalTrend, governorates: t.governorateTable, food: t.food, "non-food": t.nonFood }
+          const tables = bulletinTables(release.issue).map(table => ({ ...table, label: labels[table.id] }))
           return (
             <article key={release.issue} className="min-w-0 rounded-lg border border-[#d9e7e1] bg-[#f6faf7] p-4">
               <header className="flex items-start gap-3">
@@ -27,6 +24,7 @@ export default function SourcePanel({ language }: { language: Language }) {
                 <div>
                   <h3 className="font-bold text-[#103c31]">{t.bulletin} · {t.issue} {number(release.issue)}</h3>
                   <p className="mt-1 text-sm text-[#526e66]">{formatPeriod(release.period, language)} · {t.publisher}</p>
+                  <BulletinGuideLink issue={release.issue}>{t.guide} · {t.issue} {number(release.issue)}</BulletinGuideLink>
                 </div>
               </header>
               <ul className="mt-4 divide-y divide-[#dfeae3]">
@@ -46,6 +44,7 @@ export default function SourcePanel({ language }: { language: Language }) {
       </div>
       <div className="mt-5 space-y-2 border-t border-[#e1ebe6] pt-4 text-sm text-[#526e66]">
         <p>{t.sourceNote}</p>
+        <Link href="/guide/datasets/wfp-syria-market-bulletins/" className="block underline underline-offset-4">{t.guide}</Link>
         <SourceLink href="https://cdn.wfp.org/legal/terms/">{t.terms}</SourceLink>
       </div>
     </section>

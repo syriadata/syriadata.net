@@ -1,13 +1,16 @@
 "use client"
 
 import Link from "next/link"
-import { useState, useSyncExternalStore } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
 import { ArrowUpRight, ChartNoAxesCombined, FileText, Link2, LineChart, ShoppingBasket } from "lucide-react"
+import Statistics from "@/app/stats/statistics"
+import { readExplorerLocation } from "@/data/explorer-subjects"
 import { Button } from "@/components/ui/button"
 import { indicators } from "@/data/indicators"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { basketPeriods, explorerQuery, readExplorerState, retailPeriods, type ExplorerState } from "@/lib/cost-explorer"
 import { formatPeriod } from "@/lib/indicator-export"
+import BulletinComparison from "./bulletin-comparison"
 import BasketPanel from "./basket-panel"
 import { selectClass } from "./controls"
 import { copy } from "./copy"
@@ -19,7 +22,7 @@ const views = [
   { id: "basket", icon: ChartNoAxesCombined },
   { id: "indicators", icon: LineChart },
   { id: "retail", icon: ShoppingBasket },
-  { id: "sources", icon: FileText },
+  { id: "bulletin-comparison", icon: FileText },
 ] as const
 const selectionEvent = "syriadataexplorerselection"
 const currentUrl = () => window.location.href
@@ -27,9 +30,11 @@ const initialUrl = () => ""
 
 function subscribeToUrl(refresh: () => void) {
   window.addEventListener("popstate", refresh)
+  window.addEventListener("hashchange", refresh)
   window.addEventListener(selectionEvent, refresh)
   return () => {
     window.removeEventListener("popstate", refresh)
+    window.removeEventListener("hashchange", refresh)
     window.removeEventListener(selectionEvent, refresh)
   }
 }
@@ -43,15 +48,31 @@ function explorerUrl(location: string, state: ExplorerState) {
   return url
 }
 
-export default function Explorer({ guideHref = "/guide/", home = false }: { guideHref?: string; home?: boolean }) {
+export default function Explorer({ guideHref = "/guide/", home = false, catalog = home }: { guideHref?: string; home?: boolean; catalog?: boolean }) {
   const { language } = useLanguage()
   const t = copy[language]
   const location = useSyncExternalStore(subscribeToUrl, currentUrl, initialUrl)
-  const search = location ? new URL(location).searchParams : new URLSearchParams()
+  const url = location ? new URL(location) : null
+  const search = url?.searchParams ?? new URLSearchParams()
+  const browse = readExplorerLocation(search, url?.hash ?? "")
+  const isBrowsing = catalog && browse.mode === "browse"
   const state = readExplorerState(search)
   const indicator = indicators.find(item => item.slug === search.get("indicator")) ?? indicators[0]
   const [feedback, setFeedback] = useState<{ location: string; copied: boolean; href: string } | null>(null)
   const share = feedback?.location === location ? feedback : null
+
+  useEffect(() => {
+    if (isBrowsing && browse.target) document.getElementById(browse.target)?.scrollIntoView()
+  }, [browse.target, isBrowsing])
+
+  function selectSubject(subject: string | null) {
+    const next = new URL(currentUrl())
+    next.hash = ""
+    if (subject) next.searchParams.set("topic", subject)
+    else next.searchParams.delete("topic")
+    window.history.pushState(null, "", next)
+    window.dispatchEvent(new Event(selectionEvent))
+  }
 
   function update(selection: Partial<ExplorerState>) {
     const previous = currentUrl()
@@ -97,7 +118,7 @@ export default function Explorer({ guideHref = "/guide/", home = false }: { guid
             <h1 className="text-[2.1rem] font-bold leading-tight tracking-tight sm:text-5xl">{t.title}</h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#d3e8de] sm:text-base">{t.intro}</p>
           </div>
-          {(state.view === "basket" || state.view === "retail") && (
+          {!isBrowsing && (state.view === "basket" || state.view === "retail") && (
             <div className="rounded-lg border border-[#54796d] bg-white/[0.06] px-4 py-2.5 text-sm">
               <div className="font-medium text-[#c5dfd3]">{state.view === "retail" ? t.retailCoverage : t.nationalCoverage}</div>
               <bdi className="mt-1 block font-semibold">{from} – {to}</bdi>
@@ -105,6 +126,7 @@ export default function Explorer({ guideHref = "/guide/", home = false }: { guid
           )}
         </header>
 
+        {isBrowsing ? <Statistics subject={browse.subject} target={browse.target} onSubject={selectSubject} /> : <>
         <div className="my-4 flex flex-wrap items-center justify-between gap-3 sm:my-5">
           <nav aria-label={t.views} className="grid max-w-full grid-cols-2 gap-1 rounded-xl sm:flex sm:flex-wrap border border-[#d9e7e1] bg-white p-1 shadow-sm">
             {views.map(({ id, icon: Icon }) => (
@@ -129,11 +151,12 @@ export default function Explorer({ guideHref = "/guide/", home = false }: { guid
         {state.view === "indicators" && <IndicatorPanel language={language} indicator={indicator} onIndicator={selectIndicator} />}
         {state.view === "retail" && <RetailPanel language={language} state={state} onChange={update} />}
         {state.view === "sources" && <SourcePanel language={language} />}
+        {state.view === "bulletin-comparison" && <BulletinComparison language={language} />}
 
+        </>}
         <footer className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d9e7e1] pt-4 text-sm text-[#30564a]">
-          <nav className="flex flex-wrap gap-4" aria-label={t.statistics}>
-            <Link href="/stats/" className="font-semibold underline underline-offset-4">{t.statistics}</Link>
-            <Link href="/stats/inflation/" className="font-semibold underline underline-offset-4">{t.inflation}</Link>
+          <nav className="flex flex-wrap gap-4" aria-label={t.views}>
+            {!isBrowsing && <Link href="/" className="font-semibold underline underline-offset-4">{t.title}</Link>}
             <Link href={guideHref} className="font-semibold underline underline-offset-4">{t.guide}</Link>
           </nav>
           {home && (

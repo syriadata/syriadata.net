@@ -2,6 +2,7 @@ export const copy = {
   ar: {
     title: "مستكشف بيانات سوريا", intro: "استكشف الأسعار والسكان والصحة والخدمات في سوريا، وارجع من كل رقم إلى مصدره.",
     indicators: "المؤشرات", indicator: "اختر مؤشراً", basket: "تكلفة المعيشة", retail: "أسعار السلع", sources: "مصادر PDF", views: "أقسام المستكشف",
+    "bulletin-comparison": "مقارنة النشرات",
     guide: "دليل البيانات", statistics: "كل الإحصاءات", inflation: "تضخّم أسعار المستهلك",
     share: "نسخ الرابط", copied: "تم نسخ الرابط.", copyManually: "انسخ الرابط من الحقل أدناه.",
     download: "تنزيل CSV", month: "شهر الرصد", currency: "ليرة سورية جديدة", missing: "لا تتوفّر قيمة",
@@ -31,6 +32,7 @@ export const copy = {
   en: {
     title: "Syria Data Explorer", intro: "Explore prices, population, health and services in Syria, with every number linked to its source.",
     indicators: "Indicators", indicator: "Choose an indicator", basket: "Cost of living", retail: "Retail prices", sources: "Source PDFs", views: "Explorer views",
+    "bulletin-comparison": "Compare bulletins",
     guide: "Data guide", statistics: "All statistics", inflation: "Consumer price inflation",
     share: "Copy link", copied: "Link copied.", copyManually: "Copy the link from the field below.",
     download: "Download CSV", month: "Reporting month", currency: "new Syrian pounds", missing: "No observation",

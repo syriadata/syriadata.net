@@ -10,7 +10,6 @@ import { publicAssetPath } from "@/lib/utils"
 const pages = [
   { href: "/", en: "Explorer", ar: "المستكشف" },
   { href: "/guide/", en: "Data guide", ar: "دليل البيانات" },
-  { href: "/stats/", en: "Statistics", ar: "الإحصاءات" },
 ]
 
 export default function SiteHeader() {
@@ -29,7 +28,7 @@ export default function SiteHeader() {
             <Link
               key={page.href}
               href={page.href}
-              aria-current={(pathname.replace(/\/$/, "") === page.href.slice(0, -1) || (page.href === "/" && pathname.startsWith("/stats/cost-of-living"))) ? "page" : undefined}
+              aria-current={(page.href === "/" ? pathname === "/" || pathname.startsWith("/stats") : pathname.startsWith("/guide")) ? "page" : undefined}
               className="py-2 hover:underline aria-[current=page]:font-bold"
             >
               {page[language]}

@@ -2,7 +2,7 @@ import { retailItems, retailPeriods, retailRows, retailSorts, monthlyChange, typ
 import { formatPeriod, indicatorNumberFormatter } from "@/lib/indicator-export"
 import type { Language } from "@/lib/indicator-view"
 import { copy } from "./copy"
-import { Download, panelClass, Select, selectClass, sortObservations, SourceLink } from "./controls"
+import { BulletinGuideLink, Download, panelClass, Select, selectClass, sortObservations, SourceLink } from "./controls"
 
 const arabicUnits: Record<string, string> = { kg: "كغ", L: "لتر", eggs: "بيضة", packet: "ربطة", ml: "مل", GB: "غيغابايت", piece: "قطعة", pcs: "قطع" }
 const unitsEn: Record<string, string> = { eggs: "eggs", pcs: "pieces" }
@@ -68,6 +68,7 @@ export default function RetailPanel({ language, state, onChange }: {
                   <span className="flex items-center justify-between gap-2 text-sm sm:min-w-24 sm:justify-end">
                     <bdi className="font-bold tabular-nums text-[#103c31]">{number(row.value)}</bdi>
                     <SourceLink href={row.url}>{t.source}</SourceLink>
+              <BulletinGuideLink issue={row.issue}>{t.guide} · {t.issue} {number(row.issue)}</BulletinGuideLink>
                   </span>
                 </li>
               ))}
@@ -133,6 +134,7 @@ export default function RetailPanel({ language, state, onChange }: {
           <div className="mt-4 space-y-1 text-xs text-[#526e66]">
             <p>{t.changeMethod}</p>
             <SourceLink href={source.url}>{t.bulletin} · {t.issue} {number(source.issue)} · {t.annex}</SourceLink>
+              <BulletinGuideLink issue={source.issue}>{t.guide} · {t.issue} {number(source.issue)}</BulletinGuideLink>
           </div>
         )}
       </section>

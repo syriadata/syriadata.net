@@ -2,7 +2,7 @@ import { basketComparison, basketPeriods, basketRows, governorates, monthlyChang
 import { formatPeriod, indicatorNumberFormatter } from "@/lib/indicator-export"
 import type { Language } from "@/lib/indicator-view"
 import { copy } from "./copy"
-import { Download, panelClass, Select, sortObservations, SourceLink } from "./controls"
+import { BulletinGuideLink, Download, panelClass, Select, sortObservations, SourceLink } from "./controls"
 import { BasketChart, type ChartSeries } from "./explorer-chart"
 
 const areaNames = new Map(governorates.map(({ code, name }) => [code, name]))
@@ -87,6 +87,7 @@ export default function BasketPanel({ language, state, onChange }: {
                       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#526e66]">
                         {change !== null ? <span><bdi>{signed(change)}%</bdi> · {t.change}</span> : <span>{t.noPrevious}</span>}
                         <SourceLink href={selected.url}>{t.source}</SourceLink>
+              <BulletinGuideLink issue={selected.issue}>{t.guide} · {t.issue} {number(selected.issue)}</BulletinGuideLink>
                       </div>
                     </dd>
                   ) : <dd className="mt-2 text-sm text-[#526e66]">{t.missing}</dd>}
@@ -169,6 +170,7 @@ export default function BasketPanel({ language, state, onChange }: {
             <div className="mt-3 space-y-1 text-xs text-[#526e66]">
               <p>{t.changeMethod}</p>
               <SourceLink href={ranked[0].url}>{t.bulletin} · {t.issue} {number(ranked[0].issue)}</SourceLink>
+              <BulletinGuideLink issue={ranked[0].issue}>{t.guide} · {t.issue} {number(ranked[0].issue)}</BulletinGuideLink>
               {ranked[0].issue === 139 && <p>{t.discrepancy}</p>}
             </div>
           </>

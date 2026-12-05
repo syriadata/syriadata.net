@@ -43,7 +43,13 @@ export function indicatorGuideEntry(url: string) {
   return entry ? { ...entry, indicators: entry.slugs.map(slug => ({ slug, title: indicatorTitles[slug] })) } : undefined
 }
 
-export function indicatorSourceLink(id: SourceId | "wfp", sourceUrl: string, catalog: { url: string }[]) {
+export function indicatorSourceLink(id: SourceId | "wfp", sourceUrl: string, catalog: { url: string }[], indicatorSlug?: string) {
+  if (id === "wdi" && indicatorSlug === "inflation") {
+    return { href: "/guide/datasets/wdi-syria-cpi-inflation/#release-2026-11-11", inGuide: true }
+  }
+  if (id === "un" && indicatorSlug) return { href: "/guide/datasets/un-wpp/#release-2024", inGuide: true }
+  if (id === "idb" && indicatorSlug) return { href: "/guide/datasets/us-census-idb/#release-2026-11", inGuide: true }
+  if (id === "wfp") return { href: "/guide/datasets/wfp-syria-market-bulletins/", inGuide: true }
   const match = indicatorGuideEntries.find(entry => entry.source === id &&
     catalog.some(item => withoutTrailingSlash(item.url) === withoutTrailingSlash(entry.url)))
   return { href: match ? `/guide/#${match.anchor}` : sourceUrl, inGuide: Boolean(match) }

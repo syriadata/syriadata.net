@@ -73,6 +73,15 @@ export const retailRows: ExplorerRow[] = extracts.retailReleases.flatMap(({ issu
     area: "national", measure: "retail_price", item: item.id, value: itemValues[item.id], unit: `${item.quantity} ${item.unit}`,
   }))
 })
+export function bulletinTables(issue: number) {
+  return [
+    { id: "national", rows: nationalHistory.filter(row => row.issue === issue) },
+    { id: "governorates", rows: basketRows.filter(row => row.issue === issue && row.area !== "national") },
+    { id: "food", rows: retailRows.filter(row => row.issue === issue && row.table === "Annex 1") },
+    { id: "non-food", rows: retailRows.filter(row => row.issue === issue && row.table === "Annex 2") },
+  ] as const
+}
+
 export const retailPeriods = [...new Set(retailRows.map(row => row.period))].sort()
 
 export function monthlyChange(row: ExplorerRow, rows: ExplorerRow[]) {
@@ -93,7 +102,7 @@ export function basketComparison(period: string) {
 }
 
 export type ExplorerState = {
-  view: "basket" | "retail" | "sources" | "indicators"
+  view: "basket" | "retail" | "sources" | "indicators" | "bulletin-comparison"
   period: string
   first: string
   second: string
@@ -105,7 +114,7 @@ export type ExplorerState = {
 
 export function readExplorerState(params: URLSearchParams): ExplorerState {
   const requestedView = params.get("view")
-  const view = requestedView === "sources" || requestedView === "retail" || requestedView === "indicators" ? requestedView : "basket"
+  const view = requestedView === "sources" || requestedView === "retail" || requestedView === "indicators" || requestedView === "bulletin-comparison" ? requestedView : "basket"
   const periods = view === "retail" ? retailPeriods : basketPeriods
   const requestedPeriod = params.get("period") ?? ""
   const area = (key: string) => governorates.find(({ code }) => code === params.get(key))?.code ?? ""
@@ -137,4 +146,39 @@ export function explorerCsv(rows: ExplorerRow[]) {
     row.issue, row.page, row.table, row.url, basket.publisher, row.sha256,
     ...(includesChange ? [row.change ?? ""] : [])].map(csvCell).join(","))
   return [header, ...lines].join("\r\n") + "\r\n"
+}
+
+export type BulletinComparisonRow = {
+  period: string
+  left: ExplorerRow | null
+  right: ExplorerRow | null
+  delta: number | null
+}
+
+export function compareBulletinHistory(rows: readonly ExplorerRow[], leftIssue: number, rightIssue: number): BulletinComparisonRow[] {
+  const relevant = rows.filter(row => row.area === "national" && row.measure === "basket" && row.table === "Chart 4")
+  const leftByMonth = new Map(relevant.filter(row => row.issue === leftIssue).map(row => [row.period, row]))
+  const rightByMonth = new Map(relevant.filter(row => row.issue === rightIssue).map(row => [row.period, row]))
+  const periods = [...new Set([...leftByMonth.keys(), ...rightByMonth.keys()])].sort()
+  return periods.map(period => {
+    const left = leftByMonth.get(period) ?? null
+    const right = rightByMonth.get(period) ?? null
+    const delta = left && right && left.unit === right.unit && left.currency === right.currency &&
+      left.item === right.item ? right.value - left.value : null
+    return { period, left, right, delta }
+  })
+}
+
+export function bulletinComparisonCsv(rows: readonly BulletinComparisonRow[]) {
+  const fields = ["value", "issue", "currency", "unit", "page", "table", "source_url", "sha256"]
+  const header = ["reporting_month", "measure", "geography", "publisher", ...["left", "right"].flatMap(side =>
+    fields.map(field => `${side}_${field}`)), "right_minus_left"]
+  const cellValues = (row: ExplorerRow | null) => row ?
+    [row.value, row.issue, row.currency, row.unit, row.page, row.table, row.url, row.sha256] : fields.map(() => "")
+  return [
+    header.join(","),
+    ...rows.map(({ period, left, right, delta }) => [
+      period, "basket", "national", basket.publisher, ...cellValues(left), ...cellValues(right), delta ?? "",
+    ].map(csvCell).join(",")),
+  ].join("\r\n") + "\r\n"
 }

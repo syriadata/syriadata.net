@@ -1,97 +1,75 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowDown, ArrowUpRight } from "lucide-react"
 import GovernorateMap from "@/components/governorate-map"
 import { useLanguage } from "@/contexts/LanguageContext"
-import basket from "@/data/syria-cost-of-living-wfp.json"
-import { indicatorTitles } from "@/data/indicator-titles.mjs"
-import { indicators, indicatorTopics } from "@/data/indicators"
+import { indicators } from "@/data/indicators"
+import { explorerSubtopics, filterExplorerItems, subjectDomains } from "@/data/explorer-subjects"
 import { formatPeriod, indicatorNumberFormatter, statusLabels } from "@/lib/indicator-export"
 import { resolveView } from "@/lib/indicator-view"
 
 const copy = {
-  ar: {
-    title: "إحصاءات سوريا",
-    description: "استكشف مؤشرات السكان والصحة والخدمات والاقتصاد في سوريا، واطّلع على القيم ومصادرها.",
-    sources: "قارن بين مصدرين", map: "خريطة سكان المحافظات",
-    basket: "سلة الاحتياجات الأساسية لأسرة من خمسة أفراد",
-    noOverlap: "لا توجد سنوات مشتركة",
-  },
-  en: {
-    title: "Syria in statistics",
-    description: "Explore Syria’s population, health, essential services and economy, with data and sources for every indicator.",
-    sources: "Compare two sources", map: "Governorate population map",
-    basket: "Essential needs basket for a household of five",
-    noOverlap: "No years in common",
-  },
+  ar: { topics: "الموضوعات", subtopics: "المواضيع الفرعية", all: "الكل", empty: "لا توجد بيانات منشورة في هذا الموضوع بعد.", sources: "قارن بين مصدرين", map: "خريطة سكان المحافظات", basket: "تكلفة المعيشة", retail: "أسعار السلع", noOverlap: "لا توجد سنوات مشتركة" },
+  en: { topics: "Topics", subtopics: "Subtopics", all: "All", empty: "No published data in this topic yet.", sources: "Compare two sources", map: "Governorate population map", basket: "Cost of living", retail: "Retail prices", noOverlap: "No years in common" },
 }
+const card = "flex flex-col gap-2 rounded-xl border bg-card p-5 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+const legacyAnchors: Record<string, string> = { population: "population-history", "fertility-rate": "demographics", "electricity-access": "services", inflation: "economy" }
 
-const cardStyle = "group flex flex-col gap-3 rounded-xl border bg-card p-5 hover:border-[#03695d] hover:bg-[#f5faf8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#03695d]"
-
-export default function Statistics() {
+export default function Statistics({ subject, target, onSubject }: { subject: string | null; target: string | null; onSubject: (id: string | null) => void }) {
   const { language } = useLanguage()
-  const labels = copy[language]
-  const dateLabel = (period: string) => formatPeriod(period, language)
-  const latestBasket = basket.months.at(-1)!
-
+  const t = copy[language]
+  const domain = subject?.slice(0, 1)
+  const subtopics = explorerSubtopics.filter(item => item.id.startsWith(domain ?? ""))
+  const extra = [
+    { slug: "cost-of-living", title: t.basket, href: "/stats/cost-of-living/" },
+    { slug: "retail-prices", title: t.retail, href: "/stats/cost-of-living/?view=retail" },
+    { slug: "governorates", title: t.map, href: "/stats/#governorates" },
+  ]
+  const visible = filterExplorerItems(indicators, subject)
+  const visibleExtra = filterExplorerItems(extra, subject)
   return (
-    <main className="container mx-auto max-w-6xl space-y-9 px-4 py-8 sm:py-12">
-      <header className="space-y-3">
-        <h1 className="text-4xl font-bold leading-tight sm:text-6xl">{labels.title}</h1>
-        <p className="max-w-2xl text-lg text-muted-foreground">{labels.description}</p>
-        <a href="#governorates" className="inline-flex items-center gap-1 text-sm font-semibold text-[#03695d] underline underline-offset-4">
-          {labels.map}<ArrowDown aria-hidden="true" size={16} />
-        </a>
-      </header>
-
-      {(["demographics", "services", "economy"] as const).map(topic => (
-        <section key={topic} aria-labelledby={topic}>
-          <h2 id={topic} className="mb-3 text-2xl font-bold">{indicatorTopics[topic][language]}</h2>
-          <div className="grid gap-3 md:grid-cols-3">
-            {indicators.filter(indicator => indicator.topic === topic).map(indicator => {
-              const view = resolveView(indicator, null, null)
-              const last = view.rows.at(-1)
-              const cell = last?.cells[0]
-              const value = cell && indicatorNumberFormatter(language, { maximumFractionDigits: indicator.decimals })(cell.value)
-              const edition = view.series[0].release[language]
-              const comparison = view.source === "compare"
-              return (
-                <Link key={indicator.slug} href={`/stats/${indicator.slug}/`}
-                  id={indicator.slug === "population" ? "population-history" : undefined}
-                  className={cardStyle}>
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-lg font-bold group-hover:underline group-hover:underline-offset-4">{indicator.title[language]}</h3>
-                    <ArrowUpRight aria-hidden="true" className="mt-1 shrink-0 text-[#03695d] rtl:-scale-x-100" size={18} />
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    {last ? <bdi dir="ltr">{dateLabel(view.rows[0].period)}–{dateLabel(last.period)}</bdi> : labels.noOverlap} · {indicator.unit[language]}
-                  </p>
-                  {comparison ? (
-                    <p className="mt-auto font-semibold text-[#03695d]">{labels.sources}</p>
-                  ) : last && cell && (
-                    <div className="mt-auto space-y-1">
-                      <p className="text-2xl font-bold"><bdi>{value}</bdi> <span className="text-sm font-medium">{indicator.unit[language]}</span></p>
-                      <p className="text-xs text-muted-foreground">{dateLabel(last.period)} · {statusLabels[cell.status][language]} · {edition}</p>
-                    </div>
-                  )}
-                </Link>
-              )
-            })}
-            {topic === "economy" && (
-              <Link href="/stats/cost-of-living/" className={cardStyle}>
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-lg font-bold group-hover:underline group-hover:underline-offset-4">{indicatorTitles["cost-of-living"][language]}</h3>
-                  <ArrowUpRight aria-hidden="true" className="mt-1 shrink-0 text-[#03695d] rtl:-scale-x-100" size={18} />
-                </div>
-                <p className="text-sm text-muted-foreground">{labels.basket}</p>
-                <p className="mt-auto text-xs text-muted-foreground">{dateLabel(latestBasket.period)}</p>
-              </Link>
-            )}
-          </div>
-        </section>
-      ))}
-      <GovernorateMap />
-    </main>
+    <div className="space-y-5">
+      <div className="my-4 flex flex-wrap gap-2" role="group" aria-label={t.topics}>
+        {[{ id: null, ar: copy.ar.all, en: copy.en.all }, ...subjectDomains].map(item => (
+          <button key={item.id ?? "all"} type="button" aria-pressed={(domain ?? null) === item.id}
+            onClick={() => onSubject(item.id)} className="rounded-full border bg-card px-4 py-2 text-sm aria-pressed:bg-[#103d33] aria-pressed:text-white">
+            {item[language]}
+          </button>
+        ))}
+      </div>
+      {domain && subtopics.length > 0 && (
+        <label className="grid max-w-xs gap-2 text-sm font-semibold">
+          {t.subtopics}
+          <select value={subject ?? domain} onChange={event => onSubject(event.target.value)} className="rounded-lg border bg-card p-2">
+            <option value={domain}>{t.all}</option>
+            {subtopics.map(item => <option key={item.id} value={item.id}>{item[language]}</option>)}
+          </select>
+        </label>
+      )}
+      {!visible.length && !visibleExtra.length && <p role="status">{t.empty}</p>}
+      <div className="grid gap-3 md:grid-cols-3">
+        {visible.map(indicator => {
+          const view = resolveView(indicator, null, null)
+          const last = view.rows.at(-1)
+          const cell = last?.cells[0]
+          return (
+            <Link key={indicator.slug} id={legacyAnchors[indicator.slug]} href={`/stats/${indicator.slug}/`} className={card}>
+              <h2 className="text-lg font-bold">{indicator.title[language]}</h2>
+              <p className="text-sm text-muted-foreground">
+                {last ? <bdi dir="ltr">{formatPeriod(view.rows[0].period, language)}–{formatPeriod(last.period, language)}</bdi> : t.noOverlap} · {indicator.unit[language]}
+              </p>
+              {view.source === "compare" ? <p className="font-semibold">{t.sources}</p> : cell && last && (
+                <p className="text-sm">
+                  <bdi className="font-bold">{indicatorNumberFormatter(language, { maximumFractionDigits: indicator.decimals })(cell.value)}</bdi>
+                  {" · "}{formatPeriod(last.period, language)}{" · "}{statusLabels[cell.status][language]}{" · "}{view.series[0].release[language]}
+                </p>
+              )}
+            </Link>
+          )
+        })}
+        {visibleExtra.map(item => <Link key={item.slug} className={card} href={item.href}><h2 className="text-lg font-bold">{item.title}</h2></Link>)}
+      </div>
+      {(target === "governorates" || visibleExtra.some(item => item.slug === "governorates")) && <GovernorateMap />}
+    </div>
   )
 }

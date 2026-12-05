@@ -64,3 +64,20 @@ test("comparison CSVs include changes and leave unavailable change cells empty",
   assert.equal(Number(later.split(",").at(-1)).toFixed(2), "4.55")
   assert.ok(earlier.endsWith(","))
 })
+
+test("the WFP issue comparison preserves all source months and suppresses incompatible deltas", async () => {
+  const { compareBulletinHistory, bulletinComparisonCsv, nationalHistory } = await import("../src/lib/cost-explorer.ts")
+  const rows = compareBulletinHistory(nationalHistory, 138, 139)
+  const shared = rows.filter(row => row.delta !== null)
+  assert.deepEqual([shared.length, shared.at(0).period, shared.at(-1).period], [12, "2025-07", "2026-06"])
+  assert.ok(shared.every(row => row.delta === 0))
+  assert.deepEqual(rows.filter(row => !row.left || !row.right).map(row => row.period), ["2025-06", "2026-07"])
+  const differentCurrency = [shared[0].left, { ...shared[0].right, currency: "other_syp" }]
+  assert.equal(compareBulletinHistory(differentCurrency, 138, 139)[0].delta, null)
+  const differentUnit = [shared[0].left, { ...shared[0].right, unit: "household of 1 / month" }]
+  assert.equal(compareBulletinHistory(differentUnit, 138, 139)[0].delta, null)
+  const csv = bulletinComparisonCsv(rows)
+  assert.equal(csv.trimEnd().split("\n").length, 15)
+  assert.match(csv, /reliefweb\.int/)
+  assert.match(csv, /docs\.wfp\.org/)
+})

@@ -28,7 +28,7 @@ The 35 existing catalog entries were screened by publisher and data type. The ta
 
 ## Rebuild the snapshots
 
-The snapshots under `public/data/` record the exact input URL, checksum, release and capture date. Keep the upstream files outside the repository. The commands accept the input bytes identified by the recorded checksums. The publisher URLs can serve later releases. If an input differs, review and pin the new release before rebuilding its snapshot.
+The indicator data under `public/data/` records source and release information for the explorer. Use the exact input bytes identified by the source documentation when rebuilding a snapshot. Preserve eligible small upstream files separately through the [Data Guide archive workflow](data-archive.md), and keep large upstream files outside the repository. If a publisher URL starts serving a different input, review and pin the new release before rebuilding the explorer data.
 
 ```sh
 python3 scripts/import-census-population.py idbzip.zip public/data/syria-population-idb2026.json --retrieved 2026-12-05

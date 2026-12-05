@@ -30,6 +30,6 @@ export default async function IndicatorPage({ params }: PageProps) {
   const indicator = indicators.find(item => item.slug === slug)
   if (!indicator) notFound()
   const guideLinks = Object.fromEntries(indicator.series.map(series =>
-    [series.id, indicatorSourceLink(series.id, series.sourceUrl, catalog)]))
+    [series.id, indicatorSourceLink(series.id, series.sourceUrl, catalog, indicator.slug)]))
   return <IndicatorDetail indicator={indicator} guideLinks={guideLinks} />
 }

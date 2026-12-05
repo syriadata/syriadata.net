@@ -1,0 +1,22 @@
+{
+  "title": {
+    "ar": "سوريا — التضخم في أسعار المستهلك (% سنوياً)",
+    "en": "Syria — Inflation, consumer prices (annual %)"
+  },
+  "publisher": "World Bank, World Development Indicators",
+  "upstreamProvider": "International Monetary Fund, International Financial Statistics",
+  "series": "FP.CPI.TOTL.ZG",
+  "geography": "SYR",
+  "sourceUrl": "https://api.worldbank.org/v2/country/SYR/indicator/FP.CPI.TOTL.ZG?source=2&format=json&per_page=100",
+  "publisherUrl": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=SY",
+  "sourceUpdatedOn": "2026-11-11",
+  "capturedOn": "2026-12-01",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseEvidenceUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG",
+  "kind": "original",
+  "file": "response.json",
+  "mediaType": "application/json",
+  "sizeBytes": 15863,
+  "sha256": "f542b27bad905ff45c0f884ff369d03ea9baa7484427943ea5e61b1de3afe60a"
+}

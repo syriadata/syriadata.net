@@ -62,6 +62,12 @@ test("guide links use stable publisher anchors and fall back after a catalog ref
   assert.deepEqual(indicatorGuideEntry(catalog[0].url).slugs, ["population", "fertility-rate", "life-expectancy"])
   assert.deepEqual(indicatorGuideEntry(catalog[1].url).slugs, ["inflation", "electricity-access", "basic-drinking-water"])
   assert.deepEqual(indicatorSourceLink("un", catalog[0].url, catalog), { href: "/guide/#source-un-wpp", inGuide: true })
+  assert.deepEqual(indicatorSourceLink("un", catalog[0].url, catalog, "population"), {
+    href: "/guide/datasets/un-wpp/#release-2024", inGuide: true,
+  })
+  assert.deepEqual(indicatorSourceLink("idb", "https://publisher.test/idb", [], "population"), {
+    href: "/guide/datasets/us-census-idb/#release-2026-11", inGuide: true,
+  })
   assert.deepEqual(indicatorSourceLink("wdi", "https://publisher.test/series", []), {
     href: "https://publisher.test/series", inGuide: false,
   })

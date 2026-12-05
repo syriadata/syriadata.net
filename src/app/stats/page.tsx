@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Statistics from "./statistics"
+import Explorer from "@/components/explorer/explorer"
 
 export const metadata: Metadata = {
   title: "إحصاءات سوريا",
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 }
 
 export default function StatsPage() {
-  return <Statistics />
+  return <Explorer catalog />
 }
