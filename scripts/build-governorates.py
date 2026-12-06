@@ -1,4 +1,4 @@
-"""Build the Syria governorate map from OCHA COD-AB and LandScan Mosaic 2025."""
+"""Build the Syria governorate map from OCHA COD-AB and the selected 2025 population raster."""
 
 import argparse
 import hashlib
@@ -62,11 +62,9 @@ def map_paths(geometries):
     return [polygon_paths(geometry) for geometry in display]
 
 
-def count_population(geometries, national_boundary, archive):
+def aggregate_population(geometries, national_boundary, source, *, boundless):
     import numpy as np
-    import rasterio
     from rasterio.features import geometry_window, rasterize
-    from rasterio.transform import from_origin
     from rasterio.windows import Window
 
     zones = [(mapping(geometry), index) for index, geometry in enumerate(geometries, start=1)]
@@ -76,6 +74,61 @@ def count_population(geometries, national_boundary, archive):
     no_data_cells = np.zeros(len(totals), dtype="int64")
     outside_population = 0.0
     national_population = 0.0
+
+    extent = geometry_window(source, [country], boundless=True)
+    if not boundless and extent != geometry_window(source, [country]):
+        raise ValueError("The raster does not cover the OCHA national extent")
+    outside_raster_cells = 0
+    block_height = source.block_shapes[0][0]
+    first_row, end_row = int(extent.row_off), int(extent.row_off + extent.height)
+    for row in range(first_row, end_row, block_height):
+        window = Window(extent.col_off, row, extent.width, min(block_height, end_row - row))
+        values = source.read(1, window=window, masked=True, boundless=boundless)
+        missing = np.ma.getmaskarray(values)
+        valid = ~missing
+        if not np.isfinite(values.data[valid]).all() or (values.data[valid] < 0).any():
+            raise ValueError("Raster contains invalid population counts")
+        grid = dict(out_shape=values.shape, transform=source.window_transform(window), dtype="uint8")
+        labels = rasterize(zones, **grid)
+        in_syria = rasterize([country], **grid).astype(bool)
+        if np.any((labels != 0) & ~in_syria):
+            raise ValueError("An assigned cell is outside the OCHA national boundary")
+        if boundless:
+            row_indices = np.arange(row, row + int(window.height))
+            column_indices = np.arange(int(window.col_off), int(window.col_off + window.width))
+            outside = ((row_indices[:, None] < 0) | (row_indices[:, None] >= source.height)
+                       | (column_indices[None, :] < 0) | (column_indices[None, :] >= source.width))
+            if np.any(outside & valid):
+                raise ValueError("Pixels beyond the native raster must be marked as missing")
+            outside_raster_cells += int(np.count_nonzero(in_syria & outside))
+        counted = in_syria & valid
+        totals += np.bincount(labels[counted], weights=values.data[counted], minlength=len(totals))
+        valid_cells += np.bincount(labels[counted], minlength=len(totals))
+        no_data_cells += np.bincount(labels[in_syria & missing], minlength=len(totals))
+        national_population += values.data[counted].sum(dtype="float64")
+        outside_population += values.data[~in_syria & valid].sum(dtype="float64")
+
+    if not np.all(totals[1:] > 0) or valid_cells[0] or no_data_cells[0]:
+        raise ValueError("The ADM1 labels must assign every in-country cell and each governorate must have population")
+    if not isclose(float(totals[1:].sum()), national_population, abs_tol=1e-5, rel_tol=0):
+        raise ValueError("Summed governorate counts do not match the independent ADM0 mask")
+
+    coverage = {
+        "validCells": int(valid_cells.sum()),
+        "noDataCells": int(no_data_cells.sum()),
+        "noDataByGovernorate": {code: int(count) for code, count in zip(CODES, no_data_cells[1:], strict=True) if count},
+        "unassignedPopulation": float(totals[0]),
+        "unroundedPopulation": round(national_population, 6),
+        "excludedPopulationInBoundingBox": round(outside_population, 6),
+    }
+    if boundless:
+        coverage["outsideRasterCells"] = outside_raster_cells
+    return [round(float(value)) for value in totals[1:]], coverage
+
+
+def count_population(geometries, national_boundary, archive):
+    import rasterio
+    from rasterio.transform import from_origin
 
     # GDAL can read the full-resolution tiles directly from the local ZIP.
     with rasterio.open(f"/vsizip/{archive.resolve()}/{AMBIENT_MEMBER}") as source:
@@ -89,34 +142,7 @@ def count_population(geometries, national_boundary, archive):
                 or tags.get("UNITS") != "persons per pixel" or tags.get("AGGREGATION") != "sum"):
             raise ValueError("Expected the native 2025 LandScan Mosaic global ambient population-count layer")
 
-        extent = geometry_window(source, [country], boundless=True)
-        if extent != geometry_window(source, [country]):
-            raise ValueError("The raster does not cover the OCHA national extent")
-        block_height = source.block_shapes[0][0]
-        first_row, end_row = int(extent.row_off), int(extent.row_off + extent.height)
-        for row in range(first_row, end_row, block_height):
-            window = Window(extent.col_off, row, extent.width, min(block_height, end_row - row))
-            values = source.read(1, window=window, masked=True)
-            missing = np.ma.getmaskarray(values)
-            valid = ~missing
-            if not np.isfinite(values.data[valid]).all() or (values.data[valid] < 0).any():
-                raise ValueError("Raster contains invalid population counts")
-            grid = dict(out_shape=values.shape, transform=source.window_transform(window), dtype="uint8")
-            labels = rasterize(zones, **grid)
-            in_syria = rasterize([country], **grid).astype(bool)
-            if np.any((labels != 0) & ~in_syria):
-                raise ValueError("An assigned cell is outside the OCHA national boundary")
-            counted = in_syria & valid
-            totals += np.bincount(labels[counted], weights=values.data[counted], minlength=len(totals))
-            valid_cells += np.bincount(labels[counted], minlength=len(totals))
-            no_data_cells += np.bincount(labels[in_syria & missing], minlength=len(totals))
-            national_population += values.data[counted].sum(dtype="float64")
-            outside_population += values.data[~in_syria & valid].sum(dtype="float64")
-
-    if not np.all(totals[1:] > 0) or valid_cells[0] or no_data_cells[0]:
-        raise ValueError("The ADM1 labels must assign every in-country cell and each governorate must have population")
-    if not isclose(float(totals[1:].sum()), national_population, abs_tol=1e-5, rel_tol=0):
-        raise ValueError("Summed governorate counts do not match the independent ADM0 mask")
+        populations, coverage = aggregate_population(geometries, national_boundary, source, boundless=False)
 
     with ZipFile(archive) as zipped, zipped.open(AMBIENT_MEMBER) as file:
         digest = hashlib.file_digest(file, "sha256").hexdigest()
@@ -133,31 +159,67 @@ def count_population(geometries, national_boundary, archive):
         "file": AMBIENT_MEMBER,
         "sha256": digest,
     }
-    coverage = {
-        "validCells": int(valid_cells.sum()),
-        "noDataCells": int(no_data_cells.sum()),
-        "noDataByGovernorate": {code: int(count) for code, count in zip(CODES, no_data_cells[1:], strict=True) if count},
-        "unassignedPopulation": float(totals[0]),
-        "unroundedPopulation": round(national_population, 6),
-        "excludedPopulationInBoundingBox": round(outside_population, 6),
-    }
-    return [round(float(value)) for value in totals[1:]], raster, coverage
+    return populations, raster, coverage
 
+
+WORLDPOP_FILE = "syr_pop_2025_CN_100m_R2025A_v1.tif"
+WORLDPOP_URL = "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/SYR/v1/100m/constrained/" + WORLDPOP_FILE
+WORLDPOP_SHA256 = "177021f6101cc6acb68b5c3dd97644c88d4b731e17129325d38dd254e161d6cf"
+
+
+def count_worldpop(geometries, national_boundary, path):
+    import rasterio
+
+    with path.open("rb") as file:
+        digest = hashlib.file_digest(file, "sha256").hexdigest()
+    if digest != WORLDPOP_SHA256:
+        raise ValueError("Expected the pinned WorldPop Syria 2025 R2025A v1 GeoTIFF")
+    with rasterio.open(path) as source:
+        if (source.count != 1 or source.crs is None or source.crs.to_epsg() != 4326
+                or source.shape != (6011, 7992) or source.nodata != -99999
+                or source.scales != (1.0,) or source.offsets != (0.0,)
+                or source.tags().get("TIFFTAG_DOCUMENTNAME") != WORLDPOP_FILE.removesuffix(".tif")
+                or source.tags().get("TIFFTAG_COPYRIGHT") != "CC-BY-4.0"):
+            raise ValueError("Unexpected WorldPop grid or attribution metadata")
+        populations, coverage = aggregate_population(geometries, national_boundary, source, boundless=True)
+    raster = {
+        "source": "Bondarenko et al. (2025), WorldPop, University of Southampton",
+        "sourceUrl": "https://hub.worldpop.org/geodata/summary?id=75631",
+        "downloadUrl": WORLDPOP_URL,
+        "doi": "10.5258/SOTON/WP00839",
+        "methodologyUrl": "https://data.worldpop.org/repo/prj/Global_2015_2030/R2025A/doc/Global2_Release_Statement_R2025A_v1.pdf",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "referenceYear": 2025,
+        "referenceDate": "2025-01-01",
+        "productionDate": "2025-09-01",
+        "version": "R2025A v1",
+        "layer": "settlement-constrained population",
+        "resolutionArcSeconds": 3,
+        "unit": "persons per cell",
+        "file": WORLDPOP_FILE,
+        "sha256": digest,
+    }
+    return populations, raster, coverage
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("boundaries", type=Path, help="HDX syr_admin_boundaries.geojson.zip")
     parser.add_argument("output", type=Path, help="Simplified SVG paths keyed by OCHA P-code")
     parser.add_argument("--landscan", type=Path, help="ORNL landscan-mosaic_global-2025-assets.zip")
+    parser.add_argument("--worldpop", type=Path, help="WorldPop Syria 2025 R2025A v1 GeoTIFF")
     parser.add_argument("--population-output", type=Path, help="Attributed governorate estimates JSON")
     args = parser.parse_args()
-    if bool(args.landscan) != bool(args.population_output):
-        parser.error("--landscan and --population-output must be used together")
+    if (args.landscan and args.worldpop) or bool(args.landscan or args.worldpop) != bool(args.population_output):
+        parser.error("Use --population-output with exactly one of --landscan or --worldpop")
 
     features, geometries, country = load_boundaries(args.boundaries)
     paths = dict(zip(CODES, map_paths(geometries), strict=True))
-    if args.landscan:
-        populations, raster, coverage = count_population(geometries, country, args.landscan)
+    if args.population_output:
+        if args.worldpop:
+            populations, raster, coverage = count_worldpop(geometries, country, args.worldpop)
+        else:
+            populations, raster, coverage = count_population(geometries, country, args.landscan)
         with args.boundaries.open("rb") as file:
             boundaries = {**BOUNDARIES, "sha256": hashlib.file_digest(file, "sha256").hexdigest()}
         dataset = {
@@ -175,6 +237,11 @@ def main():
                 for props, population in zip((feature["properties"] for feature in features), populations, strict=True)
             ],
         }
+        if args.worldpop:
+            dataset["method"] = {
+                "ar": "جُمعت تقديرات WorldPop لكل محافظة بإسناد الخلايا بحسب موقع مركزها. استُبعدت الخلايا خارج الحدود والخلايا التي لا تتوفر لها بيانات، بما فيها الخلايا التي تقع خارج امتداد الملف. قُرّبت تقديرات المحافظات إلى أقرب عدد صحيح ثم جُمعت.",
+                "en": "WorldPop counts were summed by the governorate containing each cell centre. Cells outside the boundaries and cells with no data, including cells beyond the raster extent, were excluded. Each governorate estimate was rounded to the nearest person, then the rounded values were added.",
+            }
         args.population_output.write_text(json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     args.output.write_text(json.dumps(paths, separators=(",", ":")) + "\n", encoding="utf-8")
 

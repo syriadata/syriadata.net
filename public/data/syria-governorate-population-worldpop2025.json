@@ -1,0 +1,170 @@
+{
+  "raster": {
+    "source": "Bondarenko et al. (2025), WorldPop, University of Southampton",
+    "sourceUrl": "https://hub.worldpop.org/geodata/summary?id=75631",
+    "downloadUrl": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/SYR/v1/100m/constrained/syr_pop_2025_CN_100m_R2025A_v1.tif",
+    "doi": "10.5258/SOTON/WP00839",
+    "methodologyUrl": "https://data.worldpop.org/repo/prj/Global_2015_2030/R2025A/doc/Global2_Release_Statement_R2025A_v1.pdf",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "referenceYear": 2025,
+    "referenceDate": "2025-01-01",
+    "productionDate": "2025-09-01",
+    "version": "R2025A v1",
+    "layer": "settlement-constrained population",
+    "resolutionArcSeconds": 3,
+    "unit": "persons per cell",
+    "file": "syr_pop_2025_CN_100m_R2025A_v1.tif",
+    "sha256": "177021f6101cc6acb68b5c3dd97644c88d4b731e17129325d38dd254e161d6cf"
+  },
+  "boundaries": {
+    "source": "OCHA / HDX Syria COD-AB v02",
+    "sourceUrl": "https://data.humdata.org/dataset/cod-ab-syr",
+    "license": "CC BY 3.0 IGO",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "sha256": "448f0603d6c2866c095bf684ba7c7d3875656a3a145a7bba1cd5516ffcf7ee29"
+  },
+  "method": {
+    "ar": "جُمعت تقديرات WorldPop لكل محافظة بإسناد الخلايا بحسب موقع مركزها. استُبعدت الخلايا خارج الحدود والخلايا التي لا تتوفر لها بيانات، بما فيها الخلايا التي تقع خارج امتداد الملف. قُرّبت تقديرات المحافظات إلى أقرب عدد صحيح ثم جُمعت.",
+    "en": "WorldPop counts were summed by the governorate containing each cell centre. Cells outside the boundaries and cells with no data, including cells beyond the raster extent, were excluded. Each governorate estimate was rounded to the nearest person, then the rounded values were added."
+  },
+  "coverage": {
+    "validCells": 2900758,
+    "noDataCells": 23858462,
+    "noDataByGovernorate": {
+      "SY01": 2029,
+      "SY02": 2207162,
+      "SY03": 3406728,
+      "SY04": 5859176,
+      "SY05": 1313938,
+      "SY06": 204947,
+      "SY07": 498398,
+      "SY08": 3077579,
+      "SY09": 3398746,
+      "SY10": 120387,
+      "SY11": 2318501,
+      "SY12": 415945,
+      "SY13": 819222,
+      "SY14": 215704
+    },
+    "unassignedPopulation": 0.0,
+    "unroundedPopulation": 24486373.174683,
+    "excludedPopulationInBoundingBox": 684489.347171,
+    "outsideRasterCells": 60522
+  },
+  "total": 24486374,
+  "governorates": [
+    {
+      "code": "SY01",
+      "name": {
+        "ar": "دمشق",
+        "en": "Damascus"
+      },
+      "population": 2376909
+    },
+    {
+      "code": "SY02",
+      "name": {
+        "ar": "حلب",
+        "en": "Aleppo"
+      },
+      "population": 4393625
+    },
+    {
+      "code": "SY03",
+      "name": {
+        "ar": "ريف دمشق",
+        "en": "Rural Damascus"
+      },
+      "population": 3494289
+    },
+    {
+      "code": "SY04",
+      "name": {
+        "ar": "حمص",
+        "en": "Homs"
+      },
+      "population": 1858291
+    },
+    {
+      "code": "SY05",
+      "name": {
+        "ar": "حماة",
+        "en": "Hama"
+      },
+      "population": 2335541
+    },
+    {
+      "code": "SY06",
+      "name": {
+        "ar": "اللاذقية",
+        "en": "Lattakia"
+      },
+      "population": 1466118
+    },
+    {
+      "code": "SY07",
+      "name": {
+        "ar": "إدلب",
+        "en": "Idleb"
+      },
+      "population": 1686395
+    },
+    {
+      "code": "SY08",
+      "name": {
+        "ar": "الحسكة",
+        "en": "Al-Hasakeh"
+      },
+      "population": 1839670
+    },
+    {
+      "code": "SY09",
+      "name": {
+        "ar": "دير الزور",
+        "en": "Deir-ez-Zor"
+      },
+      "population": 1327308
+    },
+    {
+      "code": "SY10",
+      "name": {
+        "ar": "طرطوس",
+        "en": "Tartous"
+      },
+      "population": 1013787
+    },
+    {
+      "code": "SY11",
+      "name": {
+        "ar": "الرقة",
+        "en": "Ar-Raqqa"
+      },
+      "population": 1003481
+    },
+    {
+      "code": "SY12",
+      "name": {
+        "ar": "درعا",
+        "en": "Dar'a"
+      },
+      "population": 993828
+    },
+    {
+      "code": "SY13",
+      "name": {
+        "ar": "السويداء",
+        "en": "As-Sweida"
+      },
+      "population": 601394
+    },
+    {
+      "code": "SY14",
+      "name": {
+        "ar": "القنيطرة",
+        "en": "Quneitra"
+      },
+      "population": 95738
+    }
+  ]
+}

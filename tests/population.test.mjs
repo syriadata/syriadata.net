@@ -41,3 +41,20 @@ test("the published LandScan ambient estimates and map cover the same 14 OCHA go
   assert.equal(total, 25_178_769)
   assert.equal(total, governorates.reduce((sum, row) => sum + row.population, 0))
 })
+
+test("WorldPop 2025 uses the LandScan map boundaries and reports incomplete raster coverage", () => {
+  const landScan = readData("syria-governorate-population-landscan2025")
+  const worldPop = readData("syria-governorate-population-worldpop2025")
+  assert.equal(worldPop.raster.sourceUrl, "https://hub.worldpop.org/geodata/summary?id=75631")
+  assert.equal(worldPop.raster.referenceDate, "2025-01-01")
+  assert.equal(worldPop.raster.license, "CC BY 4.0")
+  assert.deepEqual(worldPop.boundaries, landScan.boundaries)
+  assert.deepEqual(worldPop.governorates.map(({ code, name }) => ({ code, name })),
+    landScan.governorates.map(({ code, name }) => ({ code, name })))
+  assert.ok(worldPop.governorates.every(row => Number.isSafeInteger(row.population) && row.population > 0))
+  assert.equal(worldPop.total, worldPop.governorates.reduce((sum, row) => sum + row.population, 0))
+  assert.equal(worldPop.coverage.unassignedPopulation, 0)
+  assert.ok(worldPop.coverage.outsideRasterCells > 0)
+  assert.ok(worldPop.coverage.noDataCells >= worldPop.coverage.outsideRasterCells)
+  assert.notEqual(worldPop.total, landScan.total)
+})
