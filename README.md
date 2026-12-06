@@ -24,6 +24,8 @@ The production build writes the static site to `out/`. Serve that directory with
 
 Use the existing bilingual topic and format categories when listing a source. Add a category only when it represents a distinct concept. Link to the original publisher and group mirrors or alternate download links with the original entry. Keep distinct datasets and release versions identifiable so a researcher can cite the exact source.
 
+The public Guide filters use reviewed resource types, subjects, evidence profiles and access methods from `src/data/guide-classifications.json`. Key reviewed records by the catalog URL so optional link corrections and classifications survive an approved Sheets refresh. Apply tags to verified offerings, record the supporting links, and preserve the original publisher and release identities. The Guide keeps existing submission fields and searches legacy labels. [Taxonomy and source audit](docs/guide-taxonomy-audit-2026-12-06.md)
+
 The default build uses the tracked public snapshot in `src/data/guide-sources.json`. To refresh it from the approved `Sources` tab, supply `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `GOOGLE_PRIVATE_KEY` as environment variables or through a local `.env` file, then run `npm run prebuild`. Use a read-only Sheets service account for the build wherever possible. The refresh applies the curated source additions and corrections in `src/data/directory-updates.json`. The submission API continues writing new suggestions to the `Submissions` tab.
 
 ## Data archive

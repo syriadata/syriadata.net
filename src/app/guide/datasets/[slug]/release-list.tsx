@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { publicAssetPath } from "@/lib/utils"
+import { guideFacets } from "@/lib/guide-taxonomy"
 import type { GuideDataset } from "@/data/guide-datasets"
 import { bulletinTables } from "@/lib/cost-explorer"
 import { Download } from "@/components/explorer/controls"
@@ -32,6 +33,9 @@ export default function ReleaseList({ dataset }: { dataset: GuideDataset }) {
       {dataset.releases.map(release => (
         <section key={release.id} id={`release-${release.id}`} aria-labelledby={`release-title-${release.id}`} className="space-y-3 rounded-lg border p-5">
           <h2 id={`release-title-${release.id}`} className="text-xl font-semibold">{release.label[language]}</h2>
+          <p className="text-sm text-muted-foreground">
+            {[...release.resource.map(id => guideFacets.resource[id][language]), ...release.evidence.map(id => guideFacets.evidence[id][language])].join(" · ")}
+          </p>
           {release.coverage && <p><bdi dir="ltr">{release.coverage}</bdi></p>}
           {release.sourceUpdatedOn && <p>{t.updated} <bdi>{release.sourceUpdatedOn}</bdi></p>}
           {release.capturedOn && <p>{t.capture} <bdi>{release.capturedOn}</bdi></p>}

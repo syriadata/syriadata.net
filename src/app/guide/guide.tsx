@@ -11,6 +11,7 @@ import { publicAssetPath } from '@/lib/utils';
 import { Check, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { datasetsForSource, guideDatasetHref } from '@/data/guide-datasets';
+import { guideCatalogUrl, guideClassification, guideFacets, guideFacetLabel, guideSourceGroups, matchesGuideFilters, type GuideFilters } from '@/lib/guide-taxonomy';
 import { matchesGuideQuery } from '@/lib/guide-search';
 import { indicatorGuideEntry } from '@/data/indicator-guide-links';
 import sources from '@/data/guide-sources.json';
@@ -36,14 +37,6 @@ interface Source {
   topics?: Format[];
 }
 
-function uniqueTags(tags: Format[]) {
-  const firstById = new Map<string, Format>();
-  for (const tag of tags) {
-    if (!firstById.has(tag.id)) firstById.set(tag.id, tag);
-  }
-  return [...firstById.values()];
-}
-
 const catalog: Source[] = sources;
 const submissionsOnMain = process.env.NEXT_PUBLIC_GUIDE_SUBMISSIONS_ON_MAIN === 'true';
 
@@ -57,14 +50,32 @@ function ProposalCard({ children }: { children: React.ReactNode }) {
     </Card>
   );
 }
-const uniqueFormats = uniqueTags(catalog.flatMap(source => source.formats ?? []));
-const uniqueTopics = uniqueTags(catalog.flatMap(source => source.topics ?? []));
+const groups = guideSourceGroups(catalog);
+const emptyFilters: GuideFilters = { resource: [], subject: [], evidence: [], access: [] };
+const facetCopy = {
+  ar: { resource: "نوع المادة", subject: "الموضوع", evidence: "نوع الأدلة", access: "طريقة الإتاحة", sourceAccess: "الإتاحة بحسب المادة", more: "الأدلة والإتاحة", reset: "مسح عوامل التصفية", catalog: "دليل للعثور على البيانات", previous: "الرابط السابق", note: "قد تختلف الإتاحة من مادة لأخرى عند المصدر نفسه." },
+  en: { resource: "Resource type", subject: "Subject", evidence: "Evidence profile", access: "Access method", sourceAccess: "Access varies by resource", more: "Evidence and access", reset: "Clear filters", catalog: "Dataset discovery catalog", previous: "Previous link", note: "Access may vary between resources from the same source." },
+};
+
+function GuideFacet({ facet, language, value, onChange }: { facet: keyof GuideFilters; language: "ar" | "en"; value: string[]; onChange: (value: string[]) => void }) {
+  const title = facetCopy[language][facet];
+  return (
+    <div>
+      <h2 className="mb-2 text-sm font-medium">{title}</h2>
+      <ToggleGroup type="multiple" value={value} onValueChange={onChange} aria-label={title} className="flex flex-wrap gap-2">
+        {Object.entries(guideFacets[facet]).map(([id, label]) => (
+          <ToggleGroupItem key={id} value={id} className="rounded-full">{label[language]}</ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </div>
+  );
+}
 
 export default function Guide() {
   const { language } = useLanguage();
   const [query, setQuery] = useState('');
-  const [formatFilters, setFormatFilters] = useState<string[]>([]);
-  const [topicFilters, setTopicFilters] = useState<string[]>([]);
+  const [filters, setFilters] = useState<GuideFilters>(emptyFilters);
+  const guideText = facetCopy[language];
   const [selectedFormats, setSelectedFormats] = useState<string[]>([]);
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
 
@@ -118,13 +129,19 @@ export default function Guide() {
     }
   }
 
-  const filteredSources = catalog.filter(source => {
-    const formatMatch = formatFilters.length === 0 ||
-      source.formats?.some((format: Format) => formatFilters.includes(format.id)) || false;
-    const topicMatch = topicFilters.length === 0 ||
-      source.topics?.some((topic: Format) => topicFilters.includes(topic.id)) || false;
-    return formatMatch && topicMatch && matchesGuideQuery(source, datasetsForSource(source.url), query);
-  });
+  const filteredSources = groups.filter(group => group.members.some(source => {
+    const classification = guideClassification(source.url);
+    const aliases = [...(source.topics ?? []), ...(source.formats ?? [])].flatMap(tag => [tag.ar, tag.en]);
+    if (classification?.title) aliases.push(classification.title.ar, classification.title.en);
+    if (classification?.description) aliases.push(classification.description.ar, classification.description.en);
+    for (const facet of Object.keys(guideFacets) as (keyof GuideFilters)[]) {
+      for (const key of classification?.[facet] ?? []) {
+        const label = guideFacetLabel(facet, key);
+        if (label) aliases.push(label.ar, label.en);
+      }
+    }
+    return matchesGuideFilters(source.url, filters) && matchesGuideQuery(source, datasetsForSource(guideCatalogUrl(source.url)), query, aliases);
+  }));
 
   return (
     <main className="container mx-auto p-4 sm:py-10">
@@ -173,72 +190,44 @@ export default function Guide() {
           </div>
         </div>
 
-        <div className="space-y-4 mb-6">
-          <div>
-            <h2 className="text-sm font-medium mb-2">
-              {language === 'en' ? (
-                <>Select Format <span className="text-muted-foreground">(you can select multiple items)</span></>
-              ) : (
-                <>اختر الصيغة <span className="text-muted-foreground">(يمكنك اختيار أكثر من بند)</span></>
-              )}
-            </h2>
-            <ToggleGroup
-              type="multiple"
-              value={formatFilters}
-              onValueChange={setFormatFilters}
-              className={`flex flex-wrap gap-2 ${language === 'ar' ? 'flex-row-reverse' : ''}`}
-            >
-              {uniqueFormats.map((format: Format) => (
-                <ToggleGroupItem
-                  key={format.id}
-                  value={format.id}
-                  className="rounded-full"
-                  aria-label={format[language]}
-                >
-                  {format[language]}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
-          <div>
-            <h2 className="text-sm font-medium mb-2">
-              {language === 'en' ? (
-                <>Select Topic <span className="text-muted-foreground">(you can select multiple items)</span></>
-              ) : (
-                <>اختر الموضوع <span className="text-muted-foreground">(يمكنك اختيار أكثر من بند)</span></>
-              )}
-            </h2>
-            <ToggleGroup
-              type="multiple"
-              value={topicFilters}
-              onValueChange={setTopicFilters}
-              className={`flex flex-wrap gap-2 ${language === 'ar' ? 'flex-row-reverse' : ''}`}
-            >
-              {uniqueTopics.map((topic: Format) => (
-                <ToggleGroupItem
-                  key={topic.id}
-                  value={topic.id}
-                  className="rounded-full"
-                  aria-label={topic[language]}
-                >
-                  {topic[language]}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
-        </div>
         <label className="mb-5 grid max-w-lg gap-2 font-semibold">
           {language === 'ar' ? 'ابحث في دليل البيانات' : 'Search the Data Guide'}
           <input type="search" value={query} onChange={event => setQuery(event.target.value)} className="rounded-md border bg-background px-3 py-2 font-normal" />
         </label>
+        <div className="mb-6 space-y-4">
+          {(["resource", "subject"] as const).map(facet => (
+            <GuideFacet key={facet} facet={facet} language={language} value={filters[facet]} onChange={value => setFilters(current => ({ ...current, [facet]: value }))} />
+          ))}
+          <details className="rounded-md border px-3 py-2">
+            <summary className="cursor-pointer font-medium">{guideText.more}</summary>
+            <div className="mt-3 space-y-3">
+              {(["evidence", "access"] as const).map(facet => (
+                <GuideFacet key={facet} facet={facet} language={language} value={filters[facet]} onChange={value => setFilters(current => ({ ...current, [facet]: value }))} />
+              ))}
+              <p className="text-sm text-muted-foreground">{guideText.note}</p>
+            </div>
+          </details>
+          {(query || Object.values(filters).some(value => value.length > 0)) && (
+            <Button type="button" variant="outline" onClick={() => { setFilters(emptyFilters); setQuery(''); }}>{guideText.reset}</Button>
+          )}
+        </div>
         {filteredSources.length === 0 && <p role="status" className="mb-6">{language === 'ar' ? 'لا توجد مصادر مطابقة.' : 'No matching sources.'}</p>}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredSources.map((source: Source) => {
-            const entry = indicatorGuideEntry(source.url);
-            const datasets = datasetsForSource(source.url);
+          {filteredSources.map(({ key, members }) => {
+            const source = members[0];
+            const classification = guideClassification(source.url);
+            const grouped = key === "worldpop" && members.length > 1;
+            const previousUrl = guideCatalogUrl(source.url);
+            const sourceHref = grouped ? "https://hub.worldpop.org/" : classification?.href ?? source.url;
+            const title = grouped ? { ar: "وورلد بوب (WorldPop)", en: "WorldPop" } : classification?.title ?? source.title;
+            const description = grouped
+              ? { ar: "مجموعات بيانات شبكية لسكان سوريا، تشمل التوزيع حسب العمر والجنس.", en: "Gridded population datasets for Syria, including age and sex breakdowns." }
+              : classification?.description ?? source.description;
+            const entry = indicatorGuideEntry(previousUrl);
+            const datasets = members.flatMap(member => datasetsForSource(guideCatalogUrl(member.url)));
             return (
-              <Card key={source.url} id={entry?.anchor} className="flex h-full flex-col hover:shadow-lg transition-shadow">
-                <a href={source.url} target="_blank" rel="noopener noreferrer" className="block grow rounded-lg">
+              <Card key={key} id={entry?.anchor} className="flex h-full flex-col hover:shadow-lg transition-shadow">
+                <a href={sourceHref} target="_blank" rel="noopener noreferrer" className="block grow rounded-lg">
                   <CardHeader className="h-full flex flex-col">
                     <div className="flex items-center gap-2">
                       {source.logo && (
@@ -255,27 +244,36 @@ export default function Guide() {
                           className="size-16 shrink-0 rounded object-contain"
                         />
                       )}
-                      <CardTitle className="text-primary">{source.title[language]}</CardTitle>
+                      <CardTitle className="text-primary">{title[language]}</CardTitle>
                     </div>
                     <CardDescription className="flex-grow text-primary">
-                      {source.description[language]}
+                      {description[language]}
                     </CardDescription>
                     <div className="mt-2 flex flex-wrap gap-1">
-                      {source.formats?.map((format: Format) => (
-                        <span key={format.id} className="inline-flex items-center rounded-full bg-muted px-2 py-1 text-xs">
-                          {format[language]}
+                      {(["resource", "subject"] as const).flatMap(facet => (classification?.[facet] ?? []).map(id => (
+                        <span key={`${facet}-${id}`} className={`inline-flex items-center rounded-full px-2 py-1 text-xs ${facet === "resource" ? "bg-primary/10 font-medium" : "bg-muted"}`}>
+                          {guideFacetLabel(facet, id)?.[language]}
                         </span>
-                      ))}
-                      {source.topics?.map((topic: Format) => (
-                        <span key={topic.id} className="inline-flex items-center rounded-full bg-muted px-2 py-1 text-xs">
-                          {topic[language]}
-                        </span>
-                      ))}
+                      )))}
+                      {classification?.role === "catalog" && !classification.resource.length && <span className="text-xs text-muted-foreground">{guideText.catalog}</span>}
                     </div>
+                    {!!classification?.access.length && (
+                      <p className="text-xs text-muted-foreground">
+                        {guideText.sourceAccess} · {classification.access.map(id => guideFacetLabel("access", id)?.[language]).join(" · ")}
+                        {classification.accessNote && <span className="mt-1 block">{classification.accessNote[language]}</span>}
+                      </p>
+                    )}
                   </CardHeader>
                 </a>
-                {(entry || datasets.length > 0) && (
+                {(entry || datasets.length > 0 || grouped || classification?.href || classification?.related) && (
                   <ul className="mx-6 mb-5 flex flex-wrap gap-x-3 gap-y-2 border-t pt-3 text-sm text-[#03695d]">
+                    {grouped && members.map(member => (
+                      <li key={member.url}>
+                        <a href={member.url} className="underline underline-offset-4">{member.title[language]}</a>
+                      </li>
+                    ))}
+                    {classification?.related && <li><a href={classification.related.url} className="underline underline-offset-4">{classification.related[language]}</a></li>}
+                    {classification?.href && <li><a href={previousUrl} className="underline underline-offset-4">{guideText.previous}</a></li>}
                     {datasets.map(dataset => (
                       <li key={dataset.slug}>
                         <Link href={guideDatasetHref(dataset.slug)} className="underline underline-offset-4">{dataset.title[language]} · {language === 'ar' ? 'الإصدارات' : 'Releases'}</Link>
