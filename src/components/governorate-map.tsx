@@ -98,7 +98,7 @@ export default function GovernorateMap() {
                 stroke={active ? "#152f29" : "#59736a"} strokeWidth={active ? 3 : 1.5}
                 role="button" tabIndex={0} aria-pressed={active}
                 aria-label={`${region.name[language]} · ${number.format(population)}`}
-                className="cursor-pointer hover:brightness-90 focus-visible:outline-none focus-visible:aria-[pressed=false]:stroke-[3] focus-visible:aria-[pressed=false]:[stroke-dasharray:3_2]"
+                className="cursor-pointer [outline:none] hover:brightness-90 focus-visible:stroke-[3] focus-visible:[stroke-dasharray:3_2]"
                 onClick={select}
                 onKeyDown={event => {
                   if (event.key === "Enter" || event.key === " ") {
